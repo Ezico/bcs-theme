@@ -1,0 +1,608 @@
+{%- comment -%}
+  The Baby Cot Shop: cart drawer + global updateCart()
+  sections/bcs-cart-drawer.liquid  (add it to sections/header-group.json so it loads on every page)
+
+  GLOBAL API (available on every page once this section is in the header group)
+
+    updateCart()                              refresh everything from Shopify (/cart.js)
+    updateCart({ open: true })                refresh, then open the drawer
+    updateCart({ add: {...}, open: true })    add to bag, refresh, open
+    updateCart({ change: {...} })             change a line
+    updateCart({ update, clear, cart, close })  see the notes at the top of the script below
+
+  Every call resolves with the fresh cart, refreshes the drawer, every .bcs-cart-count / [data-cart-count]
+  / [data-cart-total] on the page and fires a "cart:updated" event on document.
+{%- endcomment -%}
+
+{%- assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 -%}
+{%- style -%}
+  #bcs-cart-{{ section.id }} {
+    --cart-w: {{ section.settings.width }}px;
+    --cart-bg: {{ section.settings.color_bg }};
+    --cart-text: {{ section.settings.color_text }};
+    --cart-line: {{ section.settings.color_line }};
+    --cart-img-bg: {{ section.settings.color_image_bg }};
+    --cart-overlay: {{ section.settings.color_overlay | color_modify: 'alpha', overlay_alpha }};
+  }
+{%- endstyle -%}
+
+<bcs-cart-drawer
+  id="bcs-cart-{{ section.id }}"
+  class="bcs-cart{% if section.settings.sticky_footer %} has-sticky-foot{% endif %}"
+  aria-hidden="true"
+>
+  <script type="application/json" data-config>
+    {
+      "ajaxForms": {{ section.settings.ajax_forms | json }},
+      "openOnAdd": {{ section.settings.open_on_add | json }},
+      "showRemove": {{ section.settings.show_remove | json }},
+      "cartUrl": {{ routes.cart_url | json }},
+      "emptyUrl": {{ section.settings.empty_button_url | default: routes.all_products_collection_url | json }},
+      "labels": {
+        "title": {{ section.settings.title | json }},
+        "tone": {{ section.settings.tone_text | json }},
+        "subtotal": {{ section.settings.subtotal_label | json }},
+        "note": {{ section.settings.note | json }},
+        "checkout": {{ section.settings.checkout_label | json }},
+        "continue": {{ section.settings.continue_label | json }},
+        "remove": {{ section.settings.remove_label | json }},
+        "emptyHeading": {{ section.settings.empty_heading | json }},
+        "emptyText": {{ section.settings.empty_text | json }},
+        "emptyButton": {{ section.settings.empty_button_label | json }}
+      }
+    }
+  </script>
+  <script type="application/json" data-cart-initial>{{ cart | json }}</script>
+
+  <div class="bcs-cart__overlay" data-cart-close tabindex="-1" aria-hidden="true"></div>
+
+  <div class="bcs-cart__panel" role="dialog" aria-modal="true" aria-labelledby="bcs-cart-title-{{ section.id }}">
+    <div class="bcs-cart__head">
+      <h2 class="bcs-cart__title" id="bcs-cart-title-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+      <button type="button" class="bcs-cart__close" data-cart-close aria-label="Close bag">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+
+    <p class="bcs-cart__message" data-cart-message role="status" aria-live="polite" hidden></p>
+    <div class="bcs-cart__main" data-cart-main></div>
+    <div class="bcs-cart__foot" data-cart-foot></div>
+  </div>
+</bcs-cart-drawer>
+
+{% stylesheet %}
+  html.bcs-cart-lock { overflow: hidden; }
+
+  bcs-cart-drawer {
+    display: block;
+    position: fixed; inset: 0; z-index: 200;
+    visibility: hidden; pointer-events: none;
+    font-family: var(--bcs-font-body, "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif);
+    color: var(--cart-text, #3B3838);
+    transition: visibility 0s linear .45s;
+  }
+  bcs-cart-drawer.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+
+  .bcs-cart__overlay {
+    position: absolute; inset: 0;
+    background: var(--cart-overlay, rgba(32,28,26,.45));
+    opacity: 0; transition: opacity .4s ease;
+  }
+  .bcs-cart.is-open .bcs-cart__overlay { opacity: 1; }
+
+  .bcs-cart__panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    width: min(var(--cart-w, 500px), 100vw);
+    background: var(--cart-bg, #fff);
+    overflow-y: auto; overscroll-behavior: contain;
+    transform: translateX(100%);
+    transition: transform .45s cubic-bezier(.22,.61,.36,1);
+    -webkit-overflow-scrolling: touch;
+  }
+  .bcs-cart.is-open .bcs-cart__panel { transform: none; }
+
+  .bcs-cart__head {
+    position: sticky; top: 0; z-index: 2; flex: none;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 87px; padding: 0 22px 0 30px;
+    background: var(--cart-bg, #fff);
+    border-bottom: 1px solid var(--cart-line, #817C79);
+  }
+  .bcs-cart__title {
+    margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 29px; font-weight: 300; line-height: 1.1; color: inherit;
+  }
+  .bcs-cart__close {
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    border: 0; background: transparent; color: inherit; cursor: pointer; transition: opacity .2s ease;
+  }
+  .bcs-cart__close:hover { opacity: .6; }
+
+  .bcs-cart__main { flex: none; padding: 28px 30px 0; }
+  .bcs-cart__foot { flex: none; padding: 0 30px 40px; }
+  .bcs-cart.is-empty .bcs-cart__main { flex: 1; display: grid; align-content: center; padding-bottom: 60px; }
+  .bcs-cart.is-empty .bcs-cart__foot { display: none; }
+
+  .bcs-cart.has-sticky-foot .bcs-cart__panel { overflow: hidden; }
+  .bcs-cart.has-sticky-foot .bcs-cart__main { flex: 1; overflow-y: auto; }
+  .bcs-cart.has-sticky-foot .bcs-cart__foot { padding-top: 20px; border-top: 1px solid var(--cart-line, #817C79); }
+
+  .bcs-cart__message {
+    flex: none; margin: 0; padding: 14px 30px; font-size: 13px; line-height: 1.5;
+    background: #F7EDEA; color: #7A5B50;
+  }
+  .bcs-cart__message[hidden] { display: none; }
+
+  .bcs-cart__tone { margin: 0 0 14px; font-size: 12px; font-weight: 300; }
+
+  /* ---------- Lines ---------- */
+  .bcs-cart__lines { list-style: none; margin: 0; padding: 0; }
+  .bcs-cart-line {
+    display: grid; grid-template-columns: 110px 1fr; gap: 20px;
+    padding: 20px 0 30px; border-bottom: 1px solid var(--cart-line, #817C79);
+    transition: opacity .25s ease;
+  }
+  .bcs-cart-line__media { display: block; aspect-ratio: 4 / 5; background: var(--cart-img-bg, #fff); overflow: hidden; }
+  .bcs-cart-line__media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .bcs-cart-line__info { min-width: 0; padding-top: 2px; }
+  .bcs-cart-line__name {
+    display: block; color: inherit; text-decoration: none;
+    font-size: 10px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5;
+  }
+  .bcs-cart-line__meta { margin: 4px 0 0; font-size: 12px; font-weight: 300; opacity: .8; line-height: 1.5; }
+  .bcs-cart-line__price {
+    margin-top: 14px;
+    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 21px; font-weight: 300; line-height: 1.2;
+  }
+  .bcs-cart-line__price s { font-size: 16px; opacity: .55; margin-right: 6px; }
+  .bcs-cart-line__actions { display: flex; align-items: center; gap: 18px; margin-top: 16px; flex-wrap: wrap; }
+
+  .bcs-qty {
+    display: inline-flex; align-items: center; height: 40px;
+    border: 1px solid currentColor; border-radius: 999px; overflow: hidden;
+  }
+  .bcs-qty__btn {
+    display: grid; place-items: center; width: 40px; height: 100%; padding: 0;
+    border: 0; background: transparent; color: inherit; cursor: pointer; transition: opacity .2s ease;
+  }
+  .bcs-qty__btn:hover { opacity: .55; }
+  .bcs-qty__btn:disabled { opacity: .3; cursor: default; }
+  .bcs-qty__input {
+    width: 40px; height: 100%; padding: 0; border: 0; background: transparent;
+    color: inherit; text-align: center; font: inherit; font-size: 13px; font-weight: 400;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .bcs-qty__input::-webkit-outer-spin-button, .bcs-qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .bcs-qty__input:focus, .bcs-qty__input:focus-visible, .bcs-qty__btn:focus-visible { outline: none; }
+  .bcs-qty:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+  .bcs-cart-line__remove {
+    padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer;
+    font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; opacity: .8;
+  }
+  .bcs-cart-line__remove:hover { opacity: 1; }
+  .bcs-cart.is-busy .bcs-cart-line { opacity: .55; pointer-events: none; }
+
+  /* ---------- Footer ---------- */
+  .bcs-cart__subtotal { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 50px; }
+  .bcs-cart.has-sticky-foot .bcs-cart__subtotal { margin-top: 0; }
+  .bcs-cart__subtotal-label { font-size: 12px; font-weight: 300; }
+  .bcs-cart__subtotal-value {
+    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 26px; font-weight: 300; line-height: 1.1;
+  }
+  .bcs-cart__note { margin: 22px 0 0; font-size: 12px; font-weight: 300; line-height: 1.6; }
+  .bcs-cart__actions { display: grid; gap: 12px; margin-top: 24px; }
+  .bcs-cart__actions form { margin: 0; }
+
+  .bcs-cart__actions .bcs-btn { width: 100%; }
+  .bcs-cart__actions .bcs-btn svg, .bcs-cart__empty .bcs-btn svg { width: 16px; height: 16px; flex: none; margin-left: 10px; }
+
+  /* ---------- Empty ---------- */
+  .bcs-cart__empty { text-align: center; padding-inline: 10px; }
+  .bcs-cart__empty-icon { width: 36px; height: 36px; margin: 0 auto 28px; display: block; }
+  .bcs-cart__empty-title {
+    margin: 0 auto 22px; max-width: 12em;
+    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 36px; font-weight: 300; line-height: 1.1;
+  }
+  .bcs-cart__empty-text { margin: 0 0 32px; font-size: 13px; font-weight: 300; }
+
+  @media screen and (max-width: 749px) {
+    .bcs-cart__head { padding-inline: 20px 12px; min-height: 72px; }
+    .bcs-cart__main { padding-inline: 20px; }
+    .bcs-cart__foot { padding-inline: 20px; }
+    .bcs-cart__message { padding-inline: 20px; }
+    .bcs-cart-line { grid-template-columns: 92px 1fr; gap: 16px; }
+    .bcs-cart__empty-title { font-size: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-cart__overlay, .bcs-cart__panel, .bcs-cart-line { transition: none; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  /* ==========================================================================
+     updateCart(): the one function to refresh cart data anywhere on the site.
+
+       updateCart()                                   -> fetch /cart.js, refresh drawer + counts + totals
+       updateCart({ open: true })                     -> ...then open the drawer
+       updateCart({ add: { id: 123, quantity: 1 } })  -> add a variant, then refresh
+       updateCart({ add: [{id:1},{id:2,quantity:2}] })-> add several
+       updateCart({ add: formElementOrFormData })     -> add from a product form
+       updateCart({ change: { id: lineKey, quantity: 2 } })   -> set a line's quantity (0 removes)
+       updateCart({ change: { line: 1, quantity: 2 } })       -> same, by 1-based line index
+       updateCart({ update: { updates: {...}, note: '' } })   -> raw /cart/update.js payload
+       updateCart({ clear: true })                    -> empty the bag
+       updateCart({ cart: cartObject })               -> render a cart you already have (no request)
+       updateCart({ open: true | close: true })       -> open / close the drawer after updating
+
+     Returns a Promise that resolves with the fresh cart object (same shape as /cart.js).
+     If Shopify rejects the request (e.g. not enough stock) the drawer shows the message, the
+     cart is re-synced, and the Promise rejects with an Error (error.message is customer-friendly).
+
+     Helpers: updateCart.get() last cart | .add(items, opts) | .change(key, qty, opts) |
+              .clear() | .open() | .close()
+     Events (on document): "cart:updated" {detail:{cart}}, "cart:error" {detail:{error}},
+                           "cart:open", "cart:close"
+     Markup hooks: [data-cart-open] opens the drawer; [data-cart-count] / .bcs-cart-count get the
+                   item count; [data-cart-total] gets the formatted total.
+     Forms posting to /cart/add are intercepted automatically (add data-no-ajax to opt out).
+     ========================================================================== */
+  (function () {
+    if (window.updateCart) return;
+
+    const root = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    const PATHS = { get: 'cart.js', add: 'cart/add.js', change: 'cart/change.js', update: 'cart/update.js', clear: 'cart/clear.js' };
+    const state = { cart: null, busy: 0 };
+    let chain = Promise.resolve();
+
+    const drawerEl = () => document.querySelector('bcs-cart-drawer');
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sized = (src, w) => (src ? src.replace(/(\.(?:jpe?g|png|gif|webp))(\?|$)/i, '_' + w + 'x$1$2') : '');
+
+    const money = (cents, cart) => {
+      const c = cart || state.cart;
+      const cur = (c && c.currency) || (window.Shopify && Shopify.currency && Shopify.currency.active) || 'GBP';
+      try {
+        return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: cur }).format(cents / 100);
+      } catch (e) { return (cents / 100).toFixed(2); }
+    };
+
+    async function request(key, init) {
+      const options = Object.assign({ credentials: 'same-origin' }, init);
+      options.headers = Object.assign({ Accept: 'application/json' }, (init && init.headers) || {});
+      const res = await fetch(root() + PATHS[key], options);
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* empty body */ }
+      if (!res.ok) {
+        const err = new Error((data && (data.description || data.message)) || 'Something went wrong. Please try again.');
+        err.status = res.status; err.data = data;
+        throw err;
+      }
+      return data;
+    }
+    const postJSON = (key, body) => request(key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+    function toItems(input) {
+      const list = Array.isArray(input) ? input : input && input.items ? input.items : [input];
+      return list.map((i) => {
+        const o = { id: Number(i.id || i.variantId || i.variant_id), quantity: Number(i.quantity || 1) };
+        if (i.properties) o.properties = i.properties;
+        if (i.selling_plan) o.selling_plan = i.selling_plan;
+        return o;
+      });
+    }
+    function add(input) {
+      if (typeof HTMLFormElement !== 'undefined' && input instanceof HTMLFormElement) input = new FormData(input);
+      if (typeof FormData !== 'undefined' && input instanceof FormData) return request('add', { method: 'POST', body: input });
+      return postJSON('add', { items: toItems(input) });
+    }
+
+    function commit(cart) {
+      state.cart = cart;
+      document.querySelectorAll('.bcs-cart-count, [data-cart-count]').forEach((el) => { el.textContent = cart.item_count; el.dataset.count = cart.item_count; });
+      document.querySelectorAll('[data-cart-count-label]').forEach((el) => { el.textContent = cart.item_count + ' items in bag'; });
+      document.querySelectorAll('[data-cart-total]').forEach((el) => { el.textContent = money(cart.total_price, cart); });
+      const d = drawerEl();
+      if (d && d.render) d.render(cart);
+      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart } }));
+    }
+
+    async function run(opts) {
+      let cart = opts.cart || null;
+      let error = null;
+      state.busy++;
+      const d0 = drawerEl();
+      if (d0 && d0.setBusy) d0.setBusy(true);
+      try {
+        if (opts.add) await add(opts.add);
+        if (opts.change) {
+          const c = opts.change;
+          const body = c.line !== undefined ? { line: c.line, quantity: c.quantity } : { id: c.id, quantity: c.quantity };
+          if (c.properties) body.properties = c.properties;
+          cart = await postJSON('change', body);
+        }
+        if (opts.update) cart = await postJSON('update', opts.update);
+        if (opts.clear) cart = await request('clear', { method: 'POST' });
+      } catch (e) { error = e; }
+
+      try {
+        // Always finish on the server's truth after an add or an error.
+        if (!cart || opts.add || error) cart = await request('get');
+        commit(cart);
+      } finally {
+        state.busy = Math.max(0, state.busy - 1);
+        const d = drawerEl();
+        if (d && d.setBusy) d.setBusy(state.busy > 0);
+      }
+
+      const d = drawerEl();
+      if (error) {
+        if (d && d.showMessage) d.showMessage(error.message);
+        document.dispatchEvent(new CustomEvent('cart:error', { detail: { error } }));
+      } else if (d && d.showMessage) d.showMessage('');
+
+      if (opts.open) api.open();
+      if (opts.close) api.close();
+      if (error) throw error;
+      return cart;
+    }
+
+    function updateCart(options) {
+      const opts = options && typeof options === 'object' ? options : {};
+      const p = chain.then(() => run(opts));
+      chain = p.catch(() => {});
+      return p;
+    }
+
+    const api = updateCart;
+    api.get = () => state.cart;
+    api.add = (items, opts) => updateCart(Object.assign({}, opts, { add: items }));
+    api.change = (key, quantity, opts) => updateCart(Object.assign({}, opts, { change: typeof key === 'number' && key < 1000 ? { line: key, quantity } : { id: key, quantity } }));
+    api.clear = (opts) => updateCart(Object.assign({}, opts, { clear: true }));
+    api.open = () => {
+      const d = drawerEl();
+      if (!d) { window.location.href = (window.routes && routes.cart_url) || root() + 'cart'; return; }
+      if (typeof d.open === 'function') { d.open(); return; }
+      // Element exists but isn't upgraded yet: wait for it instead of leaving the page.
+      customElements.whenDefined('bcs-cart-drawer').then(() => { const el = drawerEl(); if (el && el.open) el.open(); });
+    };
+    api.close = () => { const d = drawerEl(); if (d && d.close) d.close(); };
+    api.money = money;
+    window.updateCart = updateCart;
+
+    /* ---------- Global hooks ---------- */
+    // Any link to the cart page opens the drawer instead. Capture phase + stopImmediatePropagation so
+    // theme scripts (e.g. Dawn's own cart icon handlers) can't pre-empt it or open a second drawer.
+    const CART_LINKS = '[data-cart-open], #cart-icon-bubble, a[href$="/cart"], a[href*="/cart?"]';
+    let warned = false;
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest && e.target.closest(CART_LINKS);
+      if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      if (t.hasAttribute('data-no-drawer')) return;
+      if (!t.hasAttribute('data-cart-open') && /\/cart\/?$/.test(window.location.pathname)) return; // already on the cart page
+      if (!drawerEl()) {
+        if (!warned) { warned = true; console.warn('[BCS] No <bcs-cart-drawer> found on this page. Add the "BCS Cart drawer" section to the Header group (see header-group.json).'); }
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      api.open();
+      updateCart(); // always show fresh data
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!drawerEl()) console.warn('[BCS] updateCart() is loaded but no <bcs-cart-drawer> is on this page. Add the "BCS Cart drawer" section to the Header group.');
+    });
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      const d = drawerEl();
+      if (!d || !d.cfg || !d.cfg.ajaxForms || !(form instanceof HTMLFormElement)) return;
+      if (form.hasAttribute('data-no-ajax')) return;
+      if (!/\/cart\/add(\.js)?(\?|$)/.test(form.getAttribute('action') || '')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const btn = form.querySelector('[type="submit"]');
+      if (btn) btn.setAttribute('aria-busy', 'true');
+      updateCart({ add: new FormData(form), open: d.cfg.openOnAdd })
+        .catch(() => { api.open(); })
+        .finally(() => { if (btn) btn.removeAttribute('aria-busy'); });
+    }, true);
+
+    window.addEventListener('pageshow', (e) => { if (e.persisted) updateCart(); });
+
+    /* ---------- Drawer element ---------- */
+    class BcsCartDrawer extends HTMLElement {
+      connectedCallback() {
+        if (this._ready) return;
+        this._ready = true;
+        this.cfg = JSON.parse(this.querySelector('[data-config]').textContent);
+        this.mainEl = this.querySelector('[data-cart-main]');
+        this.footEl = this.querySelector('[data-cart-foot]');
+        this.msgEl = this.querySelector('[data-cart-message]');
+        this.panel = this.querySelector('.bcs-cart__panel');
+
+        let initial = null;
+        try { initial = JSON.parse(this.querySelector('[data-cart-initial]').textContent); } catch (e) { /* ignore */ }
+        if (initial) { state.cart = initial; this.render(initial); }
+
+        this.addEventListener('click', (e) => {
+          if (e.target.closest('[data-cart-close]')) return this.close();
+          const btn = e.target.closest('[data-qty]');
+          if (btn) {
+            const line = btn.closest('.bcs-cart-line');
+            const item = state.cart && state.cart.items.find((i) => i.key === line.dataset.key);
+            if (!item) return;
+            const next = btn.dataset.qty === 'plus' ? item.quantity + 1 : btn.dataset.qty === 'minus' ? item.quantity - 1 : 0;
+            this.setQty(item.key, Math.max(0, next));
+          }
+        });
+        this.addEventListener('change', (e) => {
+          const input = e.target.closest('.bcs-qty__input');
+          if (!input) return;
+          const qty = Math.max(0, parseInt(input.value, 10) || 0);
+          this.setQty(input.closest('.bcs-cart-line').dataset.key, qty);
+        });
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { this.close(); return; }
+          if (e.key !== 'Tab') return;
+          const f = Array.from(this.panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')).filter((n) => n.offsetParent !== null);
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+
+        // Theme editor: show the drawer while its section is selected
+        document.addEventListener('shopify:section:select', (e) => { if (this.contains(e.target) || e.target.contains(this)) this.open(); });
+        document.addEventListener('shopify:section:deselect', (e) => { if (this.contains(e.target) || e.target.contains(this)) this.close(); });
+      }
+
+      setQty(key, qty) {
+        updateCart({ change: { id: key, quantity: qty } }).catch(() => {});
+      }
+
+      setBusy(on) { this.classList.toggle('is-busy', !!on); this.setAttribute('aria-busy', on ? 'true' : 'false'); }
+
+      showMessage(text) {
+        if (!this.msgEl) return;
+        this.msgEl.textContent = text || '';
+        this.msgEl.hidden = !text;
+      }
+
+      open() {
+        if (this.classList.contains('is-open')) return;
+        this._returnFocus = document.activeElement;
+        this.classList.add('is-open');
+        this.setAttribute('aria-hidden', 'false');
+        document.documentElement.classList.add('bcs-cart-lock');
+        setTimeout(() => { const c = this.querySelector('.bcs-cart__close'); if (c) c.focus(); }, 50);
+        document.dispatchEvent(new CustomEvent('cart:open'));
+      }
+      close() {
+        if (!this.classList.contains('is-open')) return;
+        this.classList.remove('is-open');
+        this.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('bcs-cart-lock');
+        if (this._returnFocus && this._returnFocus.focus) this._returnFocus.focus();
+        document.dispatchEvent(new CustomEvent('cart:close'));
+      }
+
+      render(cart) {
+        const L = this.cfg.labels;
+        const empty = !cart || !cart.items || cart.items.length === 0;
+        const active = document.activeElement;
+        const focusId = active && this.contains(active) ? active.getAttribute('data-focus-id') : null;
+
+        this.classList.toggle('is-empty', empty);
+        const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M16 7l5 5-5 5"/></svg>';
+
+        if (empty) {
+          this.mainEl.innerHTML =
+            '<div class="bcs-cart__empty">' +
+              '<svg class="bcs-cart__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.1 11.5H6.1L5 8.5z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>' +
+              '<h3 class="bcs-cart__empty-title">' + esc(L.emptyHeading) + '</h3>' +
+              '<p class="bcs-cart__empty-text">' + esc(L.emptyText) + '</p>' +
+              '<a class="bcs-btn" href="' + esc(this.cfg.emptyUrl) + '">' + esc(L.emptyButton) + '</a>' +
+            '</div>';
+          this.footEl.innerHTML = '';
+          return;
+        }
+
+        const lines = cart.items.map((item) => {
+          const img = item.featured_image && item.featured_image.url ? item.featured_image.url : item.image;
+          const variant = item.variant_title && item.variant_title !== 'Default Title' ? '<p class="bcs-cart-line__meta">' + esc(item.variant_title) + '</p>' : '';
+          const props = item.properties
+            ? Object.keys(item.properties).filter((k) => k.charAt(0) !== '_' && item.properties[k] !== '' && item.properties[k] != null)
+                .map((k) => '<p class="bcs-cart-line__meta">' + esc(k) + ': ' + esc(item.properties[k]) + '</p>').join('')
+            : '';
+          const price = item.original_line_price > item.final_line_price
+            ? '<s>' + money(item.original_line_price, cart) + '</s>' + money(item.final_line_price, cart)
+            : money(item.final_line_price, cart);
+          const k = esc(item.key);
+          const t = esc(item.product_title);
+          return '' +
+            '<li class="bcs-cart-line" data-key="' + k + '">' +
+              '<a class="bcs-cart-line__media" href="' + esc(item.url) + '" tabindex="-1">' +
+                (img ? '<img src="' + esc(sized(img, 220)) + '" alt="' + esc(item.featured_image && item.featured_image.alt ? item.featured_image.alt : item.product_title) + '" width="110" height="138" loading="lazy">' : '') +
+              '</a>' +
+              '<div class="bcs-cart-line__info">' +
+                '<a class="bcs-cart-line__name" href="' + esc(item.url) + '">' + t + '</a>' + variant + props +
+                '<div class="bcs-cart-line__price">' + price + '</div>' +
+                '<div class="bcs-cart-line__actions">' +
+                  '<div class="bcs-qty">' +
+                    '<button type="button" class="bcs-qty__btn" data-qty="minus" data-focus-id="minus-' + k + '" aria-label="Decrease quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>' +
+                    '<input class="bcs-qty__input" type="number" inputmode="numeric" min="0" value="' + item.quantity + '" data-focus-id="input-' + k + '" aria-label="Quantity of ' + t + '">' +
+                    '<button type="button" class="bcs-qty__btn" data-qty="plus" data-focus-id="plus-' + k + '" aria-label="Increase quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' +
+                  '</div>' +
+                  (this.cfg.showRemove ? '<button type="button" class="bcs-cart-line__remove" data-qty="remove" data-focus-id="remove-' + k + '">' + esc(L.remove) + '</button>' : '') +
+                '</div>' +
+              '</div>' +
+            '</li>';
+        }).join('');
+
+        this.mainEl.innerHTML =
+          (L.tone ? '<p class="bcs-cart__tone">' + esc(L.tone) + '</p>' : '') +
+          '<ul class="bcs-cart__lines">' + lines + '</ul>';
+
+        this.footEl.innerHTML =
+          '<div class="bcs-cart__subtotal"><span class="bcs-cart__subtotal-label">' + esc(L.subtotal) + '</span><span class="bcs-cart__subtotal-value" data-cart-total>' + money(cart.total_price, cart) + '</span></div>' +
+          (L.note ? '<p class="bcs-cart__note">' + esc(L.note) + '</p>' : '') +
+          '<div class="bcs-cart__actions">' +
+            '<form action="' + esc(this.cfg.cartUrl) + '" method="post"><button type="submit" name="checkout" class="bcs-btn">' + esc(L.checkout) + ' ' + arrow + '</button></form>' +
+            '<button type="button" class="bcs-btn bcs-btn--secondary" data-cart-close>' + esc(L.continue) + '</button>' +
+          '</div>';
+
+        if (focusId) {
+          const again = this.querySelector('[data-focus-id="' + focusId + '"]');
+          if (again) again.focus();
+        }
+      }
+    }
+    customElements.define('bcs-cart-drawer', BcsCartDrawer);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Cart drawer",
+  "tag": "section",
+  "class": "bcs-cart-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Your bag" },
+    { "type": "text", "id": "tone_text", "label": "Line above the items", "default": "Beautiful beginnings, thoughtfully chosen." },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "textarea", "id": "note", "label": "Note under the subtotal", "default": "Starting prices shown. Personalisation and delivery confirmed at checkout." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" },
+    { "type": "text", "id": "continue_label", "label": "Continue shopping button", "default": "Continue shopping" },
+    { "type": "checkbox", "id": "show_remove", "label": "Show a 'Remove' link on each item", "default": false, "info": "The minus button removes the item at quantity 1 either way." },
+    { "type": "text", "id": "remove_label", "label": "Remove link text", "default": "Remove" },
+
+    { "type": "header", "content": "Empty bag" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "A little room for something lovely" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Your bag is waiting for its first piece." },
+    { "type": "text", "id": "empty_button_label", "label": "Button", "default": "Explore the collection" },
+    { "type": "url", "id": "empty_button_url", "label": "Button link", "info": "Leave empty to link to all products." },
+
+    { "type": "header", "content": "Behaviour" },
+    { "type": "checkbox", "id": "ajax_forms", "label": "Add-to-cart forms add without leaving the page", "default": true, "info": "Any form posting to /cart/add (product pages, quick add) adds via updateCart(). Add data-no-ajax to a form to opt out." },
+    { "type": "checkbox", "id": "open_on_add", "label": "Open the drawer after adding", "default": true },
+    { "type": "checkbox", "id": "sticky_footer", "label": "Keep subtotal and checkout visible at the bottom", "default": false },
+    { "type": "range", "id": "width", "label": "Drawer width (desktop)", "min": 360, "max": 640, "step": 10, "unit": "px", "default": 500 },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#3B3838" },
+    { "type": "color", "id": "color_line", "label": "Dividers", "default": "#817C79" },
+    { "type": "color", "id": "color_image_bg", "label": "Product image background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_overlay", "label": "Page overlay", "default": "#201C1A" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 }
+  ],
+  "presets": [{ "name": "BCS Cart drawer" }]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{% layout none %}
+<div class="row">
+  <div class="col-1">
+    <img id="cartModalImg" src="{{ product.featured_media | image_url }}">
+  </div>
+  <div class="col-1">
+    <h2 id="cartModalTitle">{{ product.title }}</h2>
+    <div id="cartModaldesc" class="shortDesc">{{ product.description }}</div>
+  </div>
+</div>

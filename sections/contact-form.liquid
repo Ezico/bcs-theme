@@ -1,0 +1,665 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+{{ 'contact.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+      @media(max-width:760px){
+        .nav-item-contact{width:100%!important}
+        p.anim {
+          display: flex!important;
+          align-items: center;
+          }
+          .full-img h3{
+            margin: 0 16px
+          }
+      }
+          .nav-item-contact {
+            width:32%;
+              border: 1px solid var(--Black---Grey-1, #E7E7E7);
+              color: var(--Black---Black--Text, #4a4a4a);
+              font-family: Cormorant;
+              font-size: 20px;
+              font-style: normal;
+              font-weight: 700;
+              line-height: normal;
+              text-transform: capitalize;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding:20px;
+          }
+          .inner-nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap:wrap
+        }
+            .section-{{ section.id }}-padding {
+              padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}
+              px;
+              padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}
+              px;
+            }
+
+            @media screen and (min-width: 750px) {
+              .section-{{ section.id }}-padding {
+                padding-top: {{ section.settings.padding_top }}
+                px;
+                padding-bottom: {{ section.settings.padding_bottom }}
+                px;
+              }
+            }
+            .contact-row {
+        display: flex;
+        align-items: center;gap:10px;margin-bottom:20px
+    }
+   strong {
+      color: #4a4a4a;
+      font-family: Cormorant;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+  }
+{%- endstyle -%}
+<div id="contactModal" class="cartmodal">
+  <div class="cartmodal-content">
+    <span onclick="closeModalContact()" class="close">&times;</span>
+    <div id="stage1" class="stage_1 anim">
+      <div>
+        <h4>The Baby Cot Shop Room Design Service</h4>
+        <p class="mission">Our Misssion</p>
+        <p>
+          Our mission is to help you create a space that your child will find inspiring; we believe your child will be
+          positively impacted by a well-designed nursery or bedroom. Start by filling out this form so we can make sure
+          we are the right fit for your project, we look forward to learning more about your requirements.
+        </p>
+
+        <p>
+          Many parents-to-be struggle to create the perfect nursery for their baby. Not only do we supply the most
+          beautiful furniture & decor, our goal is to design a space that is tailored to your lifestyle and budget so
+          you can have peace of mind knowing your little one has the perfect space. We look forward to helping you
+          create a haven for you and your child.
+        </p>
+      </div>
+      <br>
+      <div class="start" style="text-align: right;">
+        <a class="next_btn" onclick="openForm(this)">Continue</a>
+      </div>
+    </div>
+
+    <div class="no-show">
+      {% form 'contact', return_to: '/pages/appointment-form-success' %}
+        <input type="hidden" name="contact[from]" value="Book an Appointment Form">
+        <div
+          id="stage2"
+          class="stage_2 anim"
+          style="display: none;"
+        >
+          <p id="back-1" onclick="openStg1()">{% render 'long-arrow-left' %} Go back</p>
+          <h4>Nursery / Kids' Room Design Questionnaire</h4>
+          <div class="progress">
+            <div class="bar" style="width:50%; display:block"></div>
+          </div>
+          <p id="hide-error" style="color:#f90000;display:none">Please fill all required fields</p>
+          {{ form.errors | default_errors }}
+          <div class="row">
+            <div class="field-container">
+              <label for="first-name">First name</label>
+              <input
+                placeholder="Enter first name"
+                type="text"
+                name="contact[first_name]"
+                id="first-name"
+              >
+            </div>
+            <div class="field-container">
+              <label for="last-name">Last name</label>
+              <input
+                placeholder="Enter last name"
+                type="text"
+                name="contact[last_name]"
+                id="last-name"
+              >
+            </div>
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="phone">Phone</label>
+              <input
+                placeholder="Phone number"
+                type="tel"
+                name="contact[phone]"
+                id="phone"
+              >
+            </div>
+            <div class="field-container">
+              <label for="email">Email</label>
+              <input
+                placeholder="Enter Email address"
+                type="email"
+                name="contact[email]"
+                id="email"
+              >
+            </div>
+          </div>
+          <div class="field-container">
+            <label for="manicontact">Main Contact for project (e.g House Manager)</label>
+            <input
+              type="text"
+              placeholder="House Manager"
+              id="maincontact"
+              name="contact[mainContact]"
+            >
+          </div>
+          <div class="field-container">
+            <label for="street">Street Address</label>
+            <input
+              placeholder="Enter Street address"
+              type="text"
+              id="street"
+              name="contact[street]"
+            >
+          </div>
+          <div class="field-container">
+            <label for="address_line_2">Address Line 2</label>
+            <input
+              placeholder="Address Line 2"
+              type="text"
+              id="address_line_2"
+              name="contact[mainContact]"
+            >
+          </div>
+
+          <div class="row">
+            <div class="field-container">
+              <label for="city">City</label>
+              <input
+                placeholder="Enter City"
+                type="text"
+                name="contact[city]"
+                id="city"
+              >
+            </div>
+            <div class="field-container">
+              <label for="text">City State/Region/Province</label>
+              <input
+                placeholder="Enter State"
+                type="text"
+                name="contact[state]"
+                id="state"
+              >
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field-container">
+              <label for="zip">Zip Code</label>
+              <input
+                placeholder="Enter Zip code"
+                type="text"
+                name="contact[zip-code]"
+                id="zip"
+              >
+            </div>
+            <div class="field-container">
+              <label for="country">Country</label>
+              <select name="country" id="country">
+                {{ all_country_option_tags }}
+              </select>
+            </div>
+          </div>
+          <br>
+          <a class="next_btn" onclick="openNext()">Next</a>
+        </div>
+        <div
+          id="stage3"
+          class="stage_3 anim"
+          style="display: none;"
+        >
+          <p id="back-2" onclick="openStg2()">{% render 'long-arrow-left' %} Go back</p>
+          <h4>Nursery / Kids' Room Design Questionnaire</h4>
+          <div class="progress">
+            <div class="bar" style="width:100%; display:block"></div>
+          </div>
+          <div class="field-container">
+            <div class="contact-time">
+              <br>
+              <p>When is your budget?</p>
+              <div class="contact-method">
+                <div class="check-container">
+                  <input
+                    type="checkbox"
+                    name="contact[contact_time_1]"
+                    value="10,000 - 15,000"
+                    onclick="onlyOne(this)"
+                    id="check"
+                  >
+                  <label for="first">10,000 - 15,000</label>
+                </div>
+
+                <div class="check-container">
+                  <input
+                    type="checkbox"
+                    name="contact[contact_time_1]"
+                    onclick="onlyOne(this)"
+                    value="15,000 - 25,000"
+                    id="check"
+                  >
+                  <label for="second">15,000 - 25,000</label>
+                </div>
+
+                <div class="check-container">
+                  <input
+                    type="checkbox"
+                    name="contact[contact_time_1]"
+                    onclick="onlyOne(this)"
+                    value="40,000+"
+                    id="check"
+                  >
+                  <label for="third">40,000+</label>
+                </div>
+
+                <br>
+                <div class="field-container">
+                  <label for="manicontact">When is Baby due?</label>
+                  <input
+                    type="date"
+                    placeholder="DD/MM/YY"
+                    id="due"
+                    name="contact[duedate]"
+                  >
+                </div>
+
+                <div class="field-container">
+                  <label for="manicontact">Little one's age</label>
+                  <input
+                    type="text"
+                    placeholder="Enter age here"
+                    id="age"
+                    name="contact[age]"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="next_btn" type="submit">Submit form</button>
+        </div>
+        {% comment %}
+          <div
+            id="stage4"
+            class="stage_4 anim"
+            style="display:none">
+            calender
+          </div>
+        {% endcomment %}
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact page-width p-20 section-{{ section.id }}-padding">
+    <br>
+    <div class="contact-page">
+      <div class="row">
+        <div class="col-1 bdr">
+          <h2 class="heading">CONTACT US</h2>
+          <p class="desc">
+            {{ section.settings.dsc }}
+          </p>
+          <hr style="margin: 30px 0;">
+          <h2>VISIT US</h2>
+          <div class="desc">
+            <div class="flex-r" style="display: flex">
+              <img
+                loading="lazy"
+                width="20"
+                height="20"
+                src="https://img.icons8.com/ios/50/marker--v1.png"
+                alt="marker--v1"
+              >
+              <div>
+                <p><strong style="font-family:'Nunito'">Chelsea Boutique</strong></p>
+                <p>408 King’s Road, Chelsea, London, SW10 0LJ</p>
+                <strong style="font-family:'Nunito'">Opening Hours:</strong> Monday to Saturday – 10:00 AM to 6:00 PM |
+                Sunday: Closed <br>
+                <p style="margin-top:10px">A personal, tailored experience awaits you at our flagship boutique</p>
+              </div>
+            </div>
+          </div>
+          <br>
+          <div class="desc">
+            <div class="flex-r" style="display: flex">
+              <img
+                loading="lazy"
+                width="20"
+                height="20"
+                src="https://img.icons8.com/ios/50/marker--v1.png"
+                alt="marker--v1"
+              >
+              <div>
+                <p><strong style="font-family:'Nunito'">Harrods Concession</strong></p>
+                <p>Nursery & Children’s Department, 4th Floor, Harrods, 87-135 Brompton Road, London, SW1X 7XL</p>
+                <strong style="font-family:'Nunito'">Opening Hours:</strong> Monday-Saturday 10 AM - 9 PM | Sunday 11:30
+                AM - 6 PM
+
+                <br>
+                <p style="margin-top:10px">
+                  Now available at Harrods – Explore our exclusive concession within one of the world’s most prestigious
+                  shopping destinations.
+                </p>
+              </div>
+            </div>
+            <br>
+            <div class="flex-r" style="display: flex">
+              <img loading="lazy" width="20" height="20" src="https://img.icons8.com/windows/32/link.png" alt="link">
+              <a
+                style="margin-left:5px; color:#c6aea5; font-weight:bold"
+                href="https://calendly.com/thebabycotshop/personal-shopping"
+                >Book an Appointment</a
+              >
+            </div>
+          </div>
+          <hr style="margin: 30px 0;">
+
+          <h2 class="heading">PRIVATE SHOPPING & INTERIOR DESIGN APPOINTMENTS</h2>
+          <p>
+            For those seeking a more tailored experience, we invite you to book a private consultation at our Chelsea
+            Boutique or our Harrods Concession. All inquiries are handled with the highest level of discretion and
+            confidentiality.
+          </p>
+
+          <br>
+          <p>
+            A highly curated, one-on-one experience – Our experts will guide you through our exquisite collections,
+            ensuring a seamless and luxurious journey. Limited Availability – Appointments are highly sought-after, so
+            we recommend securing your slot in advance.
+          </p>
+
+          <br>
+          <div class="flex-r" style="display: flex">
+            <img loading="lazy" width="20" height="20" src="https://img.icons8.com/windows/32/link.png" alt="link">
+            <a
+              style="margin-left:5px; color:#c6aea5; font-weight:bold"
+              href="https://calendly.com/thebabycotshop/design-direction-blueprint"
+              >Schedule Your Private Consultation</a
+            >
+          </div>
+          <hr style="margin: 30px 0;">
+          <h2 class="heading">Contact Information</h2>
+          <br>
+          <div class="contact-row large-up-hide">
+            <div class="contact-icon ico">
+              {% render 'contact-mail' %}
+            </div>
+            <div class="contact-text">
+              <div class="col col-desc">
+                {{ section.settings.email }}
+              </div>
+            </div>
+          </div>
+          <div class="contact-row large-up-hide">
+            <div class="contact-icon ico">
+              {% render 'phone' %}
+            </div>
+            <div class="contact-text">
+              <div class="col col-desc">
+                {{ section.settings.phone }}
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-row large-up-hide">
+            <div class="contact-icon ico">
+              {% render 'whatsapp' %}
+            </div>
+            <div class="contact-text">
+              <div class="col col-desc">
+                {{ section.settings.whatsapp }}
+              </div>
+            </div>
+          </div>
+
+          <div class="row small-hide">
+            <div class="col-50">
+              <div class="row contact-icos">
+                <div class="col ico">
+                  {% render 'contact-mail' %}
+                </div>
+                <div class="col col-desc">
+                  {{ section.settings.email }}
+                </div>
+              </div>
+            </div>
+            <div class="col-50">
+              <div class="row">
+                <div class="col ico">
+                  {% render 'phone' %}
+                </div>
+                <div class="col col-desc">
+                  {{ section.settings.phone }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <br>
+          <div class="row small-hide">
+            <div class="col-50">
+              <div class="row">
+                <div class="col ico">
+                  {% render 'whatsapp' %}
+                </div>
+                <div class="col col-desc">
+                  {{ section.settings.whatsapp }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <br>
+
+          <div class="desc">
+            <p>
+              Virtual Consultations Available – If you’re unable to visit in person, our virtual concierge service
+              ensures you receive the same luxury experience, wherever you are. All inquiries are handled with the
+              highest level of discretion and confidentiality.
+            </p>
+          </div>
+
+          <hr style="margin: 30px 0;">
+          <h2 class="heading">PRIVACY & DATA PROTECTION</h2>
+          <p>
+            Your privacy is important to us. All personal data is processed securely in compliance with UK GDPR and the
+            Data Protection Act 2018. Read Our Full
+            <a style="margin-left:5px; color:#c6aea5; font-weight:bold" href="/pages/privacy-policy">Privacy Policy</a>
+          </p>
+        </div>
+        <br>
+        <div class="col-1">
+          <div class="content-container">
+            <h2 class="heading">{{ section.settings.heading_two }}</h2>
+            <p class="desc">{{ section.settings.desc_two }}</p>
+            <br>
+            <div
+              class="full-img"
+              style="background: linear-gradient( rgba(0, 0, 0, 0.30) 100%, rgba(0, 0, 0, 0.03)100%),url({{section.settings.personal |  img_url: "master" }});"
+            >
+              <h3 class="anim">Personal Shopping</h3>
+              <p
+                onclick="openPersonal()"
+                class="anim"
+                style="color: white;"
+              >
+                Book Appointment {% render 'arrow-right' %}
+              </p>
+            </div>
+            <br>
+            <div
+              class="full-img"
+              style="background: linear-gradient( rgba(0, 0, 0, 0.30) 100%, rgba(0, 0, 0, 0.03)100%),url({{section.settings.interior |  img_url: "master" }});"
+            >
+              <h3 class="anim">Interior Design</h3>
+              <a href="https://calendly.com/thebabycotshop/design-direction-blueprint"
+                class="anim"
+                style="color: white;"
+              >
+                Book Appointment {% render 'arrow-right' %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br>
+      <hr style="margin: 50px 0;">
+      <div class="inner-nav">
+        <div class="nav-item-contact">
+          <a href="/pages/expert-guides" class="nav-link-contact">See Our Expert Guides</a>
+          {% render 'arrow-right' %}
+        </div>
+        <div class="nav-item-contact">
+          <a href="/pages/faqs" class="nav-link-contact">Frequently Asked Questions</a>
+          {% render 'arrow-right' %}
+        </div>
+        <div class="nav-item-contact">
+          <a href="/pages/returns-refund-policy" class="nav-link-contact">Return & Refund Policy</a>
+          {% render 'arrow-right' %}
+        </div>
+        <div class="nav-item-contact">
+          <a href="/pages/delivery-time" class="nav-link-contact">Shipping & Delivery Policy</a>
+          {% render 'arrow-right' %}
+        </div>
+        <div class="nav-item-contact">
+          <span
+            style="cursor:pointer"
+            onclick="openTrade()"
+            class="nav-link-contact"
+            >Trade Partnership</span
+          >
+          {% render 'arrow-right' %}
+        </div>
+      </div>
+      <hr style="margin: 50px 0;">
+      <br>
+      <br>
+      <div class="map-iframe">
+        <div
+          class="map-container"
+          style="overflow:hidden;max-width:100%;width:100%;height:520px;"
+        >
+          <div
+            id="g-mapdisplay"
+            style="height:100%; width:100%;max-width:100%;"
+          >
+            <iframe
+              style="height:100%;width:100%;border:0;"
+              frameborder="0"
+              src="https://www.google.com/maps/embed/v1/place?q=The+Baby+Cot+Shop,+Chelsea,+408+King's+Road,+London+SW10+0LJ,+UK&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+            ></iframe>
+          </div>
+
+          <style>
+            #g-mapdisplay .text-marker {}
+            .map-generator {
+              max-width: 100%;
+              max-height: 100%;
+              background: none;
+          </style>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "dsc",
+      "default": "<p>Contact form</p>",
+      "label": "Heading"
+    },
+
+    {
+      "type": "richtext",
+      "id": "visit",
+      "default": "<p>Chelsea Boutique</p>",
+      "label": "Chelsea Boutique & Opening time"
+    },
+
+    {
+      "type": "richtext",
+      "id": "visit2",
+      "default": "<p>Harrods Concession</p>",
+      "label": "Harrods Concession & Opening time"
+    },
+    {
+      "type": "richtext",
+      "id": "email",
+      "default": "<p>Contact form</p>",
+      "label": "Email"
+    },
+    {
+      "type": "richtext",
+      "id": "phone",
+      "default": "<p>Contact form</p>",
+      "label": "Phone"
+    },
+    {
+      "type": "richtext",
+      "id": "loc",
+      "default": "<p>Contact form</p>",
+      "label": "Location"
+    },
+    {
+      "type": "richtext",
+      "id": "whatsapp",
+      "default": "<p>Contact form</p>",
+      "label": "Whatsapp"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Contact form",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "desc",
+      "default": "<p>Contact form</p>",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "heading_two",
+      "default": "Contact form",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "desc_two",
+      "default": "<p>Contact form</p>",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "personal",
+      "label": "personal bg"
+    },
+    {
+      "type": "image_picker",
+      "id": "interior",
+      "label": "Interior bg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

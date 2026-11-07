@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_1_png_e6747cf1-e0af-4e31-b591-e4fae8ef4ea4.png",
+        "BannerM": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_1_png_e6747cf1-e0af-4e31-b591-e4fae8ef4ea4.png",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Luxuxy-Baby-Cribs_d0f20860-d963-4c55-8dd4-511276c60b5c.png",
+            "title": "",
+            "link": "shopify://collections/luxury-cribs",
+            "text": "Shop Baby Cribs"
+          }
+        },
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-baby-cot-shop_cf56b7f1-5f1a-4809-8985-86c5b3ac4b6a.png",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-cots",
+            "text": "Shop Baby Cots"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-changing-units.png",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-changing-dressers",
+            "text": "Shop Changing Units"
+          }
+        },
+        "c3ac38af-36b3-43f1-95ab-b417592eda2a": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/comfortable-rocking-chair.png",
+            "title": "",
+            "link": "shopify://collections/rockers-and-gliders",
+            "text": "SHOP NURSERY GLIDERS"
+          }
+        },
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Baby-bed-linens_0de81fc5-a8b1-4040-93ca-f4620855ef67.png",
+            "title": "",
+            "link": "shopify://collections/luxury-bed-linens-for-children",
+            "text": "Shop Baby Bed Linen"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/stylish-moses-basket_46ac70fb-797a-411c-9d39-6f17493c4e05.png",
+            "title": "",
+            "link": "shopify://collections/luxury-moses-baskets",
+            "text": "Shop Moses Baskets"
+          }
+        },
+        "55876bcb-9724-4914-b0b7-692a465759ba": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/organic-baby-clothes.png",
+            "title": "",
+            "link": "https://www.thebabycotshop.com/collections/luxury-baby-clothing",
+            "text": "Shop Baby Clothing"
+          }
+        }
+      },
+      "block_order": [
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "1a886574-7038-49c8-b157-67988b69421c",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "c3ac38af-36b3-43f1-95ab-b417592eda2a",
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "55876bcb-9724-4914-b0b7-692a465759ba"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "luxury-bed-linens-for-children",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "Our exquisite Moses baskets are crafted with utmost care using only sustainable materials. This way, they're not only your baby's best option, but very environment-friendly too. From plush bedding to the heirloom-quality construction, each of our baskets provides a snug, safe, breathable nest for your baby. You can rest assured that we’ve curated only the best to help your baby’s sleep in their early months.",
+        "embed": "<iframe width=\"560\" height=\"515\" src=\"https://www.youtube.com/embed/IcblwCdQ5LI?si=LVp_BcB2mD8fmtpa\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

@@ -1,0 +1,509 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "signature-hero": {
+      "type": "signature-hero",
+      "settings": {
+        "enable_hero": true,
+        "hero_image": "shopify://shop_images/BCS_Blog_Thumbnails_20260206_135458_0000.png",
+        "image_position": "center center",
+        "overlay_color": "#ff0a0a",
+        "overlay_opacity": 40,
+        "eyebrow": "The Signature Nursery Experience",
+        "heading": "Your baby's nursery, designed from first conversation to final detail.",
+        "subtext": "Our most comprehensive design service — a complete, designer-led process from blank room to finished space.",
+        "fee_text": "£3,500 design fee  ·  International clients do not pay VAT",
+        "button_text": "Book Your Complimentary Nursery Vision Session",
+        "button_link": "https://calendly.com/thebabycotshop/signature-nursery-experience",
+        "button_bg": "#c0b6a8",
+        "button_text_color": "#ffffff",
+        "eyebrow_color": "#ffffff",
+        "heading_color": "#ffffff",
+        "subtext_color": "#ffffff",
+        "fee_color": "#ffffff",
+        "desktop_height": 520,
+        "mobile_height": 520,
+        "content_max_width": 800,
+        "content_alignment": "center",
+        "text_alignment": "center",
+        "heading_size": 48,
+        "heading_weight": 600,
+        "subtext_size": 18,
+        "heading_size_mobile": 32,
+        "subtext_size_mobile": 16
+      }
+    },
+    "signature-two-col": {
+      "type": "signature-two-col",
+      "settings": {
+        "enable_section": true,
+        "show_text": true,
+        "show_image": true,
+        "heading": "What This Is",
+        "body_text": "<p>This is not a mood board service. It is a full design project, led by a senior designer from the first conversation through to installation day.<br/><br/>We have designed nurseries across London and internationally — from Grosvenor Crescent Mews to Little Venice, from Abu Dhabi to Switzerland. Every project begins the same way: with a conversation about how you want the room to feel, not what you want to put in it.<br/><br/>From that conversation, we handle everything.</p>",
+        "image": "shopify://shop_images/luxury-baby-girl-nursery-interior-design_305f27af-d4f8-4cc5-952a-170c24b52897.png",
+        "container_max_width": 1200,
+        "single_column_max_width": 800,
+        "gap": 48,
+        "gap_mobile": 32,
+        "align_vertical": "center",
+        "text_alignment": "left",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "body_color": "#333333",
+        "heading_size": 32,
+        "heading_weight": 600,
+        "heading_margin_bottom": 16,
+        "body_size": 16,
+        "paragraph_margin_bottom": 16,
+        "heading_size_mobile": 28,
+        "body_size_mobile": 12,
+        "image_border_radius": 8
+      }
+    },
+    "signature_two_col_JwMmwN": {
+      "type": "signature-two-col",
+      "settings": {
+        "enable_section": true,
+        "show_text": true,
+        "show_image": true,
+        "heading": "What's Included",
+        "body_text": "<ul><li>A complete nursery design concept, developed around your home, your taste, and your timeline.</li><li>Furniture selection, fabric and finish coordination, and colour palette development.</li><li>Spatial planning, layout options, and proportion guidance.</li><li>Wallpaper direction, window treatments, lighting, and finishing details.</li><li>Physical samples sent directly to you before any decisions are confirmed.</li><li>3D visuals of your finished nursery before a single order is placed.</li><li>Coordination with your architect, contractor, or interior designer where required.</li><li>A formal Order Confirmation Summary — a complete written record of every piece, finish, and lead time agreed.</li><li>A Care and Maintenance Schedule issued on installation day.</li></ul>",
+        "image": "shopify://shop_images/9BC76C48-BE1D-4C7D-A4C4-EF05C411368F.png",
+        "container_max_width": 1200,
+        "single_column_max_width": 800,
+        "gap": 48,
+        "gap_mobile": 32,
+        "align_vertical": "center",
+        "text_alignment": "left",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "body_color": "#333333",
+        "heading_size": 32,
+        "heading_weight": 600,
+        "heading_margin_bottom": 16,
+        "body_size": 16,
+        "paragraph_margin_bottom": 16,
+        "heading_size_mobile": 28,
+        "body_size_mobile": 12,
+        "image_border_radius": 8
+      }
+    },
+    "signature-stepper": {
+      "type": "signature-stepper",
+      "blocks": {
+        "step_L8LkD7": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Nursery Vision Session",
+            "step_body": "<p>We begin with a complimentary 15–20 minute conversation, held at our Chelsea boutique or remotely. This is where we understand your vision, your home, and your timeline. There is no obligation at this stage.</p>"
+          }
+        },
+        "step_tMDCFL": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Scope and Proposal",
+            "step_body": "<p>We issue a formal scope, timeline, and invoice. Once signed and the design fee received, your project opens and we begin work immediately.</p>"
+          }
+        },
+        "step_gqxVGa": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Layout and Design Direction",
+            "step_body": "<p>We review your floor plan, confirm room dimensions, and develop two layout options alongside initial mood boards, colour palette, and furniture direction. Physical fabric, paint, wood finish, and wallpaper samples are sent to you directly.</p>"
+          }
+        },
+        "step_V47zUX": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Furniture Sign-Off and Production",
+            "step_body": "<p>Once you approve your furniture selection and layout, we place your order into production immediately. This two-stage sign-off process — furniture first, finishes second — means your furniture is already being made while we finalise your fabrics, paint colours, and wallpaper. This significantly reduces your overall wait time. Note that furniture, fabric, wallpaper, and contractor costs are agreed and confirmed separate from the design fee.</p>"
+          }
+        },
+        "step_c8JMJx": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "3D Visuals and Final Confirmation",
+            "step_body": "<p>We produce 3D visuals of your nursery using your confirmed fabrics and finishes, alongside your final quotation, lead times, and delivery details. Nothing proceeds without your written confirmation.</p>"
+          }
+        },
+        "step_UfyDcE": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Contractor Works",
+            "step_body": "<p>Wallpaper hanging, curtain fitting, and any other works are completed on site while your furniture is in production. All contractor works are coordinated to finish before your furniture arrives.</p>"
+          }
+        },
+        "step_FVkwdR": {
+          "type": "step",
+          "settings": {
+            "step_number": "",
+            "step_title": "Delivery, Installation, and Handover",
+            "step_body": "<p>Furniture delivery, contractor works, and installation are coordinated on the same day wherever possible. On completion, your Care and Maintenance Schedule is issued — a complete record of every material, finish, and fabric in your nursery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_L8LkD7",
+        "step_tMDCFL",
+        "step_gqxVGa",
+        "step_V47zUX",
+        "step_c8JMJx",
+        "step_UfyDcE",
+        "step_FVkwdR"
+      ],
+      "settings": {
+        "enable_section": true,
+        "heading": "How It Works",
+        "container_max_width": 1200,
+        "step_gap_desktop": 32,
+        "step_gap_mobile": 24,
+        "content_gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "circle_color": "#c0b6a8",
+        "circle_text_color": "#ffffff",
+        "title_color": "#1a1a1a",
+        "body_color": "#333333",
+        "card_bg_mobile": "#f9f9f9",
+        "heading_size": 36,
+        "heading_weight": 600,
+        "heading_margin_bottom": 48,
+        "circle_size": 48,
+        "circle_font_size": 20,
+        "circle_font_weight": 600,
+        "title_size": 20,
+        "title_weight": 600,
+        "title_margin_bottom": 8,
+        "body_size": 16,
+        "circle_size_mobile": 40,
+        "circle_font_size_mobile": 18,
+        "title_size_mobile": 18,
+        "body_size_mobile": 14
+      }
+    },
+    "signature-feature-image": {
+      "type": "signature-feature-image",
+      "settings": {
+        "enable_section": true,
+        "image": "shopify://shop_images/Creating_a_British-Inspired_Nursery_in_Your_Gulf_Home.png",
+        "image_position": "center center",
+        "head": "",
+        "caption": "",
+        "caption_color": "#ffffff",
+        "caption_size": 16,
+        "caption_weight": 500,
+        "caption_bottom": 20,
+        "caption_left": 24,
+        "caption_size_mobile": 14,
+        "caption_bottom_mobile": 16,
+        "caption_left_mobile": 16,
+        "gradient_start": "rgba(0,0,0,0)",
+        "gradient_end": "#00000099",
+        "gradient_height": 35,
+        "desktop_height": 400,
+        "mobile_height": 280
+      }
+    },
+    "production-timelines": {
+      "type": "production-timelines",
+      "settings": {
+        "enable_section": true,
+        "heading": "Production Timelines",
+        "timeline_1_text": "<p>BCS Collection Furniture: Approximately 8-10 Weeks from Order Confirmation</p>",
+        "timeline_2_text": "<p>Italian Handcrafted Furniture: Approximately 14–16 Weeks from Order Confirmation</p>",
+        "footnote": "Exact lead times are confirmed at the point of order.",
+        "container_max_width": 1200,
+        "items_gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "text_alignment": "left",
+        "background_color": "#f3efea",
+        "heading_color": "#1a1a1a",
+        "border_color": "#c0b6a8",
+        "item_text_color": "#1a1a1a",
+        "footnote_color": "#666666",
+        "border_width": 3,
+        "border_left_padding": 20,
+        "heading_size": 28,
+        "heading_weight": 600,
+        "heading_margin_bottom": 32,
+        "item_font_size": 18,
+        "footnote_font_size": 14,
+        "footnote_margin_top": 32,
+        "heading_size_mobile": 24,
+        "item_font_size_mobile": 16,
+        "border_left_padding_mobile": 16,
+        "footnote_font_size_mobile": 12
+      }
+    },
+    "signature-info-block": {
+      "type": "signature-info-block",
+      "settings": {
+        "enable_section": true,
+        "heading": "Already Completed The Nursery Edit?",
+        "body_text": "<p>If you have already completed the Nursery Edit, your £395 fee is credited in full against the Signature Nursery Experience design fee.</p><p>The Nursery Edit is not a prerequisite, but for clients who want to explore their design direction before committing to a full project, it is a natural first step.</p>",
+        "link_text": "Learn more about The Nursery Edit",
+        "link_url": "https://www.thebabycotshop.com/pages/luxury-nursery-interior-design",
+        "container_max_width": 1200,
+        "gap": 48,
+        "align_vertical": "center",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "card_bg_color": "#f3efea",
+        "card_border_radius": 0,
+        "card_padding_top": 40,
+        "card_padding_right": 40,
+        "card_padding_bottom": 40,
+        "card_padding_left": 40,
+        "background_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "body_color": "#333333",
+        "link_color": "#1a1a1a",
+        "heading_size": 28,
+        "heading_weight": 600,
+        "heading_margin_bottom": 16,
+        "body_size": 16,
+        "body_margin_bottom": 24,
+        "paragraph_margin_bottom": 16,
+        "link_size": 16,
+        "link_weight": 500,
+        "link_decoration": "none",
+        "heading_size_mobile": 24,
+        "body_size_mobile": 15,
+        "link_size_mobile": 15
+      }
+    },
+    "project-preview": {
+      "type": "project-preview",
+      "blocks": {
+        "project_VNFwDx": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/Little-Venice-London-nursery.png",
+            "location_name": "Little Venice, London"
+          }
+        },
+        "project_fANHbG": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/Grosvenor-Crescent-Mews-London.png",
+            "location_name": "Grosvenor Crescent Mews, London"
+          }
+        },
+        "project_JDAYa4": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/Chelsea.png",
+            "location_name": "W2, London"
+          }
+        },
+        "project_kcVyUc": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/compact-nursery-room.png",
+            "location_name": "Dulwich, London"
+          }
+        },
+        "project_LcQHD8": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/Hampstead-London.png",
+            "location_name": "Hampstead, London"
+          }
+        },
+        "project_kc6jRH": {
+          "type": "project",
+          "settings": {
+            "project_image": "shopify://shop_images/White_Aesthetic_Interior_Zoom_Virtual_Background.png",
+            "location_name": "Chelsea, London"
+          }
+        }
+      },
+      "block_order": [
+        "project_VNFwDx",
+        "project_fANHbG",
+        "project_JDAYa4",
+        "project_kcVyUc",
+        "project_LcQHD8",
+        "project_kc6jRH"
+      ],
+      "settings": {
+        "enable_section": true,
+        "heading": "Our Recent Projects",
+        "container_max_width": 1200,
+        "grid_gap": 8,
+        "grid_gap_mobile": 16,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#ffffff",
+        "heading_color": "#1a1a1a",
+        "location_color": "#ffffff",
+        "overlay_height": 30,
+        "overlay_opacity": 50,
+        "heading_size": 36,
+        "heading_weight": 600,
+        "heading_margin_bottom": 48,
+        "location_size": 16,
+        "location_weight": 500,
+        "location_bottom": 16,
+        "location_left": 16,
+        "heading_size_mobile": 28,
+        "location_size_mobile": 14,
+        "location_bottom_mobile": 12,
+        "location_left_mobile": 12,
+        "image_border_radius": 0
+      }
+    },
+    "signature-faq": {
+      "type": "signature-faq",
+      "blocks": {
+        "faq_jTAtMm": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the design fee separate from the cost of furniture?",
+            "answer": "<p>Yes. The £3,500 design fee covers the full design service from first conversation to installation. Furniture, fabrics, wallpaper, and contractor costs are agreed and confirmed separately.</p>"
+          }
+        },
+        "faq_J9ANEV": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you work with my existing interior designer or architect?",
+            "answer": "<p>Yes. We regularly work alongside architects, interior designers, and contractors. We are experienced in working within an existing design framework, and coordinate with your wider team throughout.</p>"
+          }
+        },
+        "faq_pYnTyY": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you work internationally?",
+            "answer": "<p>Yes. For clients outside London, the process is conducted either remotely or on-site, based on your preference. When conducted remotely, we request floor plans and room measurements and conduct all presentations and review calls via video. When conducted on-site, our design team will travel down to your location. Travel expenses are separate. International clients do not pay VAT.</p>"
+          }
+        },
+        "faq_riP37z": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does the process take from start to finish?",
+            "answer": "<p>The design phase takes approximately four weeks. Furniture production runs in parallel with contractor works, taking 8–10 weeks for the BCS Collection and 14–16 weeks for Italian handcrafted pieces. We recommend beginning the process at least five months before your expected due date. Exact lead times are confirmed at the point of order.</p>"
+          }
+        },
+        "faq_rQx6T3": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I'm not ready to commit to a full project yet?",
+            "answer": "<p>Begin with a complimentary Nursery Vision Session. It is 15–20 minutes, there is no obligation, and it will give you a clear sense of whether this is the right service for where you are.</p>"
+          }
+        },
+        "faq_FaQrAj": {
+          "type": "faq",
+          "settings": {
+            "question": "Do bespoke terms and conditions apply?",
+            "answer": "<p>Yes. As with all made-to-order and bespoke pieces at The Baby Cot Shop, our bespoke terms and conditions apply. Full details are provided at the point of agreement.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_jTAtMm",
+        "faq_J9ANEV",
+        "faq_pYnTyY",
+        "faq_riP37z",
+        "faq_rQx6T3",
+        "faq_FaQrAj"
+      ],
+      "settings": {
+        "enable_section": true,
+        "heading": "Frequently Asked Questions",
+        "container_max_width": 1200,
+        "accordion_max_width": 800,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "question_padding": 20,
+        "answer_padding_bottom": 24,
+        "max_height": 400,
+        "background_color": "#ffffff",
+        "divider_color": "#e8e0d8",
+        "heading_color": "#1a1a1a",
+        "question_color": "#1a1a1a",
+        "answer_color": "#333333",
+        "icon_color": "#1a1a1a",
+        "heading_size": 36,
+        "heading_weight": 600,
+        "heading_margin_bottom": 48,
+        "question_size": 18,
+        "question_weight": 600,
+        "answer_size": 16,
+        "icon_size": 22,
+        "heading_size_mobile": 28,
+        "question_size_mobile": 16,
+        "question_padding_mobile": 16,
+        "answer_size_mobile": 14,
+        "icon_size_mobile": 20
+      }
+    },
+    "signature-cta": {
+      "type": "signature-cta",
+      "settings": {
+        "enable_section": true,
+        "heading": "Ready to Begin?",
+        "description": "<p>The first step is a complimentary Nursery Vision Session, a relaxed conversation about your nursery, your home, and how you would like to move forward.</p>",
+        "button_text": "Book Your Nursery Vision Session",
+        "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session?back=1",
+        "container_max_width": 800,
+        "description_max_width": 500,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "heading_margin_bottom": 14,
+        "description_margin_bottom": 24,
+        "background_color": "#f9f6f3",
+        "heading_color": "#555555",
+        "description_color": "#777777",
+        "button_bg": "#c0b6a8",
+        "button_text_color": "#ffffff",
+        "heading_size": 32,
+        "heading_weight": 300,
+        "description_size": 13,
+        "button_size": 14,
+        "button_weight": 500,
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 32,
+        "button_border_radius": 4,
+        "heading_size_mobile": 28,
+        "description_size_mobile": 12,
+        "button_size_mobile": 13,
+        "button_padding_vertical_mobile": 10,
+        "button_padding_horizontal_mobile": 24
+      }
+    }
+  },
+  "order": [
+    "signature-hero",
+    "signature-two-col",
+    "signature_two_col_JwMmwN",
+    "signature-stepper",
+    "signature-feature-image",
+    "production-timelines",
+    "signature-info-block",
+    "project-preview",
+    "signature-faq",
+    "signature-cta"
+  ]
+}

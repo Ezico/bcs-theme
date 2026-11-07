@@ -1,0 +1,166 @@
+{% render 'interior-shared-css' %}
+<section class="comparison-section">
+  <h2 class="comparison-title">{{ section.settings.title }}</h2>
+
+  <div class="comparison-table">
+    <div class="table-header">
+      <div></div>
+      <div>{{ section.settings.col_1 }}</div>
+      <div>{{ section.settings.col_2 }}</div>
+      <div>{{ section.settings.col_3 }}</div>
+    </div>
+
+    {% for block in section.blocks %}
+      <div class="table-row">
+        <div class="table-cell">{{ block.settings.label }}</div>
+        <div class="table-cell" data-col="{{ section.settings.col_1 | strip_html }}">
+          {{ block.settings.col_1_val }}
+        </div>
+        <div class="table-cell" data-col="{{ section.settings.col_2 | strip_html }}">
+          {{ block.settings.col_2_val }}
+        </div>
+        <div class="table-cell" data-col="{{ section.settings.col_3 | strip_html }}">
+          {{ block.settings.col_3_val }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .comparison-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table-header, .table-row {
+    display: table-row;
+  }
+
+  .table-header div, .table-cell {
+    display: table-cell;
+    padding: 10px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+
+  .table-header {
+    font-weight: bold;
+    background: #f9f9f9;
+  }
+
+  /* ---- MOBILE STYLING ---- */
+  @media (max-width: 768px) {
+    .comparison-table {
+      display: block;
+    }
+
+    .table-header {
+      display: none; /* Hide desktop headers */
+    }
+
+    .table-row {
+      display: block;
+      margin-bottom: 20px;
+      border: 1px solid #eee;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .table-row .table-cell {
+      display: block;
+      border: none;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    .table-row .table-cell:first-child {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #000;
+    }
+
+    .table-row .table-cell:not(:first-child)::before {
+      content: attr(data-col) ": ";
+      display: block;
+        font-weight: 700;
+        margin-right: 6px;
+      {% comment %} color: #531aac; /* brand purple highlight */ {% endcomment %}
+      {% comment %} display: inline-block;
+      margin-right: 6px; {% endcomment %}
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Comparison Table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Compare Our Services"
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1 Header",
+      "default": "Let's Get Acquainted<br>Free"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2 Header",
+      "default": "Your Nursery Design<br>(£5.50)"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Column 3 Header",
+      "default": "Full Interior<br>Design Service"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Row Label",
+          "default": "Duration"
+        },
+        {
+          "type": "text",
+          "id": "col_1_val",
+          "label": "Column 1 Value",
+          "default": "15-30 mins"
+        },
+        {
+          "type": "text",
+          "id": "col_2_val",
+          "label": "Column 2 Value",
+          "default": "60 mins"
+        },
+        {
+          "type": "text",
+          "id": "col_3_val",
+          "label": "Column 3 Value",
+          "default": "Custom"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

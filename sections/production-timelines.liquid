@@ -1,0 +1,350 @@
+{% comment %}
+  Production Timelines Section
+  Two lines with left border accent, not a table.
+  Displays lead times for BCS Collection and Italian handcrafted furniture.
+{% endcomment %}
+
+{% if section.settings.enable_section %}
+  <div class="production-timelines section-{{ section.id }}">
+    <div class="production-timelines__container">
+      {% if section.settings.heading != blank %}
+        <h2 class="production-timelines__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      <div class="production-timelines__items">
+        {% if section.settings.timeline_1_text != blank %}
+          <div class="production-timelines__item">
+            {{ section.settings.timeline_1_text }}
+          </div>
+        {% endif %}
+        {% if section.settings.timeline_2_text != blank %}
+          <div class="production-timelines__item">
+            {{ section.settings.timeline_2_text }}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.footnote != blank %}
+        <div class="production-timelines__footnote">
+          {{ section.settings.footnote }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      background: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .production-timelines__container {
+      max-width: {{ section.settings.container_max_width }}px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .production-timelines__heading {
+      font-family: 'Cormorant', serif;
+      font-size: {{ section.settings.heading_size }}px;
+      font-weight: {{ section.settings.heading_weight }};
+      margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+      color: {{ section.settings.heading_color }};
+      text-align: {{ section.settings.text_alignment }};
+    }
+    .production-timelines__items {
+      display: flex;
+      flex-direction: column;
+      gap: {{ section.settings.items_gap }}px;
+    }
+    .production-timelines__item {
+      padding-left: {{ section.settings.border_left_padding }}px;
+      border-left: {{ section.settings.border_width }}px solid {{ section.settings.border_color }};
+      font-size: {{ section.settings.item_font_size }}px;
+      line-height: 1.5;
+      color: {{ section.settings.item_text_color }};
+    }
+    .production-timelines__footnote {
+      margin-top: {{ section.settings.footnote_margin_top }}px;
+      font-size: {{ section.settings.footnote_font_size }}px;
+      color: {{ section.settings.footnote_color }};
+      text-align: {{ section.settings.text_alignment }};
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .production-timelines__heading {
+        font-size: {{ section.settings.heading_size_mobile }}px;
+      }
+      .production-timelines__item {
+        font-size: {{ section.settings.item_font_size_mobile }}px;
+        padding-left: {{ section.settings.border_left_padding_mobile }}px;
+      }
+      .production-timelines__footnote {
+        font-size: {{ section.settings.footnote_font_size_mobile }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Production Timelines",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Production timelines"
+    },
+    {
+      "type": "richtext",
+      "id": "timeline_1_text",
+      "label": "Timeline item 1",
+      "default": "<p>BCS Collection furniture: approximately 8–10 weeks from order confirmation.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "timeline_2_text",
+      "label": "Timeline item 2",
+      "default": "<p>Italian handcrafted furniture: approximately 14–16 weeks from order confirmation.</p>"
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "Exact lead times are confirmed at the point of order."
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "items_gap",
+      "label": "Gap between timeline items (px)",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Left border color",
+      "default": "#C0B6A8"
+    },
+    {
+      "type": "color",
+      "id": "item_text_color",
+      "label": "Timeline item text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "footnote_color",
+      "label": "Footnote color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Border & Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Left border width (px)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_left_padding",
+      "label": "Left padding (space between border and text) (px)",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size (px)",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "min": 400,
+      "max": 800,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "Heading margin bottom (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_font_size",
+      "label": "Timeline item font size (px)",
+      "min": 14,
+      "max": 24,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "footnote_font_size",
+      "label": "Footnote font size (px)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "footnote_margin_top",
+      "label": "Footnote margin top (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Adjustments"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading font size (px) - mobile",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_font_size_mobile",
+      "label": "Timeline item font size (px) - mobile",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_left_padding_mobile",
+      "label": "Left padding (px) - mobile",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "footnote_font_size_mobile",
+      "label": "Footnote font size (px) - mobile",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Production Timelines"
+    }
+  ]
+}
+{% endschema %}

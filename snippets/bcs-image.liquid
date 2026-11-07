@@ -1,0 +1,16 @@
+{%- comment -%}
+  Responsive image. Params: image, sizes (default 100vw), widths (comma list), loading (lazy|eager), class
+{%- endcomment -%}
+{%- assign ws = widths | default: '400,800,1200,1600' | split: ',' -%}
+{%- capture srcset -%}{%- for x in ws -%}{%- assign n = x | strip | plus: 0 -%}{{ image | image_url: width: n }} {{ n }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
+<img
+  src="{{ image | image_url: width: 1200 }}"
+  srcset="{{ srcset }}"
+  sizes="{{ sizes | default: '100vw' }}"
+  width="{{ image.width }}"
+  height="{{ image.height }}"
+  alt="{{ image.alt | default: alt | escape }}"
+  loading="{{ loading | default: 'lazy' }}"
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  style="object-position: {{ image.presentation.focal_point | default: '50% 50%' }}"
+>

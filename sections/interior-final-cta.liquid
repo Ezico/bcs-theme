@@ -1,0 +1,104 @@
+{% schema %}
+{
+  "name": "Final CTA Footer",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background color",
+      "default": "#f9f6f1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Still not sure where to begin?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Description",
+      "default": "Book a free Discovery Call—we’d love to meet you."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Book Your Free Discovery Call"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background color",
+      "default": "#d8c5a6"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Final CTA Footer"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="final-cta-footer" style="background-color: {{ section.settings.section_bg }};">
+  <div class="container">
+    <div class="final-cta-footer-content">
+      <h2 class="final-cta-footer-title">{{ section.settings.title }}</h2>
+      <p class="final-cta-footer-subtitle">{{ section.settings.subtitle }}</p>
+      {% if section.settings.button_link != blank %}
+        <a
+          href="{{ section.settings.button_link }}"
+          class="final-cta-footer-button"
+          style="background-color: {{ section.settings.button_bg }};"
+        >
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<style>
+  .final-cta-footer {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .final-cta-footer-title {
+      {% comment %} font-size: 2rem; {% endcomment %}
+      margin-bottom: 10px;
+    }
+
+    .final-cta-footer-subtitle {
+      {% comment %} font-size: 1.125rem; {% endcomment %}
+      margin-bottom: 20px;
+    }
+
+    .final-cta-footer-button {
+      display: inline-block;
+      padding: 12px 28px;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .final-cta-footer-button:hover {
+      filter: brightness(0.9);
+    }
+
+    @media (max-width: 768px) {
+      .final-cta-footer-title {
+        {% comment %} font-size: 1.5rem; {% endcomment %}
+      }
+      .final-cta-footer-subtitle {
+        {% comment %} font-size: 1rem; {% endcomment %}
+      }
+    }
+</style>

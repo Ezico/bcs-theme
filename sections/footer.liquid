@@ -1,0 +1,584 @@
+{{ 'trade.js' | asset_url | script_tag }}
+{{ 'contact.css' | asset_url | stylesheet_tag }}
+{{ 'faq.css' | asset_url | stylesheet_tag }}
+{{ 'faq.js' | asset_url | script_tag }}
+
+<style>
+  .footer__legal-strip {
+    text-align: center;
+    padding-top: 20px;
+    margin-bottom: 10px;
+  }
+  .footer__legal-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+  }
+  .footer__legal-link a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer__legal-link a:hover {
+    text-decoration: underline;
+  }
+  .footer__legal-separator {
+    margin: 0 6px;
+    color: inherit;
+    opacity: 0.6;
+    cursor: default;
+    user-select: none;
+  }
+  .footer__legal-links li {
+    display: inline-block;
+  }
+  @media(max-width:760px){
+    .footer-row img {
+      width: 60px;
+    }
+    .col-footer{
+      margin-top:25px;
+      width:100%!important;
+    }
+  }
+  .col-footer{
+    width:50%;
+    font-size:14px;
+  }
+  .footer-row{
+    display: flex;
+    gap:10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .footer-row img {
+    width: 100px;
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-section-66fd6bc5038d1571408900b5 {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-content{
+    margin:0!important
+  }
+  .siq_bR {
+    bottom: 75px!important;
+    right: 10px;
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-field-container-66fd70e8407de44ead492e73{
+    padding-left:0!important
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-field-container-66fd6bd6038d1571408900bc{
+    padding-left:0!important
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-field-container-66fd6be0038d1571408900bd{
+    padding-left:0!important
+  }
+  .omnisend-form-66fd6c9f8ed126d423a06b46-action-container-66fd6be6038d1571408900be{
+    padding-left:0!important
+  }
+</style>
+
+{% comment %} trade form (unchanged) {% endcomment %}
+<div id="tradeModal" class="cartmodal">
+  <div class="cartmodal-content" style="max-width:450px">
+    <span onclick="closeModalTrade()" class="close">&times;</span>
+    <div id="tradestage1" class="stage_1 anim">
+      <div>
+        <h4>Trade Application</h4>
+        <p>
+          Thank you for your interest in partnering with The Baby Cot Shop. We are proud to partner with a select number
+          of interior designers and architects. Fill in the form below and we will contact you by email if your
+          application is accepted.
+        </p>
+      </div>
+      <br>
+      <div class="start" style="text-align: right;">
+        <a class="next_btn" onclick="openTradeForm(this)">Continue</a>
+      </div>
+    </div>
+
+    <div class="no-show">
+      {% form 'contact', return_to: '/pages/trade-form-success' %}
+        <input type="hidden" name="contact[from]" value="Trade Application Form">
+        <div id="tradestage2" class="stage_2 anim" style="display: none;">
+          <p id="back-1" onclick="open1()">{% render 'long-arrow-left' %} Go back</p>
+          <h4>Trade Application - Business Details</h4>
+          <div class="progress">
+            <div class="bar" style="width:50%; display:block"></div>
+          </div>
+          <p id="thide-error" style="color:#f90000;display:none">Please fill all required fields</p>
+          <div style="text-align:left">
+            {{ form.errors | default_errors }}
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="first-name">Business Name</label>
+              <input placeholder="Enter Business name" type="text" name="contact[business_name]" id="business-name">
+            </div>
+            <div class="field-container">
+              <label for="vat">VAT/ TAX ID</label>
+              <input placeholder="Enter VAT/ TAX ID" type="text" name="contact[VAT/ TAX ID]" id="vat">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="name">Contact Name</label>
+              <input placeholder="Contact Name" type="text" name="contact[contact name]" id="tname">
+            </div>
+            <div class="field-container">
+              <label for="name">Trading Name (if different)</label>
+              <input placeholder="Trading Name" type="text" name="contact[trading name]" id="tname">
+            </div>
+          </div>
+          <div class="field-container">
+            <label for="business-type">Business type e.g Architect, Interior Designer</label>
+            <input placeholder="Enter Business type" type="text" name="contact[business type]" id="business-type">
+          </div>
+          <br>
+          <a class="next_btn" onclick="openTradeNext()">Next</a>
+        </div>
+        <div id="tradestage3" class="stage_3 anim" style="display: none;">
+          <p id="back-2" onclick="open2()">{% render 'long-arrow-left' %} Go back</p>
+          <h4>Trade Application - Business Details</h4>
+          <div class="progress">
+            <div class="bar" style="width:100%; display:block"></div>
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="tstreet">Street Address</label>
+              <input placeholder="Enter street address" type="text" name="contact[street]" id="tstreet">
+            </div>
+            <div class="field-container">
+              <label for="vat">VAT/ TAX ID</label>
+              <input placeholder="Enter VAT/TAX ID" type="text" name="contact[VAT/TAX ID]" id="tvat">
+            </div>
+          </div>
+          <div class="field-container">
+            <label for="address-two">Address Line 2</label>
+            <input type="text" placeholder="Enter address" id="maincontact" name="contact[Address Line 2]">
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="tcity">City</label>
+              <input placeholder="Enter City" type="text" name="contact[city]" id="tcity">
+            </div>
+            <div class="field-container">
+              <label for="state">State/Region/Province</label>
+              <input placeholder="Enter State/Region/Province" type="text" name="contact[State/Region/Province]" id="tstate">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field-container">
+              <label for="zip">Zip Code</label>
+              <input placeholder="Enter Zip code" type="text" name="contact[zip-code]" id="tzip">
+            </div>
+            <div class="field-container">
+              <label for="country">Country</label>
+              <select name="country" id="tcountry">
+                {{ all_country_option_tags }}
+              </select>
+            </div>
+          </div>
+          <div class="field-container">
+            <label for="phone">Phone</label>
+            <input type="text" placeholder="Enter address" id="tphone" name="contact[Phone]">
+          </div>
+          <div class="field-container">
+            <label for="email">Email</label>
+            <input type="email" placeholder="Enter Email address" id="temail" name="contact[email]">
+          </div>
+          <br>
+          <a class="next_btn" onclick="openTradeThird()">Next</a>
+        </div>
+        <div id="tradestage4" style="display: none;" class="stage_3 anim">
+          <p id="back-1" onclick="open3()">{% render 'long-arrow-left' %} Go back</p>
+          <h4>Trade Application - Agreement</h4>
+          <div class="progress">
+            <div class="bar" style="width:50%; display:block"></div>
+          </div>
+          <div class="agreement">
+            <ul>
+              <li>Discount privilege is non-transferable to clients, purchasing agents or any third party.</li>
+              <li>Payment is due at time of order.</li>
+              <li>There is no discount on delivery & assembly charges.</li>
+              <li>Some items are excluded from the discount, contact us to enquire</li>
+              <li>By accepting membership to The Baby Cot Shop's Trade Membership scheme, you agree that you will purchase The Baby Cot Shop's products for the sole purpose of conducting business with an individual client, and that you will not resell such merchandise to the general public through retail stores, the internet, printed materials, or any other means.</li>
+              <li>By applying to our Trade Program, you agree that the email addresses you give us as contacts will be added to our email marketing list. However, if you do not want to receive these marketing emails, you may opt out via the link at the bottom of our marketing emails at any time.</li>
+              <li>Membership may be denied or terminated at any time, with or without cause, at The Baby Cot Shop's sole discretion.</li>
+              <li>We may request evidence of suitability to our trade program. For full terms and conditions visit <a href="www.thebabycotshop.com/terms-conditions">www.thebabycotshop.com/terms-conditions</a></li>
+              <input type="checkbox">
+              <span style="font-size:14px">I confirm, on behalf of the company I represent, that I agree with the terms & conditions of membership</span>
+            </ul>
+            <br>
+            <div style="dislay:right">
+              <button class="next_btn" type="submit">Submit form</button>
+            </div>
+          </div>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="user-form">
+    <div class="page-width">
+      <div class="inline-item">
+        <h3 class="mum_sqd_title">{{ section.settings.msq_heading }}</h3>
+        <p class="mum_sqd_sub_title">
+          Enter your email below to be the first to know about new collections and product launches.
+        </p>
+      </div>
+      <div id="omnisend-embedded-v2-66fd6c9f8ed126d423a06b46"></div>
+    </div>
+  </div>
+
+  <div class="page-width">
+    <div class="footer-items">
+      <div class="company about_bcs">
+        <img src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/image_6.png" class="logo_footer">
+        <div class="footer-items">
+          <div class="col-footer">{{ section.settings.openingTime }}</div>
+          <div class="col-footer">{{ section.settings.openingHarrold }}</div>
+        </div>
+      </div>
+
+      {% comment %} ===== DYNAMIC MENU COLUMNS (Block-based) ===== {% endcomment %}
+      <div class="faqaccordion no-mobile">
+        {% for block in section.blocks %}
+          {% if block.type == 'link_list' %}
+            <div class="at-item">
+              <div class="at-title">
+                <h2>{{ block.settings.heading | default: 'Menu' }}</h2>
+                {% render 'arrow-down' %}
+              </div>
+              <div class="at-tab">
+                <div class="company">
+                  <ul>
+                    {% for link in linklists[block.settings.menu].links %}
+                     
+                        <li>
+                          <a href="{{ link.url }}">{{ link.title }}</a>
+                        </li>
+                     
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% comment %} Social Links section (static) {% endcomment %}
+        <div class="at-item active">
+          <div class="at-title">
+            <h2 class="footer_header">Stay connected with us on</h2>
+            {% render 'arrow-down' %}
+          </div>
+          <div class="at-tab" style="display:block">
+            <div class="social-links">
+              <a href="{{ settings.social_instagram_link }}">
+                {% render 'instagram-icon' %}
+              </a>
+              <a href="{{ settings.social_facebook_link }}">
+                {% render 'facebook-icon' %}
+              </a>
+              <a href="{{ settings.social_pinterest_link }}">
+                {% render 'pinterest-icon' %}
+              </a>
+              <a href="{{ settings.social_linkdin_link }}">
+                {% render 'linkdin-icon' %}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {% comment %} Payment Methods section (static) {% endcomment %}
+        <div class="at-item active">
+          <div class="at-title">
+            <h2 class="footer_header">Payment Methods</h2>
+            {% render 'arrow-down' %}
+          </div>
+          <div class="at-tab" style="display:block">
+            <div class="footer__payment">
+              <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+              <ul class="list list-payment" role="list">
+                {% assign allowed_payment_types = "visa,master,american_express,apple_pay,manual" | split: ',' %}
+                {% for type in shop.enabled_payment_types %}
+                  {% if allowed_payment_types contains type %}
+                    <li class="list-payment__item">
+                      {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                    </li>
+                  {% endif %}
+                {% endfor %}
+                <li class="list-payment__item">
+                  <img loading="lazy" height="24px" width="38px" src="https://cdn.shopify.com/s/files/1/0603/5190/5997/files/klarna.png?v=1720136956">
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} ===== MOBILE MENUS (Dynamic) ===== {% endcomment %}
+      {% for block in section.blocks %}
+        {% if block.type == 'link_list' %}
+          <div class="company no-desktop">
+            <h2 class="footer_header">{{ block.settings.heading | default: 'Menu' }}</h2>
+            <ul>
+              {% for link in linklists[block.settings.menu].links %}
+                
+                  <li>
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                  </li>
+              
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% comment %} Mobile Social & Payment (static) {% endcomment %}
+      <div class="company socials no-desktop">
+        <h2 class="footer_header">Stay connected with us on</h2>
+        <div class="social-links">
+          <a href="{{ settings.social_instagram_link }}">
+            {% render 'instagram-icon' %}
+          </a>
+          <a href="{{ settings.social_facebook_link }}">
+            {% render 'facebook-icon' %}
+          </a>
+          <a href="{{ settings.social_pinterest_link }}">
+            {% render 'pinterest-icon' %}
+          </a>
+          <a href="{{ settings.social_linkdin_link }}">
+            {% render 'linkdin-icon' %}
+          </a>
+        </div>
+        <h2 class="footer_header no-desktop">Payment Methods</h2>
+        <div class="footer__payment">
+          <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+          <ul class="list list-payment" role="list">
+            {% assign allowed_payment_types = "visa,master,american_express,apple_pay,manual" | split: ',' %}
+            {% for type in shop.enabled_payment_types %}
+              {% if allowed_payment_types contains type %}
+                <li class="list-payment__item">
+                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                </li>
+              {% endif %}
+            {% endfor %}
+            <li class="list-payment__item">
+              <img loading="lazy" height="24px" width="38px" src="https://cdn.shopify.com/s/files/1/0603/5190/5997/files/klarna.png?v=1720136956">
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-last" style="text-align:center">
+      <h2 class="section_heading">TRUSTED BY THE WORLD'S FINEST</h2>
+      <div class="footer-row">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_12.png?v=1746979777">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_8_1.png?v=1746979778">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_1_1.png?v=1746979780">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_11.png?v=1746979778">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_4_1.png?v=1746979775">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_7_1.png?v=1746979766">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_9.png?v=1746979769">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_13.png?v=1746979785">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_2_1.png?v=1746979777">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_10.png?v=1746979779">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_5_1.png?v=17469797697">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/Untitled_design.zip_-_6_1.png?v=1746979782">
+        <img loading="lazy" src="https://www.thebabycotshop.com/cdn/shop/files/TheLindo_wing_at_St_Mary_s_Hospital.png?v=1778486116">
+      </div>
+
+      <div class="footer__legal-strip">
+        {% if linklists['footer-legal'].links.size > 0 %}
+          <ul class="footer__legal-links">
+            {% for link in linklists['footer-legal'].links %}
+              <li class="footer__legal-link">
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+              {% unless forloop.last %}
+                <li class="footer__legal-separator" aria-hidden="true">·</li>
+              {% endunless %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <hr style="border: 1px solid #D2D2D2;margin-bottom:2px">
+      <span>© 2012–{{ 'now' | date: '%Y' }}, The Baby Cot Shop. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "openingTime",
+      "default": "<p>Opening Times: Mon to Sat, 10am to 6pm. Sunday is closed.</p>",
+      "label": "Opening time Shop"
+    },
+    {
+      "type": "richtext",
+      "id": "openingHarrold",
+      "default": "<p>Opening Times: Mon to Sat, 10am to 6pm. Sunday is closed.</p>",
+      "label": "Opening time Harrods"
+    },
+    {
+      "type": "text",
+      "id": "msq_heading",
+      "default": "Join our Mama Tribe",
+      "label": "Newsletter Heading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "Enable newsletter"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_heading",
+      "default": "Subscribe to our emails",
+      "label": "Newsletter heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "default": true,
+      "label": "Enable follow on Shop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "default": true,
+      "label": "Show social links"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "Enable country selector"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "Enable language selector"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "default": true,
+      "label": "Enable payment icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "default": false,
+      "label": "Show policy links"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Menu heading",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Choose menu",
+          "info": "Select the link list to display in this column"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Company",
+          "menu": "company"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Resources",
+          "menu": "resources"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Legal & Policies",
+          "menu": "legal"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+{% schema %}
+{
+  "name": "About Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "About The Baby Cot Shop"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "First Paragraph",
+      "default": "Founded in Chelsea, London, The Baby Cot Shop creates refined interiors for discerning families. From handcrafted cot beds to complete nursery design, our work is guided by timeless elegance, safety, and personal service."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Second Paragraph",
+      "default": "Our clients include royal families, international VIPs, and parents who believe that their baby's space should feel as special as the moments they'll share within it."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+    .about-section {
+      padding: 5rem 1rem;
+      background-color: #F3EFEA;
+    }
+
+    .about-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-title {
+     color: #666;
+    font-family: Cormorant;
+    font-weight: 700;
+    margin: 10px 0;
+    text-transform: uppercase;
+  }
+    .about-content {
+      max-width: none;
+      margin: 0 auto;
+      color: rgba(26, 26, 26, 0.8);
+      line-height: 1.75;
+    }
+
+    .about-text {
+      {% comment %} font-size: 1.125rem; {% endcomment %}
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .about-title {
+        font-size: 4rem;
+      }
+
+      .about-text {
+        {% comment %} font-size: 1.25rem; {% endcomment %}
+      }
+    }
+</style>
+
+<section class="about-section">
+  <div class="about-container">
+    <h2 class="about-title">{{ section.settings.title }}</h2>
+    <div class="about-content">
+      <p class="about-text">{{ section.settings.text_1 }}</p>
+      <p class="about-text">{{ section.settings.text_2 }}</p>
+    </div>
+  </div>
+</section>

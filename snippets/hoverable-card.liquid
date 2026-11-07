@@ -1,0 +1,52 @@
+<style>
+  /* "Shop Now" link styled as a clear button */
+  .hover-card-details .card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 12px 22px;
+    min-height: 44px; /* comfortable tap target on mobile */
+    box-sizing: border-box;
+    color: #fff;
+    background: #b5a48f;
+    border: 1.5px solid #b5a48f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .hover-card-details .card-link:hover,
+  .hover-card-details .card-link:focus-visible {
+    background: #9c8b76;
+    border-color: #9c8b76;
+    color: #fff;
+  }
+  .hover-card-details .card-link .card-arrow {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    color: inherit;
+  }
+  .hover-card-details .card-link .card-arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+</style>
+
+<div class="hover-container">
+  <div class="img-hover-zoom">
+    <img src="{{ image }}" alt="{{ title | strip_html | escape }}" loading="lazy">
+  </div>
+  <div class="hover-card-details">
+    <h2>{{ title }}</h2>
+    <p>{{ desc }}</p>
+    {%- if link != blank -%}
+      <a href="{{ link }}" class="card-link">Shop now
+        <span class="card-arrow">{% render 'arrow-right' %}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,156 @@
+{% render 'interior-shared-css' %}
+<section class="service-options-section" style="padding: 40px 0; background-color: {{ section.settings.section_bg }};">
+  <main class="main-content">
+    <div class="container">
+      {% if section.settings.section_header != blank %}
+        <div class="section-header" style="text-align:center; margin-bottom:10px;">
+          {{ section.settings.section_header }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.section_title != blank %}
+        <h2 class="section-title" style="text-align:center; margin-bottom:10px;">
+          {{ section.settings.section_title }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.section_subtitle != blank %}
+        <p class="section-subtitle" style="text-align:center; margin-bottom:30px;">
+          {{ section.settings.section_subtitle }}
+        </p>
+      {% endif %}
+
+      <div
+        class="options-grid"
+        style="margin:0 auto;max-width: 1000px;display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;"
+      >
+        {% for block in section.blocks %}
+          <div class="option-card" style="padding: 20px; border-radius: 8px; text-align: center;">
+            {% if block.settings.icon != blank %}
+              <div class="option-icon" style="margin-bottom: 15px;">
+                {{ block.settings.icon }}
+              </div>
+            {% endif %}
+
+            <h3 style="color:#4a4a4a" class="option-title">{{ block.settings.title }}</h3>
+
+            {% if block.settings.description != blank %}
+              <p class="option-description">{{ block.settings.description }}</p>
+            {% endif %}
+
+            {% if block.settings.features != blank %}
+              <ul class="option-features" style="list-style: none; padding: 0;">
+                {% assign features = block.settings.features | split: ',' %}
+                {% for feature in features %}
+                  <li style="margin: 5px 0; text-align:left">✔ {{ feature | strip }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            {% if block.settings.button_text != blank %}
+              <a
+                href="{{ block.settings.button_link }}"
+                class="option-button"
+                style="width: 75%;display: inline-block; padding: 10px 20px; background: #d8c5a6; color: #000; text-decoration: none; border-radius: 4px;"
+              >
+                {{ block.settings.button_text }}
+              </a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+</section>
+
+<style>
+  .option-title{
+   text-transform: capitalize;
+   font-size:25px;
+  }
+  .option-features{
+    margin-left:30px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Service Options",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#fffaf5"
+    },
+    {
+      "type": "text",
+      "id": "section_header",
+      "label": "Section Header",
+      "default": "THE BABY COT SHOP"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Compare Our Interior Design Service Options"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "Your dream nursery begins here"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Service Card",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon (SVG allowed)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Let's Get Acquainted"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "A complimentary call to discuss your nursery's vision and goals"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features (separated by commas)",
+          "default": "15–30 minute call, Zoom or phone, Free"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Book Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Service Options",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

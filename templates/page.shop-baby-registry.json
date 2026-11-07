@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "shop-baby-registry",
+      "blocks": {
+        "feature_icon_EFGhhQ": {
+          "type": "feature_icon",
+          "settings": {
+            "icon": "gift",
+            "heading": "Curated for You",
+            "text": "A curated edit of our most loved pieces."
+          }
+        },
+        "feature_icon_eRazff": {
+          "type": "feature_icon",
+          "settings": {
+            "icon": "heart",
+            "heading": "Add with Ease",
+            "text": "Add gifts to your registry as you shop."
+          }
+        },
+        "feature_icon_QYrrnX": {
+          "type": "feature_icon",
+          "settings": {
+            "icon": "people",
+            "heading": "Share with loved ones",
+            "text": "Share your registry and let them choose."
+          }
+        },
+        "feature_icon_rbVBBY": {
+          "type": "feature_icon",
+          "settings": {
+            "icon": "truck",
+            "heading": "Worldwide Delivery",
+            "text": "Beautifully packed and delivered with care."
+          }
+        },
+        "category_card_KDV8Hx": {
+          "type": "category_card",
+          "settings": {
+            "collection": "baby-registry-nursery-furniture",
+            "image": "shopify://shop_images/Nuresry-Furniture-baby-registry.png",
+            "link_url": "",
+            "heading": "Nursery Furniture",
+            "text": "Cots, cribs, changing furniture, and nursing chairs.",
+            "button_label": "Shop Nursery Furniture"
+          }
+        },
+        "category_card_XYgaRp": {
+          "type": "category_card",
+          "settings": {
+            "collection": "baby-registry-bedding-textiles",
+            "image": "shopify://shop_images/Bedding_Textiles-Baby-Registry.png",
+            "link_url": "",
+            "heading": "Bedding & Textiles",
+            "text": "Bedding, blankets, cushions, and nursery textiles.",
+            "button_label": "Shop Beddings"
+          }
+        },
+        "category_card_bKPHtf": {
+          "type": "category_card",
+          "settings": {
+            "collection": "baby-registry-decor-accesories",
+            "link_url": "https://www.thebabycotshop.com/collections/baby-registry-decor-accesories",
+            "heading": "Decor & Accessories",
+            "text": "Lightings, artworks, rugs, and finishing pieces.",
+            "button_label": "Shop Decor"
+          }
+        },
+        "category_card_FEx4tG": {
+          "type": "category_card",
+          "settings": {
+            "collection": "baby-registry-gifts",
+            "image": "shopify://shop_images/Newborn_Baby_Gifts_for_Registry.png",
+            "link_url": "shopify://collections/baby-registry-gifts",
+            "heading": "Gifts for Baby",
+            "text": "Keepsakes, toys, and smaller gifts for family and friends.",
+            "button_label": "Shop Gifts"
+          }
+        },
+        "price_card_CEteeC": {
+          "type": "price_card",
+          "settings": {
+            "collection": "baby-registry-gifts-under-250",
+            "image": "shopify://shop_images/Christening-Gifts_d64a938c-2dd5-4772-be4f-3b22fdaccb7e.png",
+            "link_url": "",
+            "heading": "Gifts Under £250",
+            "text": "Thoughtful pieces they'll love.",
+            "button_label": "Shop Gifts Under £250"
+          }
+        },
+        "price_card_TQAHR9": {
+          "type": "price_card",
+          "settings": {
+            "collection": "baby-registry-gifts-for-under-500",
+            "image": "shopify://shop_images/Baby_Registry_Newborn_Gift.png",
+            "link_url": "shopify://collections/baby-registry-gifts-for-under-500",
+            "heading": "Gifts Under £500",
+            "text": "Beautiful gifts for every nursery.",
+            "button_label": "Shop Gifts Under £500"
+          }
+        },
+        "price_card_QHKViB": {
+          "type": "price_card",
+          "settings": {
+            "collection": "baby-registry-signature-gifts",
+            "link_url": "",
+            "heading": "Signature Gifts",
+            "text": "Timeless piece to be treasured.",
+            "button_label": "Shop Signature Gifts"
+          }
+        }
+      },
+      "block_order": [
+        "feature_icon_EFGhhQ",
+        "feature_icon_eRazff",
+        "feature_icon_QYrrnX",
+        "feature_icon_rbVBBY",
+        "category_card_KDV8Hx",
+        "category_card_XYgaRp",
+        "category_card_bKPHtf",
+        "category_card_FEx4tG",
+        "price_card_CEteeC",
+        "price_card_TQAHR9",
+        "price_card_QHKViB"
+      ],
+      "settings": {
+        "show_breadcrumb": false,
+        "breadcrumb_home": "Home",
+        "breadcrumb_parent_label": "Baby Registry",
+        "breadcrumb_parent_link": "",
+        "breadcrumb_current": "Shop the Baby Registry",
+        "hero_heading": "Shop the Baby Registry",
+        "hero_text": "Choose furniture, bedding, décor and gifts to add to your Baby Registry.",
+        "hero_image": "shopify://shop_images/Creating_a_British-Inspired_Nursery_in_Your_Gulf_Home.png",
+        "hero_text_color": "#3b342c",
+        "category_heading": "Shop By Category",
+        "price_heading": "Shop By Price",
+        "help_heading": "Need Help Choosing?",
+        "help_text": "Book a complimentary Baby Registry appointment with our design team.",
+        "help_link_label": "Book An Appointment",
+        "help_link_url": "https://calendly.com/thebabycotshop/baby-registry-consultation",
+        "help_image": "shopify://shop_images/19b2ba6a-71e2-41c1-b992-a282e2875e2b.png",
+        "help_text_color": "#3b342c",
+        "color_cream": "#f7f3ec",
+        "color_cream_deep": "#c0b6a8",
+        "color_ink": "#3b342c",
+        "color_ink_soft": "#6e655a",
+        "color_accent": "#c0b6a8",
+        "color_accent_dark": "#f3efea"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

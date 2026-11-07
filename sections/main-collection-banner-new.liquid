@@ -1,0 +1,236 @@
+{% comment %}
+  Collection Banner – Metafield only.
+  All content comes from collection metafields.
+  No schema, no customizer fallback.
+  Outputs only when metafields are present.
+
+  Change: on mobile (<750px) the long intro text is collapsed to ~3 lines with a
+  "Read more / Read less" toggle. The full text stays in the page (SEO-safe) and
+  desktop is unchanged.
+{% endcomment %}
+
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign subline_text = collection.metafields.custom.subline_text -%}
+{%- assign pill_1 = collection.metafields.custom.pill_1 -%}
+{%- assign pill_2 = collection.metafields.custom.pill_2 -%}
+{%- assign pill_3 = collection.metafields.custom.pill_3 -%}
+{%- assign intro_text = collection.metafields.custom.intro_text -%}
+
+{%- comment %} Decide whether to show the banner at all (if at least one of these has content) {%- endcomment %}
+{%- if subline_text != blank or pill_1 != blank or pill_2 != blank or pill_3 != blank or intro_text != blank -%}
+  {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    @media screen and (max-width: 749px) {
+      #val { display: none !important; }
+    }
+    #val {
+      width: 150px;
+      border: 1px solid #d2d2d2;
+      border-radius: 6px;
+      padding: 7px;
+      appearance: auto;
+    }
+    .collection-hero__title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .collection-hero__title {
+      margin: 0;
+      flex: 1;
+    }
+    .facet-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .facet-filters__label {
+      margin: 0;
+    }
+    .collection-hero__subline {
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b5b4f;
+      margin: 0 0 8px 0;
+    }
+    .credibility-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .credibility-pill {
+      background: #F3EFEA;
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      color: #1a1a1a;
+    }
+
+    /* ---- Intro text: collapsible on mobile ---- */
+    .collection-hero__more {
+      margin-top: 16px;
+    }
+    .collection-hero__more > .collection-hero__intro,
+    .collection-hero__more > .collection-hero__description {
+      margin-top: 0;
+    }
+    .collection-hero__more > :first-child,
+    .collection-hero__more p:first-child {
+      margin-top: 0;
+    }
+    .collection-hero__toggle {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 6px 0;
+      margin-top: 4px;
+      font: inherit;
+      font-size: 13px;
+      color: #4a4a4a;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    @media screen and (max-width: 749px) {
+      .collection-hero__more {
+        line-height: 1.6;
+      }
+      .collection-hero__more:not(.is-expanded) {
+        max-height: 4.8em; /* 3 lines */
+        overflow: hidden;
+      }
+      .collection-hero__more.is-clamped:not(.is-expanded) {
+        -webkit-mask-image: linear-gradient(#000 65%, transparent);
+        mask-image: linear-gradient(#000 65%, transparent);
+      }
+      .collection-hero__toggle:not([hidden]) {
+        display: inline-block;
+      }
+    }
+  </style>
+
+  <div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-background-1 gradient">
+    <div class="page-width">
+      {% render 'breadcrumb' %}
+    </div>
+    <div class="collection-hero__inner page-width">
+      <div class="collection-hero__text-wrapper">
+        <div class="collection-hero__title-row">
+          <h1 class="collection-hero__title">
+            <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}:</span>
+            {{- collection.title | escape -}}
+          </h1>
+          <div class="facet-filters">
+            <h2 class="small-hide facet-filters__label caption-large text-body">
+              <label for="SortBy">Sort by:</label>
+            </h2>
+            <select
+              data="demobox"
+              name="val"
+              id="val"
+              onchange="setSelectBoxByValue(this.dataset.id, this.value);"
+              class="facet-filters__sort select__select caption-large"
+              aria-describedby="a11y-refresh-page-message"
+            >
+              {%- for option in collection.sort_options -%}
+                <option
+                  value="{{ option.value | escape }}"
+                  {% if option.value == sort_by %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ option.name | escape }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+
+        {%- if subline_text != blank -%}
+          <div class="collection-hero__subline">{{ subline_text }}</div>
+        {%- endif -%}
+
+        {%- if pill_1 != blank or pill_2 != blank or pill_3 != blank -%}
+          <div class="credibility-pills">
+            {%- if pill_1 != blank -%}
+              <span class="credibility-pill">{{ pill_1 }}</span>
+            {%- endif -%}
+            {%- if pill_2 != blank -%}
+              <span class="credibility-pill">{{ pill_2 }}</span>
+            {%- endif -%}
+            {%- if pill_3 != blank -%}
+              <span class="credibility-pill">{{ pill_3 }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if intro_text != blank or collection.description != blank -%}
+          <div class="collection-hero__more" id="CollectionIntro">
+            {%- if intro_text != blank -%}
+              <div class="collection-hero__intro rte">{{ intro_text | metafield_tag }}</div>
+            {%- endif -%}
+
+            {%- if collection.description != blank -%}
+              <div class="collection-hero__description rte">{{ collection.description }}</div>
+            {%- endif -%}
+          </div>
+          <button
+            type="button"
+            class="collection-hero__toggle"
+            id="CollectionIntroToggle"
+            aria-expanded="false"
+            aria-controls="CollectionIntro"
+            hidden
+          >Read more</button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setSelectBoxByValue(eid, evalValue) {
+      const baseUrl = location.pathname;
+      const newUrl = `${baseUrl}?sort_by=${evalValue}`;
+      location.href = newUrl;
+    }
+
+    // Collapsible intro text (mobile only)
+    (function () {
+      var box = document.getElementById('CollectionIntro');
+      var btn = document.getElementById('CollectionIntroToggle');
+      if (!box || !btn) return;
+      var mq = window.matchMedia('(max-width: 749px)');
+
+      function update() {
+        if (!mq.matches) {
+          btn.hidden = true;
+          box.classList.remove('is-clamped');
+          return;
+        }
+        if (box.classList.contains('is-expanded')) {
+          btn.hidden = false;
+          return;
+        }
+        var overflowing = box.scrollHeight > box.clientHeight + 2;
+        box.classList.toggle('is-clamped', overflowing);
+        btn.hidden = !overflowing;
+      }
+
+      btn.addEventListener('click', function () {
+        var open = box.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Read less' : 'Read more';
+        if (!open) update();
+      });
+
+      window.addEventListener('load', update);
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+{%- endif -%}

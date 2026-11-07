@@ -1,0 +1,86 @@
+{% schema %}
+{
+  "name": "Beautiful Beginning",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "A Beautiful Beginning"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "First Paragraph",
+      "default": "Welcoming a baby is a moment to treasure. In partnership with The Baby Cot Shop, The Lindo Wing offers new parents access to elegant nursery interiors, handcrafted furniture, and bespoke design — all made with care, here in London."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Second Paragraph",
+      "default": "Our shared commitment to excellence ensures that every family receives more than furniture — they receive a lovingly curated experience designed to make early parenthood even more special."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beautiful Beginning",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+    .beginning-section {
+      padding: 5rem 1rem;
+      background-color: white;
+    }
+
+    .beginning-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .beginning-title {
+      font-family: Cormorant, serif;
+      font-size: 2.25rem;
+      margin-bottom: 2rem;
+      color: #666;
+      font-family: Cormorant;
+      font-weight: 700;
+      text-transform: uppercase;
+  }
+
+    .beginning-content {
+      max-width: none;
+      margin: 0 auto;
+      color: rgba(26, 26, 26, 0.8);
+      line-height: 1.75;
+    }
+
+    .beginning-text {
+      {% comment %} font-size: 1.125rem; {% endcomment %}
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .beginning-title {
+        font-size: 4rem;
+      }
+
+      .beginning-text {
+        {% comment %} font-size: 1.25rem; {% endcomment %}
+      }
+    }
+</style>
+
+<section class="beginning-section">
+  <div class="beginning-container">
+    <h2 class="beginning-title">{{ section.settings.title }}</h2>
+    <div class="beginning-content">
+      <p class="beginning-text">{{ section.settings.text_1 }}</p>
+      <p class="beginning-text">{{ section.settings.text_2 }}</p>
+    </div>
+  </div>
+</section>

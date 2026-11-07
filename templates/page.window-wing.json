@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "hero_section_dhY4GT": {
+      "type": "hero-section",
+      "name": "Hero Section",
+      "settings": {
+        "background_image_desktop": "shopify:\/\/shop_images\/IMG_0695.jpg",
+        "background_image_mobile": "shopify:\/\/shop_images\/the-baby-cot-shop-lindo-wing-london.png",
+        "title": "Bespoke Nurseries",
+        "subtitle": "In Partnership with the Lindo Wing",
+        "description": "For those who are part of the Lindo Wing family, our signature blend of timeless British craftsmanship and thoughtful design offers something truly special. Enjoy personalised privileges from The Baby Cot Shop - because every beginning deserves beauty.",
+        "button_text": "Your Exclusive Benefits",
+        "button_link": "#benefits"
+      }
+    },
+    "beautiful_beginning_bykHW3": {
+      "type": "beautiful-beginning",
+      "name": "Beautiful Beginning",
+      "settings": {
+        "title": "A Beautiful Beginning",
+        "text_1": "Welcoming your baby is a moment to treasure. In partnership with The Baby Cot Shop, the Lindo Wing offers new parents access to elegant nursery interiors, handcrafted furniture, and bespoke design- all made with care, here in London.",
+        "text_2": "Our shared commitment to excellence ensures that every family receives more than furniture. They receive a lovingly curated experience designed to make early parenthood even more special."
+      }
+    },
+    "about_section_Te7t7f": {
+      "type": "about-section",
+      "name": "About Section",
+      "settings": {
+        "title": "About The Baby Cot Shop",
+        "text_1": "Founded in Chelsea, London, The Baby Cot Shop creates refined interiors for discerning families. From handcrafted cot beds to complete nursery design, our work is guided by timeless elegance, safety, and personalised service.",
+        "text_2": "Our clientele includes royal families, international VIPs, and discerning parents who believe that their baby's space should feel as special as the moments they'll share within it."
+      }
+    },
+    "benefits_section_dYtCUX": {
+      "type": "benefits-section",
+      "blocks": {
+        "benefit_NaVDwT": {
+          "type": "benefit",
+          "settings": {
+            "title": "10% Off Your First Purchase",
+            "description": "Simply use your unique Lindo Wing code at checkout",
+            "icon": "gift"
+          }
+        },
+        "benefit_nCUbjx": {
+          "type": "benefit",
+          "settings": {
+            "title": "Priority Access",
+            "description": "Be the first to see new collections, private events, and seasonal offerings",
+            "icon": "sparkles"
+          }
+        },
+        "benefit_egPYrq": {
+          "type": "benefit",
+          "settings": {
+            "title": "Complimentary Nursery Design Consultation",
+            "description": "One-to-one guidance from our in-house design team",
+            "icon": "calendar"
+          }
+        },
+        "benefit_DhMP6h": {
+          "type": "benefit",
+          "settings": {
+            "title": "Beautifully Presented Gifts",
+            "description": "Personalised gift wrapping on all nursery and baby presents",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_NaVDwT",
+        "benefit_nCUbjx",
+        "benefit_egPYrq",
+        "benefit_DhMP6h"
+      ],
+      "name": "Benefits Section",
+      "settings": {
+        "title": "Designed with You in Mind",
+        "subtitle": "Exclusive Benefits for Lindo Wing Families",
+        "footer_text": "These privileges are available exclusively to Lindo Wing families. Your private experience begins the moment you get in touch."
+      }
+    },
+    "founder_quote_xHkUFL": {
+      "type": "founder-quote",
+      "name": "Founder Quote",
+      "settings": {
+        "title": "From Our Founder",
+        "quote": "Welcoming a new baby is one of life's most precious moments. Our partnership with the Lindo Wing enables us to support families in creating spaces filled with comfort, beauty, and love- a true reflection of the care they receive there.",
+        "founder_name": "Toks Aruoture",
+        "founder_title": "Founder, The Baby Cot Shop"
+      }
+    },
+    "gallery_section_tKK7Gx": {
+      "type": "gallery-section",
+      "blocks": {
+        "image_jbHjqC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/baby-clothes-rack-3927143.jpg",
+            "url": "https:\/\/www.thebabycotshop.com\/products\/ivy-rose-luxury-crib",
+            "alt_text": "Elegant nursery with handcrafted cot",
+            "position": "top"
+          }
+        },
+        "image_38QLYD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/balmoral-luxury-nursery-furniture-set-448100.webp",
+            "url": "https:\/\/www.thebabycotshop.com\/collections\/balmoral",
+            "alt_text": "The Lindo Wing entrance",
+            "position": "top"
+          }
+        },
+        "image_qEnHCy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Website_Homepage_Banner_2025_Desktop_1500_x_632_px_2.png",
+            "url": "https:\/\/www.thebabycotshop.com\/collections\/luxury-childrens-beds\/products\/layali-childrens-bed",
+            "alt_text": "Balmoral Luxury Nursery Furniture Set",
+            "position": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "image_jbHjqC",
+        "image_38QLYD",
+        "image_qEnHCy"
+      ],
+      "name": "Gallery Section",
+      "settings": {
+        "title": "The Look & Feel",
+        "caption": "Every detail matters. From hand-carved cots to bespoke bedding, we design peaceful spaces for your little one to flourish."
+      }
+    },
+    "cta_section_LVQePx": {
+      "type": "cta-section",
+      "blocks": {
+        "cta_TKHFix": {
+          "type": "cta",
+          "settings": {
+            "title": "Explore our beautiful Nursery Designs",
+            "button_text": "Visit Website",
+            "button_link": "https:\/\/thebabycotshop.com",
+            "button_style": "outline",
+            "icon": "arrow",
+            "show_form_popup": false
+          }
+        },
+        "cta_jQdzmq": {
+          "type": "cta",
+          "settings": {
+            "title": "Book Your Complimentary Design Consultation",
+            "button_text": "Book Now",
+            "button_link": "https:\/\/calendly.com\/thebabycotshop\/lindo-wing-client",
+            "button_style": "filled",
+            "icon": "calendar",
+            "show_form_popup": false
+          }
+        },
+        "cta_hj8LeD": {
+          "type": "cta",
+          "settings": {
+            "title": "Redeem Your Lindo Wing Offer",
+            "button_text": "Get Your Code",
+            "button_link": "",
+            "button_style": "outline",
+            "icon": "gift",
+            "show_form_popup": true
+          }
+        }
+      },
+      "block_order": [
+        "cta_TKHFix",
+        "cta_jQdzmq",
+        "cta_hj8LeD"
+      ],
+      "name": "CTA Section",
+      "settings": {
+        "title": "Invitation to Connect"
+      }
+    },
+    "blog_section_zLpgHM": {
+      "type": "blog-section",
+      "blocks": {
+        "article_pVYEfH": {
+          "type": "article",
+          "settings": {
+            "title": "Dos and Dont's for the First Trimester of Pregnancy",
+            "link": "https:\/\/www.thebabycotshop.com\/blogs\/advice-to-mum\/dos-and-don-ts-for-the-first-trimester-of-pregnancy"
+          }
+        },
+        "article_mhCiDX": {
+          "type": "article",
+          "settings": {
+            "title": "Must-Have Nursery Essentials for New Parents",
+            "link": "https:\/\/www.thebabycotshop.com\/blogs\/nursery-blog\/5-must-have-nursery-essentials-for-new-parents"
+          }
+        },
+        "article_XYFHXK": {
+          "type": "article",
+          "settings": {
+            "title": "Nursery Safety 101: A Complete Guide",
+            "link": "https:\/\/www.thebabycotshop.com\/blogs\/advice-to-mum\/nursery-safety-101-essential-tips-for-peace-of-mind"
+          }
+        }
+      },
+      "block_order": [
+        "article_pVYEfH",
+        "article_mhCiDX",
+        "article_XYFHXK"
+      ],
+      "name": "Blog Section",
+      "settings": {
+        "title": "Read More from The Baby Cot Shop"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_section_dhY4GT",
+    "beautiful_beginning_bykHW3",
+    "about_section_Te7t7f",
+    "benefits_section_dYtCUX",
+    "founder_quote_xHkUFL",
+    "gallery_section_tKK7Gx",
+    "cta_section_LVQePx",
+    "blog_section_zLpgHM"
+  ]
+}

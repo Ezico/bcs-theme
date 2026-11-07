@@ -1,0 +1,49 @@
+{%- comment -%}
+  Product card. Params: product, sizes, show_second_image (bool), show_price (bool)
+  Name uses the guide's caps style. Placeholder card when product is blank.
+{%- endcomment -%}
+<div class="bcs-card">
+  <a class="bcs-card__link" href="{{ product.url | default: '#' }}">
+    <div class="bcs-media bcs-media--portrait bcs-card__media">
+      {%- if product.featured_image != blank -%}
+        {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: '300,500,700,900' %}
+        {%- if show_second_image and product.images[1] != blank -%}
+          <span class="bcs-card__alt">{% render 'bcs-image', image: product.images[1], sizes: sizes, widths: '300,500,700,900' %}</span>
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'bcs-card__placeholder' }}
+      {%- endif -%}
+      {%- unless product.available or product == blank -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
+    </div>
+    <p class="bcs-card__name">{{ product.title | default: 'Product name' }}</p>
+    {%- if show_price != false -%}
+      <p class="bcs-card__price">
+        {%- if product == blank -%}£0.00
+        {%- else -%}
+          {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}
+          {%- if product.price_varies %}From {% endif %}{{ product.price | money -}}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </a>
+</div>
+
+{% stylesheet %}
+  .bcs-card__link { display: block; color: inherit; text-decoration: none; }
+  .bcs-card__media { position: relative; background: #fff; }
+  .bcs-card__media img, .bcs-card__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bcs-card__placeholder { background: #E7E2DB; }
+  .bcs-card__alt { position: absolute; inset: 0; opacity: 0; transition: opacity .2s ease; }
+  @media (hover: hover) { .bcs-card__link:hover .bcs-card__alt { opacity: 1; } }
+  .bcs-card__name {
+    margin: 16px 0 6px; font-size: var(--bcs-btn-fs, 14px); font-weight: 400; letter-spacing: var(--bcs-btn-ls, .15em);
+    text-transform: uppercase; line-height: 1.4; color: var(--bcs-slate, #666);
+  }
+  .bcs-card__price { margin: 0; font-family: var(--bcs-font-heading); font-size: 18px; line-height: 1.3; color: var(--bcs-text); }
+  .bcs-card__price s { opacity: .55; margin-right: 6px; }
+  .bcs-card__tag {
+    position: absolute; top: 12px; left: 12px; padding: 5px 10px; background: var(--bcs-white, #fff); color: var(--bcs-slate, #666);
+    font-size: 10px; letter-spacing: .15em; text-transform: uppercase; border-radius: 2px;
+  }
+  .bcs-card__link:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+{% endstylesheet %}

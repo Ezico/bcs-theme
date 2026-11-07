@@ -1,0 +1,183 @@
+{% schema %}
+{
+  "name": "Blog Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Read More from The Baby Cot Shop"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Blog Article",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Article Title",
+          "default": "How to Design a Calming Nursery"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Article Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Section",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "article",
+          "settings": {
+            "title": "How to Design a Calming Nursery"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "title": "Luxury Baby Essentials: Choosing Timeless Pieces"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "title": "Design Tips from Toks Aruoture"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+    .blog-section {
+      padding: 5rem 1rem;
+      background-color: white;
+    }
+
+    .blog-container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    .blog-title {
+     
+    
+     
+      text-align: center;
+      
+      text-transform: uppercase;
+  }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-radius: 0.75rem;
+      padding: 1.5rem 0;
+      border: none;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      background-color: white;
+      transition: box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .blog-card:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-card h3 {
+        font-family: cormorant;
+        font-size: 1.125rem;
+        font-weight: 600;
+        font-size: 1.8rem;
+        color: #605e5e;
+        transition: color 0.3s;
+        text-transform: capitalize;
+    }
+
+    .blog-card:hover h3 {
+      color: #000;
+    }
+
+    .blog-link {
+        font-size: 1.375rem;
+        color: #bda399;
+        margin-top: 0.5rem;
+        display: flex
+    ;
+        align-items: center;
+        text-decoration: none;
+        margin-left: 16px;
+    }
+
+    .link-icon {
+      width: 1rem;
+      height: 1rem;
+      margin-left: 0.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .blog-title {
+        font-size: 4rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+</style>
+
+<section class="blog-section">
+  <div class="blog-container">
+    <h2 class="blog-title">{{ section.settings.title }}</h2>
+
+    <div class="blog-grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="blog-card" {{ block.shopify_attributes }}>
+          <div class="blog-content readmore">
+            <h3>{{ block.settings.title }}</h3>
+            <p class="blog-link">
+              Read more
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="link-icon"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

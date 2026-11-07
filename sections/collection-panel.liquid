@@ -1,0 +1,116 @@
+{%- comment %}
+  Collection Panel – BCS vs Savio Firmino
+  Shows only columns that have at least one piece of content.
+  If only one column, it takes full width (centered with max-width).
+  Fully responsive: stacks on mobile.
+  Rich text fields are rendered with | metafield_tag.
+{%- endcomment %}
+
+{%- if section.settings.enable_panel -%}
+  {%- assign col1_label = collection.metafields.custom.panel_column_1_label.value -%}
+  {%- assign col1_names = collection.metafields.custom.panel_column_1_names.value -%}
+  {%- assign col1_body = collection.metafields.custom.panel_column_1_body -%}
+  {%- assign col1_lead_time = collection.metafields.custom.panel_column_1_lead_time -%}
+
+  {%- assign col2_label = collection.metafields.custom.panel_column_2_label.value -%}
+  {%- assign col2_names = collection.metafields.custom.panel_column_2_names.value -%}
+  {%- assign col2_body = collection.metafields.custom.panel_column_2_body -%}
+  {%- assign col2_lead_time = collection.metafields.custom.panel_column_2_lead_time -%}
+
+  {%- comment %} Determine if each column has any content {%- endcomment %}
+  {%- assign has_col1 = false -%}
+  {%- if col1_label != blank or col1_names != blank or col1_body != blank or col1_lead_time != blank -%}
+    {%- assign has_col1 = true -%}
+  {%- endif -%}
+
+  {%- assign has_col2 = false -%}
+  {%- if col2_label != blank or col2_names != blank or col2_body != blank or col2_lead_time != blank -%}
+    {%- assign has_col2 = true -%}
+  {%- endif -%}
+
+  {%- if has_col1 or has_col2 -%}
+    <div class="collection-panel" style="background: #F3EFEA; width: 100%; padding: 32px 24px;">
+      <div
+        class="collection-panel__container"
+        style="max-width: 1200px; margin: 0 auto; display: flex; gap: 2rem; {% unless has_col1 and has_col2 %}justify-content: center;{% endunless %}"
+      >
+        {%- if has_col1 -%}
+          <div
+            class="collection-panel__col"
+            style="{% if has_col1 and has_col2 %}flex: 1;{% else %}max-width: 600px; width: 100%;{% endif %}"
+          >
+            {%- if col1_label != blank -%}
+              <h3 style="font-size: 18px; color:#C0B6A8; margin:0">{{ col1_label }}</h3>
+            {%- endif -%}
+            {%- if col1_names != blank -%}
+              <h4 style="font-family: 'Nunito'; font-size: 13px; font-weight: normal; margin-bottom: 0.5rem;">
+                {{ col1_names }}
+              </h4>
+            {%- endif -%}
+            {%- if col1_body != blank -%}
+              <div class="rte" style="margin-bottom: 1rem;">{{ col1_body | metafield_tag }}</div>
+            {%- endif -%}
+            {%- if col1_lead_time != blank -%}
+              <div class="lead-time" style="border-left: 3px solid #C0B6A8; background: white; padding: 8px 12px;">
+                {{ col1_lead_time }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if has_col2 -%}
+          <div
+            class="collection-panel__col"
+            style="{% if has_col1 and has_col2 %}flex: 1;{% else %}max-width: 600px; width: 100%;{% endif %}"
+          >
+            {%- if col2_label != blank -%}
+              <h3 style="font-size: 18px; color:#C0B6A8; margin:0">{{ col2_label }}</h3>
+            {%- endif -%}
+            {%- if col2_names != blank -%}
+              <h4 style="font-size: 13px; font-family: 'Nunito'; font-weight: normal; margin-bottom: 0.5rem;">
+                {{ col2_names }}
+              </h4>
+            {%- endif -%}
+            {%- if col2_body != blank -%}
+              <div class="rte" style="margin-bottom: 1rem;">{{ col2_body | metafield_tag }}</div>
+            {%- endif -%}
+            {%- if col2_lead_time != blank -%}
+              <div class="lead-time" style="border-left: 3px solid #C0B6A8; background: white; padding: 8px 12px;">
+                {{ col2_lead_time }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    <style>
+      @media (max-width: 768px) {
+        .collection-panel__container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .collection-panel__col {
+          max-width: 100% !important;
+        }
+      }
+    </style>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection Panel",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_panel",
+      "label": "Enable panel",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Panel"
+    }
+  ]
+}
+{% endschema %}

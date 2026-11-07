@@ -1,0 +1,78 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-dc-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; --cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-dc { padding: 36px 0 40px; }
+  .bcs-dc__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .bcs-dc__grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .bcs-dc__grid::-webkit-scrollbar { display: none; }
+  .bcs-dc__card { position: relative; flex: 0 0 78%; aspect-ratio: 4 / 3; scroll-snap-align: start; overflow: hidden; display: block; background: var(--card-bg, #c9a9a1); color: #fff; text-decoration: none; }
+  .bcs-dc__card img, .bcs-dc__card svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .bcs-dc__card:hover img { transform: scale(1.04); }
+  .bcs-dc__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(30, 20, 18, 0.5), rgba(30, 20, 18, 0) 55%); }
+  .bcs-dc__title { position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; font-family: Cormorant, serif; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; text-transform: none; color: #fff; }
+  @media screen and (min-width: 750px) {
+    .bcs-dc { padding: 48px 0 56px; }
+    .bcs-dc__grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 20px; overflow: visible; margin: 0; padding: 0; }
+    .bcs-dc__card { flex: none; }
+  }
+</style>
+
+<section id="bcs-dc-{{ section.id }}" class="bcs-s bcs-dc">
+  <div class="bcs-dc__wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="bcs-eyebrow" style="margin-bottom: 20px;">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <div class="bcs-dc__grid">
+      {%- for block in section.blocks -%}
+        {%- assign tag = 'div' -%}
+        {%- if block.settings.link != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+        <{{ tag }} class="bcs-dc__card" style="--card-bg: {{ block.settings.bg_color }};" {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- assign fp = block.settings.image.presentation.focal_point | default: '50% 50%' -%}{%- assign fp_style = 'object-position: ' | append: fp -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 750px) 33vw, 78vw', style: fp_style }}
+            <span class="bcs-dc__shade"></span>
+          {%- endif -%}
+          <h3 class="bcs-dc__title">{{ block.settings.title }}</h3>
+        </{{ tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Design cards",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f1ece7" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "What we design" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "color", "id": "bg_color", "label": "Colour shown until an image is added", "default": "#c9a9a1" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+        { "type": "url", "id": "link", "label": "Link (whole card)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Design cards",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Nurseries", "bg_color": "#d9c8c0" } },
+        { "type": "card", "settings": { "title": "Children's Bedrooms", "bg_color": "#c4a69f" } },
+        { "type": "card", "settings": { "title": "Playrooms", "bg_color": "#c3d0c6" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

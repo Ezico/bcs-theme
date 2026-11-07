@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "swym_gift_lists_and_registries_swym_registry_add_button_CJeg6M": {
+          "type": "shopify:\/\/apps\/swym-gift-lists-and-registries\/blocks\/swym-registry-add-button\/08b4c8ab-fc8b-4e5f-84b6-cc3c7d669113",
+          "settings": {
+            "swym_registry_add_button_text_color": "#C0B6A8",
+            "swym_registry_add_button_background_color": "#F3EFEA",
+            "swym_registry_add_btn_border_color": "#C0B6A8",
+            "swym_registry_add_button_label": "Add to Baby Registry",
+            "swym_registry_add_btn_font": 16,
+            "swym_registry_add_btn_border_radius": 2,
+            "swym_registry_add_btn_border_thickness": 1,
+            "swym_registry_add_btn_padding_horizontal": 1,
+            "swym_registry_add_btn_padding_vertical": 1.3,
+            "swym_registry_add_btn_width": 100,
+            "swym_registry_add_btn_align_text": "center",
+            "swym_registry_pdp_popup_text_color": "#797575",
+            "swym_registry_pdp_popup_background_color": "#FFFFFF",
+            "swym_registry_popup_button_text_color": "#fff",
+            "swym_registry_popup_button_background_color": "#C0B6A8",
+            "swym_registry_popup_btn_border_color": "#C0B6A8",
+            "swym_registry_pdp_popup_title_font": 22,
+            "swym_registry_select_regsistry_title": "Select a Registry",
+            "swym_registry_create_registry_message": "Create your Baby Registry and share your chosen pieces with family and friends.",
+            "swym_registry_create_get_started": "Create My Registry",
+            "swym_registry_success_added_to": "Added to",
+            "swym_registry_success_view": "View Registry",
+            "swym_registry_success_continue": "Continue Adding"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "swym_gift_lists_and_registries_swym_registry_add_button_CJeg6M",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "1725907224eaefc462": {
+      "type": "apps",
+      "blocks": {
+        "swym_gift_lists_and_registries_swym_registry_add_button_WVakHV": {
+          "type": "shopify:\/\/apps\/swym-gift-lists-and-registries\/blocks\/swym-registry-add-button\/08b4c8ab-fc8b-4e5f-84b6-cc3c7d669113",
+          "disabled": true,
+          "settings": {
+            "swym_registry_add_button_text_color": "#C0B6A8",
+            "swym_registry_add_button_background_color": "#F3EFEA",
+            "swym_registry_add_btn_border_color": "#C0B6A8",
+            "swym_registry_add_button_label": "Add To Registry",
+            "swym_registry_add_btn_font": 15,
+            "swym_registry_add_btn_border_radius": 2,
+            "swym_registry_add_btn_border_thickness": 1,
+            "swym_registry_add_btn_padding_horizontal": 1,
+            "swym_registry_add_btn_padding_vertical": 1.3,
+            "swym_registry_add_btn_width": 22,
+            "swym_registry_add_btn_align_text": "center",
+            "swym_registry_pdp_popup_text_color": "#000",
+            "swym_registry_pdp_popup_background_color": "#fff",
+            "swym_registry_popup_button_text_color": "#fff",
+            "swym_registry_popup_button_background_color": "#F3EFEA",
+            "swym_registry_popup_btn_border_color": "#C0B6A8",
+            "swym_registry_pdp_popup_title_font": 20,
+            "swym_registry_select_regsistry_title": "Select a Registry",
+            "swym_registry_create_registry_message": "Create your Baby Registry and share your chosen pieces with family and friends.",
+            "swym_registry_create_get_started": "Create My Registry",
+            "swym_registry_success_added_to": "Added to",
+            "swym_registry_success_view": "View Registry",
+            "swym_registry_success_continue": "Continue Shopping"
+          }
+        }
+      },
+      "block_order": [
+        "swym_gift_lists_and_registries_swym_registry_add_button_WVakHV"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "recommended": {
+      "type": "recommended",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1725907224eaefc462",
+    "recommended"
+  ]
+}

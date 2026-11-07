@@ -1,0 +1,118 @@
+{% schema %}
+{
+  "name": "Founder Quote",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "From Our Founder"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote Text",
+      "default": "Welcoming a new baby is one of life's most precious moments. Our partnership with The Lindo Wing allows us to support families in creating spaces filled with comfort, beauty, and love — a true reflection of the care they receive at The Lindo Wing."
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "Founder Name",
+      "default": "Toks Aruoture"
+    },
+    {
+      "type": "text",
+      "id": "founder_title",
+      "label": "Founder Title",
+      "default": "Founder, The Baby Cot Shop"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder Quote",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+    .founder-section {
+      padding: 5rem 1rem;
+      background-color: #f8f9fa;
+    }
+
+    .founder-container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    .founder-title {
+      font-size: 2.25rem;
+      margin-bottom: 3rem;
+      color: #666;
+      text-align:center;
+      font-family: Cormorant;
+      font-weight: 700;
+      text-transform: uppercase;
+  }
+
+    .quote-block {
+      position: relative;
+    }
+
+    .quote-mark {
+      font-size: 4rem;
+      color: rgb(7 7 7 / 20%);
+      font-family: cormorant;
+      position: absolute;
+      top: -1rem;
+      left: -1rem;
+    }
+
+    .quote-text {
+    font-weight: 300;
+    color: rgba(26, 26, 26, 0.9);
+    line-height: 1.75;
+    padding-left: 2rem;
+    margin-bottom: 2rem;
+    font-style: normal;
+    font-family: "Nunito";
+  }
+
+    .quote-footer {
+    text-align: right;
+    color: #6b7280;
+    font-style: normal;
+    font-family: Nunito;
+}
+
+    .founder-name {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    @media (min-width: 768px) {
+      .founder-title {
+        font-size: 4rem;
+      }
+
+      .quote-text {
+        font-size: 2.2rem;
+      }
+    }
+</style>
+
+<section class="founder-section">
+  <div class="founder-container">
+    <h2 class="founder-title">{{ section.settings.title }}</h2>
+    <blockquote class="quote-block">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">{{ section.settings.quote }}</p>
+      <footer class="quote-footer">
+        — <span class="founder-name">{{ section.settings.founder_name }}</span>, {{ section.settings.founder_title }}
+      </footer>
+    </blockquote>
+  </div>
+</section>
+

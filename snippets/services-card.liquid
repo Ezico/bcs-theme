@@ -1,0 +1,32 @@
+<style>
+  .readmore {
+    display: none;
+    align-items: center;
+  }
+  .readmore svg path {
+    fill: white;
+  }
+
+  @media (max-width: 760px) {
+    .readmore {
+      display: flex;
+    }
+  }
+</style>
+<div class="parent">
+    <div class="child" style="background-image:url('{{image}}')">
+      <div class="content" hidden>
+        <div class="title">{{ title }}</div>
+        <div class="description">
+          {{ desc }}
+        </div>
+        <button class="colletction_btn">SHOP CATEGORY</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="title">{{ title }}</div>
+      <div class="description">
+        {{ desc }}
+      </div>
+      </div>
+</div>

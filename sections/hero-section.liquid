@@ -1,0 +1,232 @@
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image_desktop",
+      "label": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Mobile Background Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Bespoke Nurseries for Families of the Lindo Wing"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "In Partnership with The Baby Cot Shop"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "For families welcoming their baby at the Lindo Wing, our signature blend of timeless British craftsmanship and thoughtful design offers something truly special. Enjoy personalised privileges from The Baby Cot Shop - because every beginning deserves beauty."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Your Exclusive Benefits"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-background-desktop {
+        display: block;
+      }
+
+      .hero-background-mobile {
+        display: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        color: white;
+        padding: 0 1rem;
+        max-width: 1024px;
+        margin: 0 auto;
+        animation: fadeInUp 1s ease-out;
+      }
+
+     .hero-title {
+      font-family: Cormorant, serif;
+      margin-bottom: 1rem;
+      letter-spacing: 0.025em;
+      color: white;
+      text-transform: uppercase;
+      font-weight: 700;
+  }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        font-weight: 300;
+        margin-bottom: 0.5rem;
+        opacity: 0.9;
+        color:white;
+      }
+
+      .hero-description {
+          font-weight: 300;
+          max-width: 69rem;
+          margin: 2rem auto 0;
+          color: white;
+          opacity: 0.8;
+      }
+
+      .hero-button {
+        margin-top: 3rem;
+      }
+
+      .cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        font-weight: 500;
+        transition: all 0.2s;
+        outline: none;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        height: 2.5rem;
+        border-radius: 0.375rem;
+        background-color: #c0b6a8;
+        color: white;
+        padding: 0 2rem;
+        {% comment %} font-size: 1.125rem; {% endcomment %}
+        {% comment %} font-family: system-ui, -apple-system, sans-serif; {% endcomment %}
+        border: none;
+        cursor: pointer;
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+      }
+
+      .cta-button:hover {
+           background: var(--primary-grey, #666);
+      }
+
+      .button-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-left: 0.5rem;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .hero-title {
+          font-size: 60px;
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            color: white;
+        }
+      }
+
+      /* Mobile styles */
+      @media (max-width: 767px) {
+        .hero-background-desktop {
+          display: none;
+        }
+
+        .hero-background-mobile {
+          display: block;
+        }
+      }
+</style>
+
+<section class="hero-section">
+  <!-- Desktop Background -->
+  <div
+    class="hero-background hero-background-desktop"
+    style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('{{ section.settings.background_image_desktop | img_url: '2000x' }}');"
+  >
+    <br>
+  </div>
+
+  <!-- Mobile Background -->
+  <div
+    class="hero-background hero-background-mobile"
+    style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('{{ section.settings.background_image_mobile | img_url: '1000x' }}');"
+  >
+    <br>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">{{ section.settings.title }}</h1>
+    <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+    <p class="hero-description">{{ section.settings.description }}</p>
+    <div class="hero-button">
+      <a href="{{ section.settings.button_link }}" class="cta-button">
+        {{ section.settings.button_text }}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="button-icon"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

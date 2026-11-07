@@ -1,0 +1,206 @@
+{{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+    .event.related-products {
+      padding: 20px;
+  }
+     .header-section{
+       margin: 0 auto;
+       max-width: 600px;
+       text-align: center;
+     }
+
+     .review-item svg {
+         width: 12px;
+     }.review-item svg path {
+         fill: #ffb100;
+     }
+     .col img{width:100%}
+      .col{
+         width:50%;
+         margin-top: 40px;
+       }
+     @media(max-width: 760px){
+    .col{
+         width:100%
+       }
+     /* h2.show-all {
+         width: 250px;
+     } */
+       .related-products h2 p{font-size:23px!important}
+     .review-item {
+         margin: 0px;
+     }}
+     .review-item {
+         padding: 10px;
+         box-shadow: 0px 1px 8px 0px #0000000D;
+         border: 1px solid #E7E7E7;
+         margin: 10px;
+     }
+       .section-{{ section.id }}-padding {
+         padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+         padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+       }
+
+       @media screen and (min-width: 750px) {
+         .section-{{ section.id }}-padding {
+           padding-top: {{ section.settings.padding_top }}px;
+           padding-bottom: {{ section.settings.padding_bottom }}px;
+         }
+       }
+
+       /* Divider style */
+       .event-divider {
+         height: 1px;
+         background: #e0e0e0;
+         margin: 40px 0;
+         width: 100%;
+       }
+       @media (max-width: 760px) {
+         .event-divider {
+           margin: 30px 0;
+         }
+       }
+{%- endstyle -%}
+
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+-%}
+
+<div class="related-products page-header section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} animate--slide-in{% endif %}">
+  {% render 'page-header', desc: section.settings.description, imageD: section.settings.image, imageM: section.settings.image, title: section.settings.title %}
+</div>
+<section class="main-content">
+  <div class="page-width container">
+    <br>
+    <br>
+    <div class="header-section related-products">
+      <h2 class="banner-title">{{ section.settings.text }}</h2>
+      <p>
+        {{ section.settings.subtext }}
+      </p>
+    </div>
+    <br class="nomob">
+    <br class="nomob">
+    <br class="nomob">
+    <div class="events">
+      {%- for block in section.blocks -%}
+        <div class="row" style="margin-bottom: 0;">
+          <div class="col">
+            <div class="event related-products">
+              <h2 class="banner-title">{{ block.settings.evtTitle }}</h2>
+              <br>
+              {{ block.settings.eventDescription }}
+              <a href="{{ block.settings.bookLink }}">
+                <button class="slider_action" tabindex="0">
+                  <div class="icon-inc">
+                    Book Tickets
+
+                    <i class="icon-hover-effect">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.15039 13.825L10.9754 10L7.15039 6.175L8.33372 5L13.3337 10L8.33372 15L7.15039 13.825Z" fill="black"></path>
+                      </svg>
+                    </i>
+                  </div>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <img src="{{ block.settings.eventImage | img_url: "master" }}">
+          </div>
+        </div>
+
+        {% comment %} Add divider after each event except the last one {% endcomment %}
+        {% unless forloop.last %}
+          <hr style="border: 0; border-top: 1px solid #e0e0e0;">
+        {% endunless %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<br class="nomob">
+<br>
+
+{% schema %}
+{
+  "name": "Event Page",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "choose header image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Our Events",
+      "label": "Page title"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "default": "We look forward to meeting you at one of our events soon!",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Upcoming Events",
+      "label": "Upcoming Events title"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "default": "We've got some fantastic events coming up at our showrooms. Reserve your spot or sign up to be the first to hear about events taking place in your local showroom very soon!",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Event",
+      "settings": [
+        {
+          "type": "text",
+          "id": "evtTitle",
+          "default": "Festive Wreath Workshop",
+          "label": "Latest Event name"
+        },
+        {
+          "type": "richtext",
+          "id": "eventDescription",
+          "default": "<p>Share event information, store details, and brand content with your customers.</p>",
+          "label": "latest even details"
+        },
+        {
+          "type": "image_picker",
+          "id": "eventImage",
+          "label": "choose event image"
+        },
+        {
+          "type": "url",
+          "id": "bookLink",
+          "label": "Booking Url"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'page-header' desc: {{section.settings.description}}, imageD: {{section.settings.image}},
+    imageM:  {{section.settings.image}}, title: {{section.settings.title}} %}"
+  to: "{% render 'page-header', desc: section.settings.description, imageD: section.settings.image,
+    imageM: section.settings.image, title: section.settings.title %}"
+  position: 2051..2208
+{% endcomment %}

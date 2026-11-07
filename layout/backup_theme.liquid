@@ -1,0 +1,787 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <!-- TAG CHECK: {{ current_tags }} -->
+    {% comment %}
+      {% if current_tags %}
+        <meta name="robots" content="noindex, follow">
+      {% endif %}
+    {% endcomment %}
+
+    {% if current_tags %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
+    {% include 'shop-sheriff-amp' %}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    {% assign clean_canonical = canonical_url | split: '?' | first %}
+    <link rel="canonical" href="{{ clean_canonical }}">
+
+    {% if current_tags %}
+      <link rel="canonical" href="{{ blog.url | prepend: shop.url }}">
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <!-- zoho embed with delayed loading -->
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          // original Zoho embed starts
+          var $zoho = $zoho || {};
+          $zoho.salesiq = $zoho.salesiq || {
+            widgetcode: 'siqc9095676cc9108785b6c6e8fb98fa2ed2015c4b78e3ae74289c44f7222b9be99',
+            values: {},
+            ready: function () {},
+          };
+          var d = document;
+          s = d.createElement('script');
+          s.type = 'text/javascript';
+          s.id = 'zsiqscript';
+          s.defer = true;
+          s.src = 'https://salesiq.zohopublic.com/widget';
+          t = d.getElementsByTagName('script')[0];
+          t.parentNode.insertBefore(s, t);
+          // original Zoho embed ends
+        }, 4000); // delay: 4 seconds
+      });
+    </script>
+    <script
+      src="https://kit.fontawesome.com/b3c7569a4e.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/cart.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/rivets-cart.min.js"
+    ></script>
+    {% if request.path contains 'tagged' %}
+      <meta name="robots" content="noindex,follow">
+    {% endif %}
+
+    {% comment %} slick sliders  {% endcomment %}
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css"
+      integrity="sha512-6lLUdeQ5uheMFbWm3CP271l14RsX1xtx+J5x2yeIDkkiBpeVTNhTqijME7GgRKKi6hCqovwCoBTlRBEC20M8Mg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css"
+      integrity="sha512-wR4oNhLBHf7smjy0K4oqzdWumd+r5/+6QO/vDda76MW5iug4PT7v86FoEkySIJft3XA0Ae6axhIvHrqwm793Nw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+
+    {% if template == 'page.window-wing' %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
+    <script
+      type="text/javascript"
+      src="//code.jquery.com/jquery-1.11.0.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="//code.jquery.com/jquery-migrate-1.2.1.min.js"
+    ></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
+    >
+    {% comment %} end slick sliders  {% endcomment %}
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter&display=swap"
+      rel="stylesheet"
+    >
+
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link
+        rel="preconnect"
+        href="https://fonts.shopifycdn.com"
+        crossorigin
+      >
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %}
+        &ndash; tagged "{{ current_tags | join: ', ' }}"
+      {%- endif -%}
+      {%- if current_page != 1 %}
+        &ndash; Page {{ current_page -}}
+      {%- endif -%}
+      {%- unless page_title contains shop.name %}
+        &ndash; {{ shop.name -}}
+      {%- endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    >
+    <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'app.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'sign.js' | asset_url }}"></script>
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {%- if settings.animations_reveal_on_scroll -%}
+      <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {{ 'contact.js' | asset_url | script_tag }}
+
+    {{ content_for_header }}
+    <!-- Hard-delay Omnisend without breaking the app -->
+    <script>
+      (function () {
+        // 1. Neutralise Omnisend globals so early scripts do nothing
+        window.omni_onload = function () {};
+        window.Omnisend = {};
+        window.omnisend = {};
+        window.omniscript_loader = function () {};
+
+        // 2. Remove any already-inserted Omnisend script tags
+        function purge() {
+          document
+            .querySelectorAll(
+              'script[src*="omnisnippet"], script[src*="omnisend"], script[src*="inshop"], script[src*="launcher"], script[src*="monitoring"], script[src*="main.js"]'
+            )
+            .forEach((el) => el.remove());
+        }
+        purge();
+
+        // 3. Keep purging until page load to beat reinjections
+        const purgeInterval = setInterval(purge, 50);
+
+        // 4. After 3s, restore Omnisend and inject scripts manually
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            clearInterval(purgeInterval); // stop removing scripts
+
+            const scripts = [
+              'https://omnisnippet1.com/inshop/launcher-v2.js',
+              'https://omnisnippet1.com/forms/main.js',
+              'https://omnisnippet1.com/monitoring/monitoring.js',
+            ];
+
+            scripts.forEach((src) => {
+              const tag = document.createElement('script');
+              tag.src = src;
+              tag.defer = true;
+              document.body.appendChild(tag);
+            });
+          }, 3000);
+        });
+      })();
+    </script>
+
+    {%- liquid
+      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+    %}
+
+    {% style %}
+            {{ settings.type_body_font | font_face: font_display: 'swap' }}
+            {{ body_font_bold | font_face: font_display: 'swap' }}
+            {{ body_font_italic | font_face: font_display: 'swap' }}
+            {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+            {{ settings.type_header_font | font_face: font_display: 'swap' }}
+
+            {% for scheme in settings.color_schemes -%}
+              {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
+              {% if forloop.index == 1 -%}
+                : root, {%- endif %}
+              .color-{{ scheme.id }}{
+                --color-background: {{ scheme.settings.background.red }}
+                , {{ scheme.settings.background.green }}
+                , {{ scheme.settings.background.blue }}
+                ;
+                {% if scheme.settings.background_gradient != empty %}
+                  --gradient-background: {{ scheme.settings.background_gradient }}
+                  ;
+                {% else %}
+                  --gradient-background: {{ scheme.settings.background }}
+                  ;
+                {% endif %}
+                --color-foreground: {{ scheme.settings.text.red }}
+                , {{ scheme.settings.text.green }}
+                , {{ scheme.settings.text.blue }}
+                ;
+                --color-shadow: {{ scheme.settings.shadow.red }}
+                , {{ scheme.settings.shadow.green }}
+                , {{ scheme.settings.shadow.blue }}
+                ;
+                --color-button: {{ scheme.settings.button.red }}
+                , {{ scheme.settings.button.green }}
+                , {{ scheme.settings.button.blue }}
+                ;
+                --color-button-text: {{ scheme.settings.button_label.red }}
+                , {{ scheme.settings.button_label.green }}
+                , {{ scheme.settings.button_label.blue }}
+                ;
+                --color-secondary-button: {{ scheme.settings.background.red }}
+                , {{ scheme.settings.background.green }}
+                , {{ scheme.settings.background.blue }}
+                ;
+                --color-secondary-button-text: {{ scheme.settings.secondary_button_label.red }}
+                , {{ scheme.settings.secondary_button_label.green }}
+                , {{ scheme.settings.secondary_button_label.blue }}
+                ;
+                --color-link: {{ scheme.settings.secondary_button_label.red }}
+                , {{ scheme.settings.secondary_button_label.green }}
+                , {{ scheme.settings.secondary_button_label.blue }}
+                ;
+                --color-badge-foreground: {{ scheme.settings.text.red }}
+                , {{ scheme.settings.text.green }}
+                , {{ scheme.settings.text.blue }}
+                ;
+                --color-badge-background: {{ scheme.settings.background.red }}
+                , {{ scheme.settings.background.green }}
+                , {{ scheme.settings.background.blue }}
+                ;
+                --color-badge-border: {{ scheme.settings.text.red }}
+                , {{ scheme.settings.text.green }}
+                , {{ scheme.settings.text.blue }}
+                ;
+                --payment-terms-background-color: rgb({{ scheme.settings.background.rgb }});
+              }
+            {% endfor %}
+
+            {{ scheme_classes | prepend: 'body' }}
+            {
+              color: rgba(var(--color-foreground), 0.75);
+              background-color: rgb(var(--color-background));
+            }
+
+            :root {
+              --font-body-family: 'Nunito';
+              --font-body-style: {{ settings.type_body_font.style }}
+              ;
+              --font-body-weight: {{ settings.type_body_font.weight }}
+              ;
+              --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }}
+              ;
+
+              --font-heading-family: {{ settings.type_header_font.family }}
+              , {{ settings.type_header_font.fallback_families }}
+              ;
+              --font-heading-style: {{ settings.type_header_font.style }}
+              ;
+              --font-heading-weight: {{ settings.type_header_font.weight }}
+              ;
+
+              --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }}
+              ;
+              --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }}
+              ;
+
+              --media-padding: {{ settings.media_padding }}
+              px;
+              --media-border-opacity: {{ settings.media_border_opacity | divided_by: 100.0 }}
+              ;
+              --media-border-width: {{ settings.media_border_thickness }}
+              px;
+              --media-radius: {{ settings.media_radius }}
+              px;
+              --media-shadow-opacity: {{ settings.media_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --media-shadow-horizontal-offset: {{ settings.media_shadow_horizontal_offset }}
+              px;
+              --media-shadow-vertical-offset: {{ settings.media_shadow_vertical_offset }}
+              px;
+              --media-shadow-blur-radius: {{ settings.media_shadow_blur }}
+              px;
+              --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+
+              --page-width: 130rem;
+              --page-width-margin: {% if settings.page_width == '1600' %}
+                2{% else %}
+                0{% endif %}rem;
+
+              --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}
+              rem;
+              --product-card-corner-radius: {{ settings.card_corner_radius | divided_by: 10.0 }}
+              rem;
+              --product-card-text-alignment: {{ settings.card_text_alignment }}
+              ;
+              --product-card-border-width: {{ settings.card_border_thickness | divided_by: 10.0 }}
+              rem;
+              --product-card-border-opacity: {{ settings.card_border_opacity | divided_by: 100.0 }}
+              ;
+              --product-card-shadow-opacity: {{ settings.card_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --product-card-shadow-visible: {% if settings.card_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+              --product-card-shadow-horizontal-offset: {{ settings.card_shadow_horizontal_offset | divided_by: 10.0 }}
+              rem;
+              --product-card-shadow-vertical-offset: {{ settings.card_shadow_vertical_offset | divided_by: 10.0 }}
+              rem;
+              --product-card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}
+              rem;
+
+              --collection-card-image-padding: {{ settings.collection_card_image_padding | divided_by: 10.0 }}
+              rem;
+              --collection-card-corner-radius: {{ settings.collection_card_corner_radius | divided_by: 10.0 }}
+              rem;
+              --collection-card-text-alignment: {{ settings.collection_card_text_alignment }}
+              ;
+              --collection-card-border-width: {{ settings.collection_card_border_thickness | divided_by: 10.0 }}
+              rem;
+              --collection-card-border-opacity: {{ settings.collection_card_border_opacity | divided_by: 100.0 }}
+              ;
+              --collection-card-shadow-opacity: {{ settings.collection_card_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --collection-card-shadow-visible: {% if settings.collection_card_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+              --collection-card-shadow-horizontal-offset: {{ settings.collection_card_shadow_horizontal_offset | divided_by: 10.0 }}
+              rem;
+              --collection-card-shadow-vertical-offset: {{ settings.collection_card_shadow_vertical_offset | divided_by: 10.0 }}
+              rem;
+              --collection-card-shadow-blur-radius: {{ settings.collection_card_shadow_blur | divided_by: 10.0 }}
+              rem;
+
+              --blog-card-image-padding: {{ settings.blog_card_image_padding | divided_by: 10.0 }}
+              rem;
+              --blog-card-corner-radius: {{ settings.blog_card_corner_radius | divided_by: 10.0 }}
+              rem;
+              --blog-card-text-alignment: {{ settings.blog_card_text_alignment }}
+              ;
+              --blog-card-border-width: {{ settings.blog_card_border_thickness | divided_by: 10.0 }}
+              rem;
+              --blog-card-border-opacity: {{ settings.blog_card_border_opacity | divided_by: 100.0 }}
+              ;
+              --blog-card-shadow-opacity: {{ settings.blog_card_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --blog-card-shadow-visible: {% if settings.blog_card_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+              --blog-card-shadow-horizontal-offset: {{ settings.blog_card_shadow_horizontal_offset | divided_by: 10.0 }}
+              rem;
+              --blog-card-shadow-vertical-offset: {{ settings.blog_card_shadow_vertical_offset | divided_by: 10.0 }}
+              rem;
+              --blog-card-shadow-blur-radius: {{ settings.blog_card_shadow_blur | divided_by: 10.0 }}
+              rem;
+
+              --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}
+              rem;
+
+              --popup-border-width: {{ settings.popup_border_thickness }}
+              px;
+              --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }}
+              ;
+              --popup-corner-radius: {{ settings.popup_corner_radius }}
+              px;
+              --popup-shadow-opacity: {{ settings.popup_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --popup-shadow-horizontal-offset: {{ settings.popup_shadow_horizontal_offset }}
+              px;
+              --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}
+              px;
+              --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}
+              px;
+
+              --drawer-border-width: {{ settings.drawer_border_thickness }}
+              px;
+              --drawer-border-opacity: {{ settings.drawer_border_opacity | divided_by: 100.0 }}
+              ;
+              --drawer-shadow-opacity: {{ settings.drawer_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --drawer-shadow-horizontal-offset: {{ settings.drawer_shadow_horizontal_offset }}
+              px;
+              --drawer-shadow-vertical-offset: {{ settings.drawer_shadow_vertical_offset }}
+              px;
+              --drawer-shadow-blur-radius: {{ settings.drawer_shadow_blur }}
+              px;
+
+              --spacing-sections-desktop: {{ settings.spacing_sections }}
+              px;
+              --spacing-sections-mobile: {% if settings.spacing_sections < 24 %}
+                {{ settings.spacing_sections }}
+              {% else %}
+                {{ settings.spacing_sections | times: 0.7 | round | at_least: 20 }}
+              {% endif %}px;
+
+              --grid-desktop-vertical-spacing: {{ settings.spacing_grid_vertical }}
+              px;
+              --grid-desktop-horizontal-spacing: {{ settings.spacing_grid_horizontal }}
+              px;
+              --grid-mobile-vertical-spacing: {{ settings.spacing_grid_vertical | divided_by: 2 }}
+              px;
+              --grid-mobile-horizontal-spacing: {{ settings.spacing_grid_horizontal | divided_by: 2 }}
+              px;
+
+              --text-boxes-border-opacity: {{ settings.text_boxes_border_opacity | divided_by: 100.0 }}
+              ;
+              --text-boxes-border-width: {{ settings.text_boxes_border_thickness }}
+              px;
+              --text-boxes-radius: {{ settings.text_boxes_radius }}
+              px;
+              --text-boxes-shadow-opacity: {{ settings.text_boxes_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --text-boxes-shadow-visible: {% if settings.text_boxes_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+              --text-boxes-shadow-horizontal-offset: {{ settings.text_boxes_shadow_horizontal_offset }}
+              px;
+              --text-boxes-shadow-vertical-offset: {{ settings.text_boxes_shadow_vertical_offset }}
+              px;
+              --text-boxes-shadow-blur-radius: {{ settings.text_boxes_shadow_blur }}
+              px;
+
+              --buttons-radius: {{ settings.buttons_radius }}
+              px;
+              --buttons-radius-outset: {% if settings.buttons_radius > 0 %}
+                {{ settings.buttons_radius | plus: settings.buttons_border_thickness }}
+              {% else %}
+                0{% endif %}px;
+              --buttons-border-width: {% if settings.buttons_border_opacity > 0 %}
+                {{ settings.buttons_border_thickness }}
+              {% else %}
+                0{% endif %}px;
+              --buttons-border-opacity: {{ settings.buttons_border_opacity | divided_by: 100.0 }}
+              ;
+              --buttons-shadow-opacity: {{ settings.buttons_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --buttons-shadow-visible: {% if settings.buttons_shadow_opacity > 0 %}
+                1{% else %}
+                0{% endif %};
+              --buttons-shadow-horizontal-offset: {{ settings.buttons_shadow_horizontal_offset }}
+              px;
+              --buttons-shadow-vertical-offset: {{ settings.buttons_shadow_vertical_offset }}
+              px;
+              --buttons-shadow-blur-radius: {{ settings.buttons_shadow_blur }}
+              px;
+              --buttons-border-offset: {% if settings.buttons_radius > 0 or settings.buttons_shadow_opacity > 0 %}
+                0.3{% else %}
+                0{% endif %}px;
+
+              --inputs-radius: {{ settings.inputs_radius }}
+              px;
+              --inputs-border-width: {{ settings.inputs_border_thickness }}
+              px;
+              --inputs-border-opacity: {{ settings.inputs_border_opacity | divided_by: 100.0 }}
+              ;
+              --inputs-shadow-opacity: {{ settings.inputs_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --inputs-shadow-horizontal-offset: {{ settings.inputs_shadow_horizontal_offset }}
+              px;
+              --inputs-margin-offset: {% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_opacity > 0 %}
+                {{ settings.inputs_shadow_vertical_offset | abs }}
+              {% else %}
+                0{% endif %}px;
+              --inputs-shadow-vertical-offset: {{ settings.inputs_shadow_vertical_offset }}
+              px;
+              --inputs-shadow-blur-radius: {{ settings.inputs_shadow_blur }}
+              px;
+              --inputs-radius-outset: {% if settings.inputs_radius > 0 %}
+                {{ settings.inputs_radius | plus: settings.inputs_border_thickness }}
+              {% else %}
+                0{% endif %}px;
+
+              --variant-pills-radius: {{ settings.variant_pills_radius }}
+              px;
+              --variant-pills-border-width: {{ settings.variant_pills_border_thickness }}
+              px;
+              --variant-pills-border-opacity: {{ settings.variant_pills_border_opacity | divided_by: 100.0 }}
+              ;
+              --variant-pills-shadow-opacity: {{ settings.variant_pills_shadow_opacity | divided_by: 100.0 }}
+              ;
+              --variant-pills-shadow-horizontal-offset: {{ settings.variant_pills_shadow_horizontal_offset }}
+              px;
+              --variant-pills-shadow-vertical-offset: {{ settings.variant_pills_shadow_vertical_offset }}
+              px;
+              --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}
+              px;
+            }
+
+            *,
+            *::before,
+            *::after {
+              box-sizing: inherit;
+            }
+
+            html {
+              box-sizing: border-box;
+              font-size: calc(var(--font-body-scale) * 62.5%);
+              height: 100%;
+            }
+
+            body {
+              display: grid;
+              grid-template-rows: auto auto 1fr auto;
+              grid-template-columns: 100%;
+              min-height: 100%;
+              margin: 0;
+              font-size: 1.5rem;
+              /* letter-spacing: 0.06rem; */
+              line-height: calc(1 + 0.8 / var(--font-body-scale));
+              font-family: var(--font-body-family);
+              font-style: var(--font-body-style);
+              font-weight: var(--font-body-weight);
+            }
+            .at-tab p {
+        margin-bottom: 20px !important;
+      }
+
+            @media screen and (min-width: 750px) {
+              body {
+                font-size: 1.6rem;
+              }
+            }
+    {% endstyle %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'custom.css' | asset_url | stylesheet_tag }}
+
+    {%- unless settings.type_body_font.system? -%}
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_body_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_header_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+
+    {%- if settings.predictive_search_enabled -%}
+      <link
+        rel="stylesheet"
+        href="{{ 'component-predictive-search.css' | asset_url }}"
+        media="print"
+        onload="this.media='all'"
+      >
+    {%- endif -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+  </head>
+
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    {% comment %}
+      <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+        {{ 'accessibility.skip_to_text' | t }}
+      </a>
+    {% endcomment %}
+    <!-- schema code -->
+
+    <!-- end schema code -->
+    {%- if settings.cart_type == 'drawer' -%}
+      {%- render 'cart-drawer' -%}
+    {%- endif -%}
+
+    {% sections 'header-group' %}
+
+    <main
+      id="MainContent"
+      class="content-for-layout focus-none"
+      role="main"
+      tabindex="-1"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">
+        {{ 'accessibility.refresh_page' | t }}
+      </li>
+      <li id="a11y-new-window-message">
+        {{ 'accessibility.link_messages.new_window' | t }}
+      </li>
+    </ul>
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+      };
+
+      window.cartStrings = {
+        error: `{{ 'sections.cart.cart_error' | t }}`,
+        quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`,
+      };
+
+      window.variantStrings = {
+        addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+        soldOut: `{{ 'products.product.sold_out' | t }}`,
+        unavailable: `{{ 'products.product.unavailable' | t }}`,
+        unavailable_with_option: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
+      };
+
+      window.accessibilityStrings = {
+        imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+        shareSuccess: `{{ 'general.share.success_message' | t }}`,
+        pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+        playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+      };
+    </script>
+    <script>
+      setTimeout(() => {
+        // Create a style element with "jdgm-miracle-styles" class to load the font
+        var style = document.createElement('style');
+        style.classList.add('jdgm-miracle-styles');
+        style.innerHTML =
+          '@font-face { font-family: "JudgemeStar"; src: url("data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAScAA0AAAAABrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGRlRNAAAEgAAAABoAAAAcbyQ+3kdERUYAAARgAAAAHgAAACAAMwAGT1MvMgAAAZgAAABGAAAAVi+vS9xjbWFwAAAB8AAAAEAAAAFKwBMjvmdhc3AAAARYAAAACAAAAAj//wADZ2x5ZgAAAkAAAAEJAAABdH33LXtoZWFkAAABMAAAAC0AAAA2BroQKWhoZWEAAAFgAAAAHAAAACQD5QHQaG10eAAAAeAAAAAPAAAAFAYAAABsb2NhAAACMAAAAA4AAAAOAO4AeG1heHAAAAF8AAAAHAAAACAASgAvbmFtZQAAA0wAAADeAAABkorWfVZwb3N0AAAELAAAACkAAABEp3ubLXgBY2BkYADhPPP4OfH8Nl8ZuJkYQODS2fRrCPr/aSYGxq1ALgcDWBoAO60LkwAAAHgBY2BkYGDc+v80gx4TAwgASaAICmABAFB+Arl4AWNgZGBgYGPQYWBiAAIwyQgWc2AAAwAHVQB6eAFjYGRiYJzAwMrAwejDmMbAwOAOpb8ySDK0MDAwMbByMsCBAAMCBKS5pjA4PGB4wMR44P8BBj3GrQymQGFGkBwAjtgK/gAAeAFjYoAAEA1jAwAAZAAHAHgB3crBCcAwDEPRZydkih567CDdf4ZskmLwFBV8xBfCaC4BXkOUmx4sU0h2ngNb9V0vQCxaRKIAevT7fGWuBrEAAAAAAAAAAAA0AHgAugAAeAF9z79Kw1AUx/FzTm7un6QmJtwmQ5Bg1abgEGr/BAqlU6Gju+Cgg1MkQ/sA7Vj7BOnmO/gUvo2Lo14NqIO6/IazfD8HEODtmQCfoANwNsyp2/GJt3WKQrd1NLiYYWx2PBqOsmJMEOznPOTzfSCrhAtbbLdmeFLJV9eKd63WLrZcIcuaEVdssWCKM6pLCfTVOYbz/0pNSMSZKLIZpvh78sAUH6PlMrreTCabP9r+Z/puPZ2ur/RqpQHgh+MIegCnXeM4MRAPjYN//5tj4ZtTjkFqEdmeMShlEJ7tVAly2TAkx6R68Fl4E/aVvn8JqHFQ4JS1434gXKcuL31dDhzs3YbsEOAd/IU88gAAAHgBfY4xTgMxEEVfkk0AgRCioKFxQYd2ZRtpixxgRU2RfhU5q5VWseQ4JdfgAJyBlmNwAM7ABRhZQ0ORwp7nr+eZAa54YwYg9zm3ynPOeFRe8MCrciXOh/KSS76UV5L/iDmrLiS5AeU519wrL3jmSbkS5115yR2fyivJv9kx0ZMZ2RLZw27q87iNQi8EBo5FSPIMw3HqBboi5lKTGAGDp8FKXWP+t9TU01Lj5His1Ba6uM9dTEMwvrFmbf5GC/q2drW3ruXUhhsCiQOjznFlCzYhHUZp4xp76vsvQh89CQAAeAFjYGJABowM6IANLMrEyMTIzMjCXpyRWJBqZshWXJJYBKOMAFHFBucAAAAAAAAB//8AAngBY2BkYGDgA2IJBhBgAvKZGViBJAuYxwAABJsAOgAAeAFjYGBgZACCk535hiD60tn0azAaAEqpB6wAAA=="); }';
+        document.head.appendChild(style);
+
+        // Create a style element to apply the CSS styles
+        var customStyle = document.createElement('style');
+        customStyle.innerHTML =
+          '.jdgm-star { font-family: "JudgemeStar"!important; display: inline !important; text-decoration: none !important; padding: 0 4px 0 0 !important; margin: 0 !important; font-weight: bold!important; opacity: 1!important; -webkit-font-smoothing: antialiased!important; } .jdgm-star.jdgm--on::before { content: "\\e000"!important; } .jdgm-star.jdgm--off:before { content: "\\e001"!important; }';
+        document.head.appendChild(customStyle);
+        document.head.appendChild(style);
+      }, 100);
+    </script>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"
+      integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
+    {%- if settings.predictive_search_enabled -%}
+      <script
+        src="{{ 'predictive-search.js' | asset_url }}"
+        defer="defer"
+      ></script>
+    {%- endif -%}
+
+    <script type="text/javascript">
+      jQuery(function() {
+      CartJS.init({{ cart | json }});
+      });
+    </script>
+
+    {% if current_tags %}
+      <script>
+        // Remove all links from tag pages to reduce crawl depth
+        document.addEventListener('DOMContentLoaded', function () {
+          const links = document.querySelectorAll('a[href*="/tagged/"]');
+          links.forEach((link) => link.removeAttribute('href'));
+        });
+      </script>
+    {% endif %}
+
+    <!-- remove cents from prices -->
+    <script>
+      function updatePrice() {
+        var prices = document.querySelectorAll(`.price-item`);
+
+        if (!prices) return;
+
+        for (var each of prices) {
+          each.innerText = each.innerText.replace('.00', '');
+        }
+      }
+
+      window.onload = function () {
+        setTimeout(updatePrice, 50);
+      };
+    </script>
+    {{ 'tiny-img-link-preloader.js' | asset_url | script_tag }}
+    <!-- Zoho SalesIQ -->
+    <script>
+      window.$zoho = window.$zoho || {};
+      $zoho.salesiq = $zoho.salesiq || {
+        ready: function () {},
+      };
+    </script>
+    <script
+      id="zsiqscript"
+      src="https://salesiq.zohopublic.com/widget?wc=siqc9095676cc9108785b6c6e8fb98fa2ed2015c4b78e3ae74289c44f7222b9be99"
+      defer
+    ></script>
+    <!-- End Zoho SalesIQ -->
+  </body>
+</html>

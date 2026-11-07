@@ -1,0 +1,137 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}
+      px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}
+      px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}
+        px;
+        padding-bottom: {{ section.settings.padding_bottom }}
+        px;
+      }
+    }
+    .rooms-carousel .col.slick-slide.slick-current.slick-active.slick-center {
+      padding: 10px;
+  }
+{%- endstyle -%}
+<div class="related-products isolate{% unless section.settings.full_width %} page-width{% endunless %}">
+  <div class="main-header-container">
+    <h2>EXPLORE OUR COLLECTIONS</h2>
+  </div>
+  <hr style="margin: 24px 0; margin-top:5px; background-color:#d2d2d2">
+  <div class="rooms_carousel collection_items">
+    {% for block in section.blocks %}
+      {% assign images = block.settings.image | img_url: 'master' %}
+      <div class=" custom_size">
+        <a href="{{ block.settings.link }}" style="text-align:left; text-decoration:none">
+        {% render 'collection-image-hover', image: images, title: block.settings.title, desc: block.settings.desc, link: block.settings.link, text: block.settings.btn-text %}
+      </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% javascript %}
+  $('.rooms_carousel').slick({
+    infinite: false,
+    slidesToShow: 3.1,
+    slidesToScroll: 1,
+    // centerMode: true,
+    // variableWidth: true,
+    prevArrow:
+      '<img class="nav-left" style="top:-79px; right:160px;width:40px" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/left_b32a1759-9858-4cfa-a371-97e40dd219c5.png?v=1699017195">',
+    nextArrow:
+      '<img class="nav-right" style="top:-79px;right:100px; width:40px" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/right_a0555b66-771e-439b-9517-8252e4dfba9a.png?">',
+    responsive: [
+      {
+        breakpoint: 991,
+        settings: {
+          slidesToShow: 3,
+        },
+      },
+      {
+        breakpoint: 767,
+        settings: {
+          slidesToShow: 1.1,
+        },
+      },
+    ],
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "rooms-collection",
+  "tag": "section",
+  "class": "homepage_rooms",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.rich-text.blocks.heading.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "background image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "title"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "desc",
+          "default": "Talk about your brand",
+          "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "link"
+        },
+        {
+          "type": "text",
+          "id": "btn-text",
+          "label": "button text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explore Rooms"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'collection-image-hover' image:{{images}}, title:{{block.settings.title}},
+    desc:{{block.settings.desc}}, link:{{block.settings.link}}, text:{{block.settings.btn-text}}
+    %}"
+  to: "{% render 'collection-image-hover', image: images, title: block.settings.title,
+    desc: block.settings.desc, link: block.settings.link, text: block.settings.btn-text
+    %}"
+  position: 1452..1618
+{% endcomment %}

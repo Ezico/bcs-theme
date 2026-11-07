@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/baby-clothes-rack-3927143.jpg",
+        "BannerM": "shopify://shop_images/baby-clothes-rack-3927143.jpg",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "heading_46z9T4": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/dreambuy-sage-zip-sleepsuit-6-12m-612msagezip-1174836358.jpg",
+            "title": "",
+            "link": "shopify://collections/baby-bodysuits-and-sleepsuits",
+            "text": "Shop Bodysuits & Sleepsuits"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/smocked-angel-sleeve-dress.jpg",
+            "title": "",
+            "link": "shopify://collections/clothing-and-accessories-for-girls",
+            "text": "Shop Girls' Clothing"
+          }
+        },
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/horse-carousel-smocked-romper-4743850.jpg",
+            "title": "",
+            "link": "shopify://collections/clothing-for-boys",
+            "text": "Shop Boys' Clothing"
+          }
+        }
+      },
+      "block_order": [
+        "heading_46z9T4",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "In This Collection",
+        "showmore": true,
+        "collection": "baby-bodysuits-and-sleepsuits",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "Choosing the right clothing for your little one is one of the simplest ways to wrap them in comfort and care. From the earliest days, I’ve always believed that what a baby wears should feel gentle, breathable, and beautifully made. That’s why our clothing collection brings together soft newborn layettes, charming girls’ outfits, and timeless pieces for boys, each one selected for its exceptional quality and thoughtful design. Whether you’re preparing for a new arrival or updating your child’s wardrobe, these are pieces that celebrate everyday moments with warmth, style, and ease.",
+        "embed": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/SUr919w9P0k?si=z5LtbD0hP-XY80cw\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

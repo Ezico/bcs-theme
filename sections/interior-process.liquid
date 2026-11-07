@@ -1,0 +1,169 @@
+<style>
+  .interior-process__title {
+    margin: 0 0 24px;
+    text-align: center;
+    font-family: Cormorant, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4a4a4a;
+  }
+  .interior-process__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+  .interior-process__step {
+    text-align: center;
+  }
+  .interior-process__num {
+    display: block;
+    margin-bottom: 8px;
+    font-family: Cormorant, serif;
+    font-size: 32px;
+    line-height: 1;
+    color: #c0b6a8;
+  }
+  .interior-process__step-title {
+    margin: 0 0 6px;
+    font-family: Nunito, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4a4a4a;
+  }
+  .interior-process__step-text {
+    margin: 0;
+    font-family: Nunito, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #4a4a4a;
+  }
+  @media screen and (min-width: 750px) {
+    .interior-process__title {
+      margin-bottom: 36px;
+      font-size: 32px;
+    }
+    .interior-process__steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+  }
+</style>
+
+{%- style -%}
+  .interior-process-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: 32px 0;
+  }
+  @media screen and (min-width: 750px) {
+    .interior-process-{{ section.id }} {
+      padding: 52px 0;
+    }
+  }
+{%- endstyle -%}
+
+<section class="interior-process-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="interior-process__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <ol class="interior-process__steps">
+      {%- for block in section.blocks -%}
+        <li class="interior-process__step" {{ block.shopify_attributes }}>
+          <span class="interior-process__num">{{ forloop.index | prepend: '0' }}</span>
+          <h3 class="interior-process__step-title">{{ block.settings.title }}</h3>
+          {%- if block.settings.description != blank -%}
+            <p class="interior-process__step-text">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Interior process",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "How it works"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#f3efea"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Step title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Short description",
+          "default": "One short sentence about this step."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Interior process",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Consultation",
+            "description": "We begin with a conversation about your home, your style and how you want the room to feel."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Design Concept",
+            "description": "A considered direction for palette, mood, layout and furniture."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Product Selection",
+            "description": "Furniture, fabrics, wallpaper and finishing details chosen to work together."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Delivery & Installation",
+            "description": "Everything delivered, installed and styled, ready for your baby."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

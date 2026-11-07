@@ -1,0 +1,105 @@
+{%- if section.settings.compact -%}
+  {%- comment -%}
+    Compact mode: page title + short intro only (no banner image),
+    so the category tiles / products start straight away.
+  {%- endcomment -%}
+  <div class="compact-page-header page-width">
+    <h1 class="compact-page-header__title">{{ page.title }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <p class="compact-page-header__intro">{{ section.settings.intro | escape }}</p>
+    {%- elsif page.content != blank -%}
+      <div class="compact-page-header__intro rte">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class=" related-products page-header section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} animate--slide-in{% endif %}">
+    {% render 'page-header', desc: page.content, imageD: section.settings.BannerD, imageM: section.settings.BannerM, title: page.title %}
+  </div>
+  <br>
+{%- endif -%}
+<style>
+  .shopify-section-group-footer-group {
+    margin-top: 0;
+  }
+
+  .compact-page-header {
+    text-align: center;
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+  .compact-page-header__title {
+    margin: 0 0 10px;
+    font-family: Cormorant, serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4a4a4a;
+  }
+  .compact-page-header__intro {
+    max-width: 640px;
+    margin: 0 auto;
+    font-family: Nunito, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a4a4a;
+  }
+  .compact-page-header__intro p {
+    margin: 0;
+  }
+  @media screen and (min-width: 750px) {
+    .compact-page-header {
+      padding-top: 40px;
+      padding-bottom: 16px;
+    }
+    .compact-page-header__title {
+      font-size: 40px;
+    }
+  }
+</style>
+{% schema %}
+{
+  "name": "Header Banner",
+  "tag": "section",
+  "class": "banner_text_section section-40",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "label": "Banner",
+      "id": "BannerD",
+      "info": "Banner for large screens"
+    },
+    {
+      "type": "image_picker",
+      "label": "Banner Mobile",
+      "id": "BannerM",
+      "info": "Banner for small screens"
+    },
+    {
+      "type": "header",
+      "content": "Compact header"
+    },
+    {
+      "type": "checkbox",
+      "id": "compact",
+      "label": "Compact header (no banner image)",
+      "default": false,
+      "info": "Shows only the page title and a short intro, so products appear straight away. Best for category landing pages."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Short intro",
+      "info": "Used in compact mode. Leave blank to use the page content instead."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page header backgroud image"
+    }
+  ]
+}
+{% endschema %}

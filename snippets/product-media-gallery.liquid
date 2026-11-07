@@ -1,0 +1,252 @@
+<script defer
+  type="text/javascript"
+  src="//code.jquery.com/jquery-1.11.0.min.js"
+></script>
+<script defer
+  type="text/javascript"
+  src="//code.jquery.com/jquery-migrate-1.2.1.min.js"
+></script>
+<script defer
+  src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"
+  integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+
+
+{%- liquid
+  if section.settings.hide_variants and variant_images.size == product.media.size
+    assign single_media_visible = true
+  endif
+
+  assign media_count = product.media.size
+  if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
+    assign media_count = media_count | minus: variant_images.size | plus: 1
+  endif
+
+  assign id_append = ''
+  if is_duplicate
+    assign id_append = '-duplicate'
+  endif
+-%}
+ <style>
+.nav-arrow {
+    position: absolute;
+    top: 0;
+    width: 17%;
+    left: 0px;
+    margin-top: -7px;
+    gap: 61px;
+    display: flex;
+    {% comment %} justify-content: space-between; {% endcomment %}
+}
+        .thumb-prev, .thumb-next {
+    bottom: 12px !important;
+    position: relative;
+        }
+        
+        /* Necessary styles */
+        .rtl-slider-flex {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          box-sizing: border-box;
+          position: relative;
+        }
+       .rtl-slider-flex .rtl-slider {
+    width: 77%;
+    margin-right: 10px;
+}
+        .rtl-slider-flex .rtl-slider-nav {
+          width: 19%;
+          margin-top: -2px;
+          margin-right:10px;
+        }
+     .rtl-slider-flex .rtl-slider-nav .rtl-slider-slide {
+    opacity: 0.75;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 120px !important;
+    border: solid 1px #cfcfcf;
+    height: 82px !important;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+        .rtl-slider-flex .rtl-slider-nav .slick-slide.slick-current.slick-active .rtl-slider-slide {
+          opacity: 1;
+        }
+       
+        .rtl-slider-slide img{
+            width: 100%;
+            padding:2px;
+        }
+        img.nav-arrowx {
+    width: 35px;
+    margin-top: -28px;
+}
+.thumb-next img.nav-arrowx {
+    transform: rotate(90deg);
+}
+.thumb-prev img.nav-arrowx {
+    transform: rotate(90deg);
+}.rtl-slider-flex .rtl-slider-nav .slick-current {
+    border: 4px solid #c0b6a8;
+}
+          .bcs_mobile_short_desc {
+    margin-top: 12px;
+  }
+        </style>
+
+
+<div class="large-up-hide bcs_mobile_gallery">
+   <div class="large-up-hide">
+        {% comment %} sku {% endcomment %}
+        <p class="bcs_product_sku {% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}">
+          <span>SKU: </span>
+          {{- product.selected_or_first_available_variant.sku -}}
+        </p>
+ 
+        {% comment %} title {% endcomment %}
+        <h2 class="bcs_product_title">{{ product.title }}</h2>
+
+        
+      </div>
+
+    {% assign image_product = product.media[1] %}
+  <div class="container">
+    <div class="slider-container">
+      <div class="slider-for">
+         <!-- {% if product.media.size > 1  %}
+          <a href="{{ image_product | img_url: 'master' }}" data-fancybox >
+            <img height="" width=""
+                class="item-slick "
+                src="{{ image_product | img_url: 'master' }}"
+                alt="{{media.alt}}"
+              >
+              </a>
+            {% endif %} -->
+        
+            {%- for media in product.media -%}
+               <a href="{{ media | img_url: 'master' }}" data-fancybox="gallary">
+
+               
+              <img height="" width=""
+                class="item-slick "
+                src="{{ media | img_url: 'master' }}"
+                alt="{{media.alt}}"
+              >
+              </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+    {% comment %} short description: now sits under the image on mobile {% endcomment %}
+    <div class="bcs_mobile_short_desc">
+      <div class="bcs_product_desc">
+  <span id="short-descriptionM">
+    {{ product.description | strip_html | truncatewords: 19 }}
+  </span>
+  <span  id="more-textM" style="display: none;">
+    {{ product.description }}
+  </span>
+  <span>
+    <a href="#readmore" id="readmore-linkM">Read More</a>
+  </span>
+  <span  id="readless-linkM" style="display: none;">
+    <a href="#readless">Read Less</a>
+  </span>
+</div>
+    </div>
+</div>
+
+
+
+<div class="vehicle-detail-banner clearfix small-hide medium-hide">
+  <div class="banner-slider">
+   <div class="rtl-slider-flex">
+        <div class="rtl-slider-nav borderd">
+           <!-- {% if product.media.size > 1  %}
+          <div class="rtl-slider-slide">
+             <img class="thumb-container" src="{{ image_product | img_url: 'master' }}"/>
+            </div>
+          {% endif %} -->
+           {%- for media in product.media -%}
+            <div class="rtl-slider-slide">
+             <img class="thumb-container" src="{{ media | img_url: 'master' }}"/>
+            </div>
+            {%- endfor -%}
+           
+        </div>
+        <div class="rtl-slider">
+        
+           <!-- {% if product.media.size > 1  %}
+           <div class="rtl-slider-slide ss" >
+            <a href="{{ image_product | img_url: 'master' }}" data-fancybox >
+              <img src="{{ image_product | img_url: 'master' }}" height="" width="">
+            </a>
+            </div>
+            {% endif %} -->
+            {%- for media in product.media -%}
+                <div class="rtl-slider-slide ss">
+                  <a href="{{ media | img_url: 'master' }}" data-fancybox="gallary" >
+                    <img src="{{ media | img_url: 'master' }}" height="" width="">
+                  </a>
+                </div>
+            {%- endfor -%}
+        </div>
+       
+        <div class="nav-arrow">
+        <div class="thumb-prev ">
+        <img class="nav-arrowx" height="" width="" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/left.png">
+        </div>
+        <div class="thumb-next">
+        <img class="nav-arrowx" height="" width="" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/right.png">
+        </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+Fancybox.bind('[data-fancybox="gallary"]', {
+   groupAll: true,
+   compact: true,
+})
+Fancybox.bind("[data-fancybox]", {})
+
+    $(document).ready(function(){
+	$('.rtl-slider').slick({
+	  slidesToShow: 1,
+	  slidesToScroll: 1,
+	  arrows: false,
+	  fade: true,
+      infinite:false,
+	  asNavFor: '.rtl-slider-nav'
+	});
+
+	$('.rtl-slider-nav').slick({
+		slidesToShow: 5,
+		slidesToScroll: 1,
+		vertical: true,
+        infinite: false,
+	   asNavFor: '.rtl-slider',
+	   centerMode: false,
+	   focusOnSelect: true,
+		prevArrow: ".thumb-prev",
+   	    nextArrow: ".thumb-next",
+	});
+});
+
+ $(document).ready(function(){
+	$('.slider-for').slick({
+  dots: true,
+  infinite: false,
+  speed: 300,
+  arrows:false,
+  slidesToShow: 1
+});
+});
+ 
+</script>

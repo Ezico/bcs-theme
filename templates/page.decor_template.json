@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_4_png.png",
+        "BannerM": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_4_png.png",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Nursery-Decor.png",
+            "title": "",
+            "link": "shopify://collections/art-and-decor-for-bedrooms",
+            "text": "Shop Nursery Decor"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Nursery-wallpaper.png",
+            "title": "",
+            "link": "shopify://collections/nursery-wallpapers",
+            "text": "Shop Nursery Wallpaper"
+          }
+        },
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-nursery-fabrics.png",
+            "title": "",
+            "link": "shopify://collections/fabrics",
+            "text": "Shop Nursery Fabrics"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/childrens-lucxury-lamps.png",
+            "title": "",
+            "link": "shopify://collections/lighting",
+            "text": "Shop Nursery Lighting"
+          }
+        },
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Childrens-Rugs.png",
+            "title": "",
+            "link": "shopify://collections/rugs",
+            "text": "Shop Children's Rugs"
+          }
+        },
+        "heading_m4VbPd": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-kids-mirrors.png",
+            "title": "",
+            "link": "shopify://collections/childrens-mirrors",
+            "text": "Shop Stylish Mirrors"
+          }
+        }
+      },
+      "block_order": [
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "1a886574-7038-49c8-b157-67988b69421c",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "heading_m4VbPd"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "art-and-decor-for-bedrooms",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "When designing a child’s room, every detail counts in creating a space that feels both whimsical and serene. Our bestselling <a href=\"https://www.thebabycotshop.com/collections/art-for-bedrooms\" title=\"https://www.thebabycotshop.com/collections/art-for-bedrooms\">hot air balloons</a> are a perfect example of décor that sparks imagination and wonder—children adore watching them ‘float’ above their heads. Adding art prints, <a href=\"https://www.thebabycotshop.com/collections/rugs\" title=\"https://www.thebabycotshop.com/collections/rugs\">bespoke children's rugs</a>, and lamps can instantly personalise the room, bringing warmth and personality to the space. <a href=\"https://www.thebabycotshop.com/collections/wallpaper\" title=\"https://www.thebabycotshop.com/collections/wallpaper\">Nursery wallpaper</a> and fabrics add layers of texture and charm, allowing your little one’s room to become a cosy haven. Each piece is thoughtfully selected to blend beauty, comfort, and joy, creating a room that will be loved for years to come.",
+        "embed": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/fNjf9XrmiVk?si=HBfuoTNn5-Wu7bmg\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

@@ -1,0 +1,394 @@
+{% comment %}
+  Success Page Hero – Thank you message after form submission.
+  Fully customizable via theme customizer.
+{% endcomment %}
+
+{% if section.settings.enable_section %}
+  <div class="success-hero section-{{ section.id }}">
+    <div class="success-hero__container">
+      {% if section.settings.background_image %}
+        <div class="success-hero__image">
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1200 }}"
+            srcset="
+              {{ section.settings.background_image | image_url: width: 600 }} 600w,
+              {{ section.settings.background_image | image_url: width: 900 }} 900w,
+              {{ section.settings.background_image | image_url: width: 1200 }} 1200w
+            "
+            sizes="100vw"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+          >
+        </div>
+      {% endif %}
+      <div class="success-hero__content">
+        <h1 class="success-hero__heading">{{ section.settings.heading }}</h1>
+        <div class="success-hero__subtext rte">
+          {{ section.settings.subtext }}
+        </div>
+        {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="success-hero__button">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      background: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .success-hero__container {
+      max-width: {{ section.settings.container_max_width }}px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .success-hero__image {
+      margin-bottom: 32px;
+    }
+    .success-hero__image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: {{ section.settings.image_border_radius }}px;
+    }
+    .success-hero__heading {
+      font-family: 'Cormorant', serif;
+      font-size: {{ section.settings.heading_size }}px;
+      font-weight: {{ section.settings.heading_weight }};
+      margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+      color: {{ section.settings.heading_color }};
+    }
+    .success-hero__subtext {
+      font-size: {{ section.settings.subtext_size }}px;
+      line-height: 1.5;
+      margin-bottom: {{ section.settings.subtext_margin_bottom }}px;
+      color: {{ section.settings.subtext_color }};
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .success-hero__button {
+      display: inline-block;
+      background: {{ section.settings.button_bg }};
+      color: {{ section.settings.button_text_color }};
+      padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+      font-size: {{ section.settings.button_size }}px;
+      font-weight: {{ section.settings.button_weight }};
+      text-decoration: none;
+      border-radius: {{ section.settings.button_border_radius }}px;
+      transition: opacity 0.2s;
+    }
+    .success-hero__button:hover {
+      opacity: 0.85;
+    }
+    @media (max-width: 768px) {
+      .success-hero__heading {
+        font-size: {{ section.settings.heading_size_mobile }}px;
+      }
+      .success-hero__subtext {
+        font-size: {{ section.settings.subtext_size_mobile }}px;
+      }
+      .success-hero__button {
+        padding: {{ section.settings.button_padding_vertical_mobile }}px {{ section.settings.button_padding_horizontal_mobile }}px;
+        font-size: {{ section.settings.button_size_mobile }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Success Hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Thank You"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext / message",
+      "default": "<p>Your registration has been received. We will contact you shortly.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Return to Home"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Optional background image"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "Heading margin bottom (px)",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtext_margin_bottom",
+      "label": "Subtext margin bottom (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size (px)",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "min": 400,
+      "max": 800,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "subtext_size",
+      "label": "Subtext font size (px)",
+      "min": 14,
+      "max": 24,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "Button font size (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_weight",
+      "label": "Button font weight",
+      "min": 400,
+      "max": 700,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button vertical padding (px)",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button horizontal padding (px)",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading font size (px) - mobile",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext font size (px) - mobile",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_size_mobile",
+      "label": "Button font size (px) - mobile",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical_mobile",
+      "label": "Button vertical padding (px) - mobile",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal_mobile",
+      "label": "Button horizontal padding (px) - mobile",
+      "min": 16,
+      "max": 40,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image border radius (px)",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Success Hero"
+    }
+  ]
+}
+{% endschema %}

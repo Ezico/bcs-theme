@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_3_png.png",
+        "BannerM": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_3_png.png",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Baby-Clothes_bac5aa8b-7e33-4dad-bc2e-3e0f31546578.png",
+            "title": "",
+            "link": "shopify://collections/baby-bodysuits-and-sleepsuits",
+            "text": "Shop Baby Clothes"
+          }
+        },
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Christening-Gifts_d64a938c-2dd5-4772-be4f-3b22fdaccb7e.png",
+            "title": "",
+            "link": "shopify://collections/christening-gifts",
+            "text": "Shop Baby Christening Gifts"
+          }
+        },
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Baby-Shower-Gifts.png",
+            "title": "",
+            "link": "shopify://collections/gifts",
+            "text": "Shop Baby Shower Gifts"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/gifts-for-toddlers.png",
+            "title": "",
+            "link": "shopify://pages/toddlers",
+            "text": "Shop Toddler Gifts"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Baby-Gift-card_9c55925d-bd69-400b-a3c8-179086531afd.png",
+            "title": "",
+            "link": "shopify://products/the-baby-cot-shop-gift-card",
+            "text": "Shop Gift Cards"
+          }
+        },
+        "55876bcb-9724-4914-b0b7-692a465759ba": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Gifts_for_Mama.png",
+            "title": "",
+            "link": "shopify://collections/gifts-for-mums",
+            "text": "Shop Gifts For Mama"
+          }
+        }
+      },
+      "block_order": [
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "1a886574-7038-49c8-b157-67988b69421c",
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "55876bcb-9724-4914-b0b7-692a465759ba"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "luxury-bed-linens-for-children",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "Celebrate life’s precious moments with our thoughtfully curated gift collection for new babies, toddlers, and new mums. Whether you’re searching for the perfect baby shower gift or a heartfelt present for a new mum, our selection includes organic clothing, soft blankets, and keepsakes that are as beautiful as they are practical. From first toys to cosy essentials, each item is designed to bring comfort and joy, making it a gift that will be cherished. Thoughtful, luxurious, and perfect for creating lasting memories.",
+        "embed": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/3oDLuDgmoHU?si=uJNw4Xy-Dp9UBA0p\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

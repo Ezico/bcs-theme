@@ -1,0 +1,51 @@
+<style>
+    .slick-dots{opacity:0}
+                @media (max-width: 950px) {
+                  .slick-dots {
+  opacity:1;
+        position: absolute;
+        bottom: auto!important;
+        width: 100%!important;
+        padding: 0;
+        margin: 0 auto;
+        left: unset!important;
+        list-style: none;
+        text-align: center;
+    }
+                  .col-parent{padding:0!important}
+                  .related-products h2 {
+                      font-size: 29px!important;
+                      font-family: Cormorant;
+                      margin: 10px 0;
+                      font-weight: 700;
+                      width: 100%!important;
+                  }
+                  .row {
+                flex-direction: column-reverse;
+            }
+                  .event.related-products {
+              padding: 0px!important;
+          }
+
+          .testimonial p {
+              font-size: 23px!important;
+              text-transform: none;
+          }
+                  p.testimonial-name
+         {
+            font-size: 18px!important;
+        }
+               img.nav-left, img.nav-right, .nomob{
+                    display:none!important
+                  }
+                  .content-containerx h2{
+          font-family: 'Nunito';
+          font-size: 14px !important;
+          margin-top: 20px;
+      }
+              }
+</style>
+{% section 'eventPage' %}
+{% section 'event-review' %}
+{% section 'join-event' %}
+{% section 'past-events' %}

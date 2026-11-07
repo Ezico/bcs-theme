@@ -1,0 +1,208 @@
+{% schema %}
+{
+  "name": "Gallery Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Look & Feel"
+    },
+    {
+      "type": "textarea",
+      "id": "caption",
+      "label": "Caption Text",
+      "default": "Every detail matters — from hand-carved cots to bespoke bedding, we design peaceful spaces for your little one to flourish."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Gallery Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Gallery image"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top Grid"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom Single"
+            }
+          ],
+          "default": "top"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gallery Section",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "alt_text": "Elegant nursery with handcrafted cot",
+            "position": "top"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "alt_text": "The Lindo Wing entrance",
+            "position": "top"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "alt_text": "Balmoral Luxury Nursery Furniture Set",
+            "position": "bottom"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+    .gallery-section {
+      padding: 5rem 1rem;
+      background-color: white;
+    }
+
+    .gallery-container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+   .gallery-title {
+    font-family: cormorant;
+    font-size: 2.25rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    text-transform: uppercase;
+    color: #666;
+    font-weight: 700;
+}
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .image-containerg {
+      position: relative;
+      height: 35rem;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      text-align: center;
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    .caption-text {
+      font-size: 1.125rem;
+      color: #6b7280;
+      font-style: italic;
+      line-height: 1.75;
+    }
+
+    .bottom-image {
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-title {
+        font-size: 4rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .caption-text {
+        font-size: 2.25rem;
+      }
+    }
+</style>
+
+<section class="gallery-section">
+  <div class="gallery-container">
+    <h2 class="gallery-title">{{ section.settings.title }}</h2>
+
+    <div class="gallery-grid">
+      {% for block in section.blocks %}
+        {% if block.settings.position == 'top' %}
+          <div class="image-containerg" {{ block.shopify_attributes }}>
+            <a href={{ block.settings.url }}>
+            <img
+              alt="{{ block.settings.alt_text }}"
+              class="gallery-image"
+              src="{{ block.settings.image | img_url: '800x600' }}"
+              loading="lazy"
+            ></a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="gallery-caption">
+      <p class="caption-text">{{ section.settings.caption }}</p>
+
+      {% for block in section.blocks %}
+        {% if block.settings.position == 'bottom' %}
+          <div class="image-containerg bottom-image" {{ block.shopify_attributes }}>
+            <a href={{ block.settings.url }}>
+            <img
+              alt="{{ block.settings.alt_text }}"
+              class="gallery-image"
+              src="{{ block.settings.image | img_url: '1200x800' }}"
+              loading="lazy"
+            >
+              </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

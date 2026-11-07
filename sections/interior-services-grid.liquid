@@ -1,0 +1,98 @@
+{% render 'interior-shared-css' %}
+<main class="main-content">
+    <div class="container">
+        <div class="services-grid">
+            {% for block in section.blocks %}
+            <div class="service-card" style="background-color: {{ block.settings.bg_color }};">
+                <h2 class="service-title">{{ block.settings.title }}</h2>
+        
+                {% if block.settings.price != blank %}
+                <p class="service-price">{{ block.settings.price }}</p>
+                {% endif %}
+        
+                <p class="service-description">{{ block.settings.description }}</p>
+        
+                {% if block.settings.features != blank %}
+                <ul class="service-features">
+                    {% assign features_array = block.settings.features | split: ',' %}
+                    {% for feature in features_array %}
+                    <li>{{ feature | strip }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+        
+                {% if block.settings.button_link != blank and block.settings.button_text != blank %}
+                <div class="link-container">
+                    <a href="{{ block.settings.button_link }}" class="cta-button">{{ block.settings.button_text }}</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+
+{% schema %}
+{
+  "name": "Services Grid",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "service_card",
+      "name": "Service Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Service Title",
+          "default": "Let's Get Acquainted"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Service Price (optional)",
+          "default": "34"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A complimentary 15-20-minute conversation designed to understand your needs"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features (comma separated)",
+          "default": "No-obligation call, Style and budget discovery"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Book Now"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services Grid",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+

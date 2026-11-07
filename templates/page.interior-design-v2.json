@@ -1,0 +1,357 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "bcs-hero",
+      "settings": {
+        "image": "shopify://shop_images/Banner_Sep_2026.png",
+        "image_mobile": "shopify://shop_images/Interior_design_mobile_banner.jpg",
+        "overlay": 60,
+        "height_desktop": 620,
+        "height_mobile": 460,
+        "align": "left",
+        "eyebrow": "Interior design",
+        "heading": "Nurseries & children's rooms, designed with care",
+        "text": "",
+        "button_label": "Book your Vision Session",
+        "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session",
+        "button_bg": "#7a4a44",
+        "button_text": "#ffffff",
+        "button_2_label": "",
+        "button_2_link": ""
+      }
+    },
+    "trust": {
+      "type": "bcs-trust-bar",
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "home",
+            "text": "Official nursery design partner to the Lindo Wing",
+            "link": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "bag",
+            "text": "A concession inside Harrods",
+            "link": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "text": "The BCS Aftercare Promise, on every project",
+            "link": "https://www.thebabycotshop.com/pages/the-bcs-aftercare-promise"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "bg_color": "#d8e9e1",
+        "text_color": "#5f4843"
+      }
+    },
+    "approach": {
+      "type": "bcs-split-feature",
+      "settings": {
+        "image": "shopify://shop_images/Cadogan.png",
+        "image_position": "left",
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "Our approach",
+        "heading": "Designing for a more extraordinary childhood",
+        "text": "<p>With over 20 years of experience, we design beautiful, functional, and deeply personal spaces for babies and children. From private residences in London to international homes, we create nurseries, children's bedrooms, and playrooms for families who value exceptional design, quality, and service.</p>",
+        "link_label": "Our story",
+        "link": "https://www.thebabycotshop.com/pages/about-us"
+      }
+    },
+    "design": {
+      "type": "bcs-design-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Athens_Luxury_Cot_Bed_30c33925-79e7-498a-b9dc-36aa1b7ba94d.png",
+            "bg_color": "#d9c8c0",
+            "title": "Nurseries",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/291B2427-B431-4543-AB6A-E5A6E02E2DDA.png",
+            "bg_color": "#c4a69f",
+            "title": "Children's Bedrooms",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/desk_in_children_s_nursery.webp",
+            "bg_color": "#c3d0c6",
+            "title": "Playrooms",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "bg_color": "#f1ece7",
+        "text_color": "#5f4843",
+        "eyebrow": "What we design"
+      }
+    },
+    "ways": {
+      "type": "bcs-ways-to-work",
+      "blocks": {
+        "b1": {
+          "type": "option",
+          "settings": {
+            "label": "Begin here",
+            "title": "The Vision Session",
+            "text": "A complimentary conversation about the nursery you imagine, at our King's Road studio or by video call.",
+            "link_label": "Book your Vision Session",
+            "link": "https://calendly.com/thebabycotshop/nursery-vision-session"
+          }
+        },
+        "b2": {
+          "type": "option",
+          "settings": {
+            "label": "01",
+            "title": "The Signature Nursery",
+            "text": "Our full design service. Nursery design starts from £3,500 per room.",
+            "link_label": "Find out more",
+            "link": "https://www.thebabycotshop.com/pages/signature-nursery-experience"
+          }
+        },
+        "b3": {
+          "type": "option",
+          "settings": {
+            "label": "02",
+            "title": "Multi-Room & Private Residences",
+            "text": "For families creating several children's spaces within one home. By proposal.",
+            "link_label": "Find out more",
+            "link": "https://www.thebabycotshop.com/blogs/nursery-blog/our-approach-to-multi-room-design-projects-in-private-residences"
+          }
+        },
+        "b4": {
+          "type": "option",
+          "settings": {
+            "label": "03",
+            "title": "The Nursery Edit®",
+            "text": "Discover your nursery style in 5–7 minutes from home. Our team can also guide you through a personalised selection of pieces suited to your space and style for £395.",
+            "link_label": "Find out more",
+            "link": "https://edit.thebabycotshop.com/"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "Our design services"
+      }
+    },
+    "projects": {
+      "type": "bcs-project-slider",
+      "blocks": {
+        "b1": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Boys-Nursery-Room_Idea.png",
+            "title": "A Nursery for a Young Explorer",
+            "text": "<p>A playful, well-travelled nursery designed around a hand-illustrated map mural, in soft duck-egg and ivory tones that will grow with the family for years to come.</p>",
+            "link_label": "View the project",
+            "link": "https://www.thebabycotshop.com/pages/signature-nursery-experience"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "bg_color": "#f1eeea",
+        "text_color": "#5f4843",
+        "eyebrow": "Selected project",
+        "autoplay": true,
+        "speed": 6
+      }
+    },
+    "partners": {
+      "type": "bcs-partnerships",
+      "blocks": {
+        "b1": {
+          "type": "partner",
+          "settings": {
+            "image": "shopify://shop_images/Harrods.jpg",
+            "title": "Harrods",
+            "text": "A Baby Cot Shop concession inside Harrods, London.",
+            "link_label": "Visit us at Harrods",
+            "link": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods"
+          }
+        },
+        "b2": {
+          "type": "partner",
+          "settings": {
+            "image": "shopify://shop_images/Lindo_Wing.jpg",
+            "title": "The Lindo Wing",
+            "text": "Official nursery design partner to the Lindo Wing.",
+            "link_label": "Read the story",
+            "link": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "bg_color": "#f1ece7",
+        "text_color": "#5f4843",
+        "eyebrow": "Our partnerships",
+        "heading": "Partnerships we are proud of",
+        "text": ""
+      }
+    },
+    "begin": {
+      "type": "bcs-collage-cta",
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Little-Venice-London-nursery.png",
+            "label": "Little Venice, London",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Grosvenor-Crescent-Mews-London.png",
+            "label": "Grosvenor Crescent Mews, London",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Chelsea.png",
+            "label": "W2, London",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/compact-nursery-room.png",
+            "label": "Dulwich, London",
+            "link": ""
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Hampstead-London.png",
+            "label": "Hampstead, London",
+            "link": ""
+          }
+        },
+        "b6": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/White_Aesthetic_Interior_Zoom_Virtual_Background.png",
+            "label": "Chelsea, London",
+            "link": ""
+          }
+        },
+        "b7": {
+          "type": "tile",
+          "disabled": true,
+          "settings": {
+            "label": "",
+            "link": ""
+          }
+        },
+        "b8": {
+          "type": "tile",
+          "disabled": true,
+          "settings": {
+            "label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "columns": "3",
+        "bg_color": "#f1ece8",
+        "text_color": "#5f4843",
+        "eyebrow": "Begin your project",
+        "heading": "Tell us about your home",
+        "text": "<p>We would love to hear about your property and the rooms you would like us to design. Book a nursery vision session session and a member of our interiors team will be in touch to discuss your project.</p>",
+        "button_label": "Book a Vision Session",
+        "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session",
+        "button_bg": "#c1a39b",
+        "button_text": "#ffffff"
+      }
+    },
+    "contact": {
+      "type": "bcs-contact-strip",
+      "disabled": true,
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "address": "408 King's Road, Chelsea, London SW10 0LJ",
+        "phone": "+44 (0)20 3371 7530",
+        "email": "interiors@thebabycotshop.com"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "approach",
+    "design",
+    "ways",
+    "projects",
+    "partners",
+    "begin",
+    "contact"
+  ]
+}

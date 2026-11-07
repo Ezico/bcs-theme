@@ -1,0 +1,57 @@
+{{ 'virtual.css' | asset_url | stylesheet_tag }}
+<div
+  class="page-width"
+>
+  {% section 'event-form' %}
+</div>
+<style>
+    .section-40 {
+      margin: 0;
+    }
+    .event-form-container {
+      width: 700px;
+      margin: 30px auto;
+  }
+  input.half-col, select.half-col {
+      flex: 1;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100% !important;
+      height: 50px;
+      margin-bottom: 15px;
+      border: 1px solid var(--Black---Grey-2, #d2d2d2);
+      color: var(--Black---Grey-3, #b0b0b0);
+      font-family: Nunito;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      padding-left: 10px;
+      line-height: normal;
+  }
+  .event-form-container .row{
+  gap:10px
+  }
+  input.button-primary {
+      background: var(--primary-color-1, #c0b6a8);
+      border: none;
+      padding: 12px 32px;
+      color: var(--Text---white, #fff);
+      text-align: center;
+      font-family: Nunito;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      cursor: pointer !important;
+  }
+
+  @media(max-width:760px){
+  .event-form-container {
+      width: 100%;
+  }
+  .event-form-container .row{
+  display:block;
+      flex-direction: column;
+  }
+  }
+</style>

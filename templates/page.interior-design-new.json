@@ -1,0 +1,563 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_header_compact": {
+      "type": "header-background",
+      "settings": {
+        "compact": true,
+        "intro": "From first ideas to final installation, our design team creates beautifully considered nursery spaces tailored to your family, your home and your lifestyle."
+      }
+    },
+    "rich_text_ULFYJf": {
+      "type": "rich-text",
+      "blocks": {
+        "text_DLfa6V": {
+          "type": "text",
+          "settings": {
+            "text": "<h4>Your nursery design begins here. Choose the approach that feels right.</h4>"
+          }
+        },
+        "text_cJfrQE": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We offer three ways to begin, each built around a different stage of readiness. Whether you are at the very beginning of your thinking or ready to commit to a full design project, there is a natural place to start.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_DLfa6V",
+        "text_cJfrQE"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 52
+      }
+    },
+    "services_grid": {
+      "type": "interior-services-grid",
+      "blocks": {
+        "service_card_LADbtc": {
+          "type": "service_card",
+          "settings": {
+            "title": "Your Nursery Vision Session",
+            "price": "(Complimentary)",
+            "description": "Start your nursery journey with confidence through a relaxed 20-minute conversation, held virtually or in our Chelsea boutique.",
+            "features": "A no-pressure introduction to our design approach, Style priorities and budget discovery, Clear next steps tailored to your project,\nStart here",
+            "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session",
+            "button_text": "BOOK YOUR NURSERY VISION SESSION",
+            "bg_color": "#f3efea"
+          }
+        },
+        "service_card_YrajFB": {
+          "type": "service_card",
+          "settings": {
+            "title": "The Nursery Edit®",
+            "price": "(£295)",
+            "description": "For clients who have a vision and want clear design direction and product recommendations before committing to full interior design.",
+            "features": "Defined nursery design direction, Curated furniture and product recommendations, Guidance on layout flow and proportion and scale; as well as a clear pathway for next steps.",
+            "button_link": "https://edit.thebabycotshop.com/",
+            "button_text": "TAKE THE NURSERY EDIT",
+            "bg_color": "#f7edea"
+          }
+        },
+        "service_card_RTUq8Y": {
+          "type": "service_card",
+          "settings": {
+            "title": "The Signature Nursery Experience",
+            "price": "(From £2500)",
+            "description": "Our most bespoke offering. From concept to completion, we handle everything to create a space worthy of your baby's grand entrance.",
+            "features": "Site visits where applicable,\n\tSpatial planning and furniture layouts,\n\tFinal styling delivery and installation",
+            "button_link": "https://www.thebabycotshop.com/pages/signature-nursery-design-service",
+            "button_text": "BEGIN YOUR NURSERY DESIGN",
+            "bg_color": "#dfefea"
+          }
+        }
+      },
+      "block_order": [
+        "service_card_LADbtc",
+        "service_card_YrajFB",
+        "service_card_RTUq8Y"
+      ],
+      "settings": {}
+    },
+    "process_steps": {
+      "type": "interior-process",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Consultation",
+            "description": "We begin with a conversation about your home, your style and how you want the room to feel."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Design Concept",
+            "description": "A considered direction for palette, mood, layout and furniture."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Product Selection",
+            "description": "Furniture, fabrics, wallpaper and finishing details chosen to work together."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Delivery & Installation",
+            "description": "Everything delivered, installed and styled, ready for your baby."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "title": "How it works",
+        "bg_color": "#f3efea"
+      }
+    },
+    "multirow_DLm8eB": {
+      "type": "multirow",
+      "blocks": {
+        "row_RhEkHh": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/the-baby-cot-shop-nursery-design.png",
+            "caption": "",
+            "heading": "Nursery Vision Session",
+            "text": "<p>A relaxed conversation to help you clarify your vision and understand the best way to move forward.</p><p><br/></p><p>This session is designed for parents at the beginning of their nursery journey, as well as for those who want to understand what is possible before making any decisions.</p><p><br/></p><p><strong>What We’ll Cover</strong></p><p></p><ul><li>An introduction to our design approach and services<br/></li><li>A conversation about your style, your home, and your vision<br/></li><li>Clear guidance on which service is the right next step<br/></li></ul><p></p><p><br/></p><p><strong>Outcome</strong></p><p>Clear direction on how to proceed, with no obligation.</p>",
+            "button_label": "BOOK YOUR NURSERY VISION SESSION",
+            "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session",
+            "link_as_popup": false
+          }
+        },
+        "row_7AHWxz": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Nursery-and-Kids-Interior-Design_f2625314-5837-4343-838f-04c021c8db89.png",
+            "caption": "",
+            "heading": "The Nursery Edit®",
+            "text": "<p><strong>£295</strong></p><p><br/></p><p>Our signature design tool, developed through twenty years of designing luxury nurseries for discerning families is now available for you to complete from home.<br/><br/><br/>Through a series of curated questions, The Nursery Edit translates your preferences, instincts, and aspirations into a clear, personalised nursery direction — palette, mood, style, and furniture approach — before a single piece is chosen. Your responses are reviewed by our interior design team, who curate a cohesive plan aligned to your space and priorities.<br/><br/><br/>This service is for clients who want professional design direction and the confidence to move forward, whether independently or as a precursor to the full design service.<br/></p><p><br/></p><p><strong>What’s Included</strong></p><p></p><ul><li>A defined nursery design direction, personalised to your home and taste<br/></li><li>Curated furniture and product recommendations<br/></li><li>Guidance on proportion, scale, and visual balance</li><li>Samples of fabric, finishes, and wallpaper&nbsp;<br/></li></ul><p></p><p><br/></p><p><strong>What to Expect</strong></p><p>A personalised shopping list and design direction, and sampling prepared by an interior designer and delivered within 7 to 10 working days.</p><p><br/></p><p>This service does not include room layouts, revisions, site visits, or ongoing design management.</p>",
+            "button_label": "TAKE THE NURSERY EDIT",
+            "button_link": "https://edit.thebabycotshop.com/",
+            "link_as_popup": false
+          }
+        },
+        "row_eK7A4g": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Highgate_1.jpg",
+            "caption": "",
+            "heading": "The Signature Nursery Experience",
+            "text": "<p><strong>From £2,500</strong></p><p></p><p>Our most comprehensive offering. From the first conversation to the final detail, we manage everything so you can focus entirely on your growing family.<br/><br/><br/>This service is led by a senior interior designer from start to finish, and is available for projects in London and internationally.</p><p><br/></p><p><strong>What This Includes</strong></p><p></p><ul><li>A complete nursery design concept tailored to your home and lifestyle<br/></li><li>Furniture selection, finishes, fabrics, and colour coordination<br/></li><li>Layout planning, spatial guidance, and proportion<br/></li><li>Wallpaper, lighting, window treatments, and finishing details<br/></li><li>Coordination with your architect, interior designer, or contractor where required<br/></li><li>Ongoing design direction through to final specification and installation<br/></li></ul><p></p><p><br/></p><p><strong>How it Works</strong></p><p></p><ul><li>We begin with a Nursery Vision Session to confirm scope and approach<br/></li><li>A formal scope, timeline, and invoice are issued and agreed upon. Note that furniture, fabric, wallpaper, and contractor costs are agreed and confirmed separate from the design fee<br/></li><li>Once confirmed, your project officially opens and design work begins<br/></li></ul><p></p><p><br/></p><p><strong>Who This is For</strong></p><p></p><ul><li>Families who want a professionally designed nursery without making decisions themselves<br/></li><li>Clients seeking a cohesive result from concept to completion</li></ul>",
+            "button_label": "BEGIN YOUR NURSERY DESIGN",
+            "button_link": "https://www.thebabycotshop.com/pages/signature-nursery-design-service",
+            "link_as_popup": false
+          }
+        }
+      },
+      "block_order": [
+        "row_RhEkHh",
+        "row_7AHWxz",
+        "row_eK7A4g"
+      ],
+      "name": "t:sections.multirow.presets.name",
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "previous_clients_fmtaYF": {
+      "type": "previous-clients",
+      "blocks": {
+        "heading_QVUhWn": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/the-baby-cot-shop-lindo-wing-london.png",
+            "title": "The Lindo Wing, St Mary's Hospital",
+            "desc": ""
+          }
+        },
+        "heading_rGrDGY": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Little-Venice-London-nursery.png",
+            "title": "Little Venice, London",
+            "desc": ""
+          }
+        },
+        "heading_G4B3ch": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Grosvenor-Crescent-Mews-London.png",
+            "title": "Grosvenor Crescent Mews, London",
+            "desc": ""
+          }
+        },
+        "heading_MeC3kF": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/bespoke-cot-bed.png",
+            "title": "Paradiso, Switzerland",
+            "desc": ""
+          }
+        },
+        "heading_TcfEan": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Chelsea.png",
+            "title": "W2, London",
+            "desc": ""
+          }
+        },
+        "heading_xxhYMG": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/luxury-nursery-room-design-london.png",
+            "title": "Mayfair, London",
+            "desc": ""
+          }
+        },
+        "heading_Hf8k78": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/compact-nursery-room.png",
+            "title": "Dulwich, London",
+            "desc": ""
+          }
+        },
+        "heading_BHNMUe": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Dulwich-London.png",
+            "title": "Dulwich, London",
+            "desc": ""
+          }
+        },
+        "heading_xRXyeT": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/notte-fatata-changing-unit-uk.png",
+            "title": "Virginia Water, Surrey",
+            "desc": ""
+          }
+        },
+        "heading_4NCVT6": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Hampstead-London.png",
+            "title": "Hampstead, London",
+            "desc": ""
+          }
+        },
+        "heading_dKgEjq": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Little-Venice-London.png",
+            "title": "Little Venice, London",
+            "desc": ""
+          }
+        },
+        "heading_iLBmFm": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/White_Aesthetic_Interior_Zoom_Virtual_Background.png",
+            "title": "Chelsea, London",
+            "desc": ""
+          }
+        },
+        "heading_N9QbUc": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/bespoke-playroom-design.png",
+            "title": "Dulwich, London",
+            "desc": ""
+          }
+        },
+        "heading_g8wkDj": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/nursery-room-interior-design.png",
+            "title": "Dulwich, London",
+            "desc": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_QVUhWn",
+        "heading_rGrDGY",
+        "heading_G4B3ch",
+        "heading_MeC3kF",
+        "heading_TcfEan",
+        "heading_xxhYMG",
+        "heading_Hf8k78",
+        "heading_BHNMUe",
+        "heading_xRXyeT",
+        "heading_4NCVT6",
+        "heading_dKgEjq",
+        "heading_iLBmFm",
+        "heading_N9QbUc",
+        "heading_g8wkDj"
+      ],
+      "name": "Services Item",
+      "settings": {}
+    },
+    "rich_text_story": {
+      "type": "rich-text",
+      "blocks": {
+        "text_story_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For over twenty years, The Baby Cot Shop has designed nurseries for some of the world's most discerning families — from private residences in London to the Lindo Wing at St Mary's Hospital, Paddington, and our concession at Harrods, Knightsbridge. This is not a decorating service. It is a design process led by people who have spent two decades understanding exactly what makes a nursery truly exceptional.</p>"
+          }
+        },
+        "text_story_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every nursery we design begins with a conversation. Not about furniture or fabric, but about how you want the room to feel. The architecture of your home. The design language already present in the rest of the property. The kind of space you want your child to grow up in. From that conversation, everything follows.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_story_1",
+        "text_story_2"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 36
+      }
+    },
+    "final_cta": {
+      "type": "interior-final-cta",
+      "settings": {
+        "section_bg": "#f3efea",
+        "title": "Not Sure Which Service is Right For You?",
+        "subtitle": "Start with a Nursery Vision Session. It is complimentary, there is no obligation, and it gives you a clear sense of direction before any decisions are made.",
+        "button_link": "https://calendly.com/thebabycotshop/nursery-vision-session",
+        "button_text": "BOOK YOUR COMPLIMENTARY NURSERY VISION SESSION",
+        "button_bg": "#c0b6a8"
+      }
+    },
+    "main": {
+      "type": "interior-full-page",
+      "settings": {
+        "hero_image": "shopify://shop_images/baby-blue-ivory.png",
+        "hero_title": "Your Baby's First Room Deserves the Same Intention as Every Other Room in Your Home",
+        "hero_description": "For over twenty years, The Baby Cot Shop has designed nurseries for some of the world's most discerning families — from private residences in London to the Lindo Wing at St Mary's Hospital, Paddington, and our concession at Harrods, Knightsbridge.  This is not a decorating service. It is a design process led by people who have spent two decades understanding exactly what makes a nursery truly exceptional.",
+        "services_intro": ""
+      }
+    },
+    "rich_text_two_9pzHxz": {
+      "type": "rich-text-two",
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "services_table": {
+      "type": "interior-services-table",
+      "blocks": {
+        "row_F6hHBm": {
+          "type": "row",
+          "settings": {
+            "label": "Duration",
+            "col_1_val": "20-30 mins",
+            "col_2_val": "60 mins",
+            "col_3_val": "Custom"
+          }
+        },
+        "row_F9Ynez": {
+          "type": "row",
+          "settings": {
+            "label": "Style Discovery",
+            "col_1_val": "✓",
+            "col_2_val": "✓",
+            "col_3_val": "✓"
+          }
+        },
+        "row_bbteGY": {
+          "type": "row",
+          "settings": {
+            "label": "Personalised Mood Board",
+            "col_1_val": "x",
+            "col_2_val": "✓",
+            "col_3_val": "✓"
+          }
+        },
+        "row_kE7mAR": {
+          "type": "row",
+          "settings": {
+            "label": "Colour Palette Curation",
+            "col_1_val": "x",
+            "col_2_val": "✓",
+            "col_3_val": "✓"
+          }
+        },
+        "row_TpReUz": {
+          "type": "row",
+          "settings": {
+            "label": "Site Visit (If Applicable)",
+            "col_1_val": "x",
+            "col_2_val": "x",
+            "col_3_val": "✓"
+          }
+        },
+        "row_jqeKfq": {
+          "type": "row",
+          "settings": {
+            "label": "Layout and 3D Renderings",
+            "col_1_val": "x",
+            "col_2_val": "x",
+            "col_3_val": "✓"
+          }
+        },
+        "row_Ve4RrC": {
+          "type": "row",
+          "settings": {
+            "label": "Custom Designs",
+            "col_1_val": "x",
+            "col_2_val": "x",
+            "col_3_val": "✓"
+          }
+        },
+        "row_gAPWLc": {
+          "type": "row",
+          "settings": {
+            "label": "Installation",
+            "col_1_val": "x",
+            "col_2_val": "x",
+            "col_3_val": "✓"
+          }
+        }
+      },
+      "block_order": [
+        "row_F6hHBm",
+        "row_F9Ynez",
+        "row_bbteGY",
+        "row_kE7mAR",
+        "row_TpReUz",
+        "row_jqeKfq",
+        "row_Ve4RrC",
+        "row_gAPWLc"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Compare Our Services",
+        "col_1": "Let's Get Acquainted (Complimentary)",
+        "col_2": "Nursery Design Genesis (From £295)",
+        "col_3": "Full Interior Design (To Be Quoted)"
+      }
+    },
+    "service_options": {
+      "type": "interior-service-options",
+      "blocks": {
+        "card_7GbqtT": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "Let's Get Acquainted",
+            "description": "A complimentary call to discuss your nursery's vision and goals",
+            "features": "15–30 minute call, Zoom or phone, Free",
+            "button_text": "Book Now",
+            "button_link": "/"
+          }
+        },
+        "card_XEchdq": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "Your Nursery Design starts here",
+            "description": "For discerning parents seeking clarity and elevated style direction",
+            "features": "60 minute meeting, Zoom or in-person, Mood board, Colour Palette",
+            "button_text": "Book Now",
+            "button_link": "/"
+          }
+        },
+        "card_AJVpkV": {
+          "type": "card",
+          "settings": {
+            "icon": "",
+            "title": "The signature Experience",
+            "description": "comprehensive design tailored to your lifestyle and dreams",
+            "features": "Project base fee, Room layouts, Custom designs, contractor liaison",
+            "button_text": "Enquire",
+            "button_link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "card_7GbqtT",
+        "card_XEchdq",
+        "card_AJVpkV"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_bg": "#fffaf5",
+        "section_header": "THE BABY COT SHOP",
+        "section_title": "Compare Our Interior Design Service Options",
+        "section_subtitle": "Your dream nursery begins here"
+      }
+    }
+  },
+  "order": [
+    "page_header_compact",
+    "rich_text_ULFYJf",
+    "services_grid",
+    "process_steps",
+    "multirow_DLm8eB",
+    "previous_clients_fmtaYF",
+    "rich_text_story",
+    "final_cta",
+    "main",
+    "rich_text_two_9pzHxz",
+    "services_table",
+    "service_options"
+  ]
+}

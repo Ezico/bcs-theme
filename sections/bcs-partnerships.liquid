@@ -1,0 +1,94 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-pt-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; --cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-pt { padding: 40px 0 44px; }
+  .bcs-pt__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .bcs-pt__head { text-align: center; max-width: 620px; margin: 0 auto 28px; }
+  .bcs-pt__head .bcs-h2 { margin-bottom: 12px; }
+  .bcs-pt__grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .bcs-pt__card { display: flex; flex-direction: column; background: #fff; color: inherit; text-decoration: none; overflow: hidden; }
+  .bcs-pt__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e9e2dc; }
+  .bcs-pt__media img, .bcs-pt__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  a.bcs-pt__card:hover .bcs-pt__media img { transform: scale(1.04); }
+  .bcs-pt__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 22px 24px; }
+  .bcs-pt__name { margin: 0 0 8px; font-family: Cormorant, serif; font-size: 24px; font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: inherit; }
+  .bcs-pt__text { margin: 0 0 16px; font-size: 14px; line-height: 1.6; }
+  .bcs-s .bcs-pt__body .bcs-link { margin-top: auto; }
+  a.bcs-pt__card:hover .bcs-link, a.bcs-pt__card:focus-visible .bcs-link { background: #7a4a44; color: #fff; }
+  @media screen and (min-width: 750px) {
+    .bcs-pt { padding: 56px 0 64px; }
+    .bcs-pt__head { margin-bottom: 40px; }
+    .bcs-pt__grid { grid-template-columns: repeat(var(--cols), 1fr); gap: 24px; }
+  }
+</style>
+
+<section id="bcs-pt-{{ section.id }}" class="bcs-s bcs-pt">
+  <div class="bcs-pt__wrap">
+    <div class="bcs-pt__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="bcs-body">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="bcs-pt__grid">
+      {%- for block in section.blocks -%}
+        {%- assign pt_tag = 'div' -%}
+        {%- if block.settings.link != blank -%}{%- assign pt_tag = 'a' -%}{%- endif -%}
+        <{{ pt_tag }} class="bcs-pt__card" {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
+          <div class="bcs-pt__media">
+            {%- if block.settings.image != blank -%}
+              {%- assign fp = block.settings.image.presentation.focal_point | default: '50% 50%' -%}{%- assign fp_style = 'object-position: ' | append: fp -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 750px) 33vw, 100vw', style: fp_style }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-ph' }}
+            {%- endif -%}
+          </div>
+          <div class="bcs-pt__body">
+            <h3 class="bcs-pt__name">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}<p class="bcs-pt__text">{{ block.settings.text }}</p>{%- endif -%}
+            {%- if block.settings.link_label != blank -%}<span class="bcs-link">{{ block.settings.link_label }}</span>{%- endif -%}
+          </div>
+        </{{ pt_tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Partnerships",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f1ece7" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Our partnerships" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Partnerships we are proud of" },
+    { "type": "richtext", "id": "text", "label": "Intro text" }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Partner name", "default": "Partner name" },
+        { "type": "textarea", "id": "text", "label": "Short description" },
+        { "type": "text", "id": "link_label", "label": "Button label", "default": "Read the story" },
+        { "type": "url", "id": "link", "label": "Link (whole card)", "info": "Partnership announcement, story or destination page." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Partnerships",
+      "blocks": [
+        { "type": "partner", "settings": { "title": "Harrods", "text": "A Baby Cot Shop concession inside Harrods, London.", "link_label": "Visit us at Harrods" } },
+        { "type": "partner", "settings": { "title": "The Lindo Wing", "text": "Official nursery design partner to the Lindo Wing.", "link_label": "Read the story" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

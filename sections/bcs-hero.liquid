@@ -1,0 +1,404 @@
+{%- comment -%}
+  The Baby Cot Shop: homepage hero slideshow
+  sections/bcs-hero.liquid
+
+  - Full-width fading slideshow that sits directly under the announcement bar; the transparent header floats over it.
+  - Each slide: image (+ optional mobile image), eyebrow, heading, text and up to two buttons.
+  - Bottom row: a line of text on the left, slide bars + pause button, and a "Discover below" link on the right.
+  - Everything (colours, overlay, heights, timing, copy) is editable in the customizer.
+  - Buttons, eyebrow, heading and body text use the global classes in bcs-global.css (.bcs-btn, .bcs-btn--secondary, .bcs-eyebrow, .bcs-h1, .bcs-body).
+  - Needs sections/bcs-header.liquid (it exposes --bcs-header-overlap so the text clears the header).
+{%- endcomment -%}
+
+{%- liquid
+  assign a_base = section.settings.overlay_opacity | divided_by: 100.0
+  assign a_mid = a_base | times: 0.55
+  assign a_end = a_base | times: 1.2
+  assign c_top = section.settings.color_overlay | color_modify: 'alpha', a_base
+  assign c_mid = section.settings.color_overlay | color_modify: 'alpha', a_mid
+  assign c_end = section.settings.color_overlay | color_modify: 'alpha', a_end
+  assign slide_count = section.blocks.size
+-%}
+
+{%- style -%}
+  #bcs-hero-{{ section.id }} {
+    --h-d: {{ section.settings.height_desktop }}px;
+    --h-m: {{ section.settings.height_mobile }}px;
+    --text: {{ section.settings.color_text }};
+    --scrim: linear-gradient(180deg, {{ c_top }} 0%, {{ c_mid }} 45%, {{ c_end }} 100%);
+    --fade: {{ section.settings.fade_duration }}ms;
+    --zoom-s: {{ section.settings.zoom_duration }}s;
+  }
+{%- endstyle -%}
+
+{%- if slide_count > 0 -%}
+  <bcs-hero
+    id="bcs-hero-{{ section.id }}"
+    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ section.settings.aria_label | escape }}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-interval="{{ section.settings.interval }}"
+  >
+    <div class="bcs-hero__slides">
+      {%- for block in section.blocks -%}
+        <div
+          class="bcs-hero__slide{% if forloop.first %} is-active{% endif %}"
+          data-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} of {{ forloop.length }}"
+          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          <div class="bcs-hero__media">
+            {%- if block.settings.image != blank -%}
+              <picture>
+                {%- if block.settings.image_mobile != blank -%}
+                  <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+                {%- endif -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1500 }}"
+                  srcset="{{ block.settings.image | image_url: width: 750 }} 750w, {{ block.settings.image | image_url: width: 1100 }} 1100w, {{ block.settings.image | image_url: width: 1500 }} 1500w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2560 }} 2560w"
+                  sizes="100vw"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
+                  {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                  style="object-position: {{ block.settings.image.presentation.focal_point | default: '50% 50%' }}"
+                >
+              </picture>
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-hero__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          <div class="bcs-hero__content">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="bcs-eyebrow bcs-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              {%- if forloop.first -%}
+                <h1 class="bcs-h1 bcs-hero__heading">{{ block.settings.heading | escape }}</h1>
+              {%- else -%}
+                <h2 class="bcs-h1 bcs-hero__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="bcs-body bcs-hero__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.button_1_label != blank or block.settings.button_2_label != blank -%}
+              <div class="bcs-hero__buttons">
+                {%- if block.settings.button_1_label != blank -%}
+                  <a href="{{ block.settings.button_1_link | default: '#' }}" class="bcs-btn bcs-btn--light">
+                    <span>{{ block.settings.button_1_label | escape }}</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M16 7l5 5-5 5"/></svg>
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.button_2_label != blank -%}
+                  <a href="{{ block.settings.button_2_link | default: '#' }}" class="bcs-btn bcs-btn--outline-light">
+                    <span class="bcs-hero__lbl-d">{{ block.settings.button_2_label | escape }}</span>
+                    <span class="bcs-hero__lbl-m">{{ block.settings.button_2_label_mobile | default: block.settings.button_2_label | escape }}</span>
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="bcs-hero__bar">
+      <p class="bcs-hero__tagline">{{ section.settings.tagline | escape }}</p>
+
+      {%- if slide_count > 1 and section.settings.show_controls -%}
+        <div class="bcs-hero__controls">
+          <div class="bcs-hero__dots">
+            {%- for block in section.blocks -%}
+              <button type="button" class="bcs-hero__dot{% if forloop.first %} is-active{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Show slide {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button>
+            {%- endfor -%}
+          </div>
+          <button type="button" class="bcs-hero__pause" data-pause aria-label="Pause slideshow"><span class="bcs-hero__ico-pause" aria-hidden="true">&#8545;</span><span class="bcs-hero__ico-play" aria-hidden="true">&#9654;</span></button>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.scroll_label != blank -%}
+        <button type="button" class="bcs-hero__scroll{% unless section.settings.scroll_mobile %} bcs-hero__scroll--desktop{% endunless %}" data-scroll>{{ section.settings.scroll_label | escape }}</button>
+      {%- endif -%}
+    </div>
+  </bcs-hero>
+{%- else -%}
+  <div class="bcs-hero bcs-hero--empty" style="min-height: 320px; display: grid; place-items: center; background: #E7E2DB; color: #3B3838; font-family: sans-serif; text-align: center; padding: 24px">
+    Add a slide to this hero in the customizer.
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  bcs-hero.bcs-hero {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    height: var(--h-d, 680px);
+    color: var(--text, #fff);
+    font-family: var(--bcs-font-body, "Avenir Next", Avenir, "Nunito", "Nunito Sans", system-ui, sans-serif);
+    background: #6f655d;
+    isolation: isolate;
+  }
+  @media screen and (max-width: 749px) {
+    bcs-hero.bcs-hero { height: var(--h-m, 640px); }
+  }
+
+  .bcs-hero__slides { position: absolute; inset: 0; }
+  .bcs-hero__slide {
+    position: absolute; inset: 0;
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--fade, 1000ms) ease, visibility 0s linear var(--fade, 1000ms);
+  }
+  .bcs-hero__slide.is-active {
+    opacity: 1; visibility: visible; z-index: 1;
+    transition: opacity var(--fade, 1000ms) ease, visibility 0s;
+  }
+
+  .bcs-hero__media { position: absolute; inset: 0; overflow: hidden; }
+  .bcs-hero__media picture { display: block; width: 100%; height: 100%; }
+  .bcs-hero__media img, .bcs-hero__placeholder {
+    display: block; width: 100%; height: 100%; object-fit: cover; background: #b9a58f;
+  }
+  .bcs-hero__media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); pointer-events: none; }
+  .bcs-hero.has-zoom .bcs-hero__slide.is-active .bcs-hero__media img { animation: bcs-hero-zoom var(--zoom-s, 9s) ease-out forwards; }
+  @keyframes bcs-hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+  /* ---------- Copy ---------- */
+  .bcs-hero__content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    height: 100%; box-sizing: border-box;
+    padding: calc(var(--bcs-header-overlap, var(--bcs-header-h, 104px)) + 25px) var(--bcs-gutter, clamp(20px, 4.2vw, 64px)) 0;
+    text-align: center;
+  }
+  .bcs-hero__eyebrow { margin: 0 0 12px; color: inherit; }
+  .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; }
+  .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 14px; line-height: 1.5; font-weight: 400; }
+  .bcs-hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .bcs-hero__lbl-m { display: none; }
+
+  /* ---------- Bottom row (measured from the prototype) ---------- */
+  .bcs-hero__bar {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 30px; height: 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-inline: var(--bcs-gutter, clamp(20px, 4.2vw, 64px));
+    font-size: 9px; font-weight: 300; letter-spacing: .1em; line-height: 1.5;
+  }
+  .bcs-hero__tagline { margin: 0; }
+  .bcs-hero__controls { display: flex; align-items: center; gap: 8px; }
+  .bcs-hero__dots { display: flex; align-items: center; gap: 8px; }
+  .bcs-hero__dot, .bcs-hero__pause {
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin: 0;
+    border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit;
+  }
+  .bcs-hero__dot span { display: block; width: 20px; height: 2px; background: currentColor; opacity: .4; transition: height .3s ease, opacity .3s ease; }
+  @media (hover: hover) { .bcs-hero__dot:hover span { opacity: .8; } }
+  .bcs-hero__dot.is-active span { height: 6px; opacity: 1; }
+  .bcs-hero__pause { font-size: 14px; line-height: 1; transition: opacity .3s ease; }
+  @media (hover: hover) { .bcs-hero__pause:hover { opacity: .7; } }
+  .bcs-hero__ico-play { display: none; font-size: 11px; }
+  .bcs-hero.is-paused .bcs-hero__ico-pause { display: none; }
+  .bcs-hero.is-paused .bcs-hero__ico-play { display: inline; }
+  .bcs-hero__scroll {
+    padding: 4px 0; border: 0; background: transparent; color: inherit; cursor: pointer;
+    font: inherit; letter-spacing: inherit; transition: opacity .3s ease; white-space: nowrap;
+  }
+  @media (hover: hover) { .bcs-hero__scroll:hover { opacity: .7; } }
+
+  .bcs-hero__dot:focus-visible, .bcs-hero__pause:focus-visible, .bcs-hero__scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media screen and (max-width: 749px) {
+    .bcs-hero__eyebrow { margin-bottom: 10px; }
+    .bcs-hero__heading { max-width: 11em; }
+    .bcs-hero__buttons { flex-wrap: nowrap; gap: 10px; }
+    .bcs-hero .bcs-btn--light, .bcs-hero .bcs-btn--outline-light { padding: 13px 18px; font-size: 12px; gap: 8px; }
+    .bcs-hero__lbl-d { display: none; }
+    .bcs-hero__lbl-m { display: inline; }
+    .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
+    .bcs-hero__tagline { max-width: 155px; }
+    .bcs-hero__controls, .bcs-hero__dots { gap: 4px; }
+    .bcs-hero__scroll--desktop { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-hero__slide, .bcs-hero__slide.is-active { transition: none; }
+    .bcs-hero.has-zoom .bcs-hero__slide.is-active .bcs-hero__media img { animation: none; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bcs-hero')) {
+    class BcsHero extends HTMLElement {
+      connectedCallback() {
+        this.slides = Array.from(this.querySelectorAll('[data-slide]'));
+        this.dots = Array.from(this.querySelectorAll('[data-dot]'));
+        this.pauseBtn = this.querySelector('[data-pause]');
+        this.index = Math.max(0, this.slides.findIndex((s) => s.classList.contains('is-active')));
+        this.interval = Math.max(3, parseInt(this.dataset.interval, 10) || 6) * 1000;
+        this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.autoplay = this.dataset.autoplay === 'true' && this.slides.length > 1 && !this.reduced;
+        this.userPaused = !this.autoplay;
+        this.visible = true;
+        this.hovering = false;
+        this.timer = null;
+
+        this.dots.forEach((d) => d.addEventListener('click', () => { this.go(parseInt(d.dataset.dot, 10)); this.restart(); }));
+        if (this.pauseBtn) this.pauseBtn.addEventListener('click', () => this.toggle());
+        const scroll = this.querySelector('[data-scroll]');
+        if (scroll) scroll.addEventListener('click', () => this.scrollBelow());
+
+        // Pause while the visitor interacts with the text / buttons, or the tab or hero is out of view.
+        this.addEventListener('focusin', () => this.hold());
+        this.addEventListener('focusout', () => this.release());
+        this.onVisibility = () => (document.hidden ? this.hold() : this.release());
+        document.addEventListener('visibilitychange', this.onVisibility);
+        if ('IntersectionObserver' in window) {
+          this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.visible ? this.release() : this.hold(); }, { threshold: 0.2 });
+          this.io.observe(this);
+        }
+
+        // Touch swipe
+        let x0 = null;
+        this.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') x0 = e.clientX; });
+        this.addEventListener('pointerup', (e) => {
+          if (x0 === null) return;
+          const dx = e.clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) { this.go(this.index + (dx < 0 ? 1 : -1)); this.restart(); }
+        });
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { this.go(this.index + 1); this.restart(); }
+          if (e.key === 'ArrowLeft') { this.go(this.index - 1); this.restart(); }
+        });
+
+        // Theme editor: show the slide being edited
+        this.addEventListener('shopify:block:select', (e) => {
+          const i = this.slides.findIndex((s) => s === e.target || s.contains(e.target));
+          if (i > -1) { this.userPaused = true; this.stop(); this.go(i); this.sync(); }
+        });
+        this.addEventListener('shopify:block:deselect', () => { if (this.autoplay) { this.userPaused = false; this.sync(); this.start(); } });
+
+        this.sync();
+        this.start();
+      }
+
+      disconnectedCallback() {
+        this.stop();
+        document.removeEventListener('visibilitychange', this.onVisibility);
+        if (this.io) this.io.disconnect();
+      }
+
+      go(i) {
+        const n = this.slides.length;
+        if (n < 2) return;
+        this.index = (i + n) % n;
+        this.slides.forEach((s, k) => {
+          const on = k === this.index;
+          s.classList.toggle('is-active', on);
+          if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+          s.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
+        });
+        this.dots.forEach((d, k) => {
+          d.classList.toggle('is-active', k === this.index);
+          if (k === this.index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+      }
+
+      next() { this.go(this.index + 1); }
+
+      start() {
+        this.stop();
+        if (!this.autoplay || this.userPaused || this.hovering || !this.visible || document.hidden) return;
+        this.timer = setTimeout(() => { this.next(); this.start(); }, this.interval);
+      }
+      stop() { clearTimeout(this.timer); this.timer = null; }
+      restart() { this.start(); }
+      hold() { this.hovering = true; this.stop(); }
+      release() { this.hovering = false; this.start(); }
+
+      toggle() {
+        this.userPaused = !this.userPaused;
+        if (this.userPaused) this.stop(); else { this.autoplay = true; this.start(); }
+        this.sync();
+      }
+      sync() {
+        this.classList.toggle('is-paused', this.userPaused || !this.autoplay);
+        if (this.pauseBtn) this.pauseBtn.setAttribute('aria-label', this.userPaused || !this.autoplay ? 'Play slideshow' : 'Pause slideshow');
+      }
+
+      scrollBelow() {
+        const header = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bcs-header-h'), 10) || 0;
+        const top = this.getBoundingClientRect().bottom + window.scrollY - header;
+        window.scrollTo({ top, behavior: this.reduced ? 'auto' : 'smooth' });
+      }
+    }
+    customElements.define('bcs-hero', BcsHero);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Hero",
+  "tag": "section",
+  "class": "bcs-hero-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Size" },
+    { "type": "range", "id": "height_desktop", "label": "Height (desktop)", "min": 420, "max": 1000, "step": 10, "unit": "px", "default": 680, "info": "Includes the area behind the header." },
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 420, "max": 900, "step": 10, "unit": "px", "default": 770 },
+
+    { "type": "header", "content": "Slideshow" },
+    { "type": "checkbox", "id": "autoplay", "label": "Change slides automatically", "default": true },
+    { "type": "range", "id": "interval", "label": "Seconds per slide", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "fade_duration", "label": "Fade duration", "min": 300, "max": 2000, "step": 100, "unit": "ms", "default": 1000 },
+    { "type": "checkbox", "id": "zoom", "label": "Slow zoom on the active image", "default": false },
+    { "type": "range", "id": "zoom_duration", "label": "Zoom duration", "min": 4, "max": 16, "step": 1, "unit": "s", "default": 9 },
+    { "type": "checkbox", "id": "show_controls", "label": "Show slide bars and pause button", "default": true },
+    { "type": "text", "id": "aria_label", "label": "Accessibility label", "default": "Featured collections" },
+
+    { "type": "header", "content": "Bottom row" },
+    { "type": "text", "id": "tagline", "label": "Text on the left", "default": "Crafted with care. Treasured for generations." },
+    { "type": "checkbox", "id": "scroll_mobile", "label": "Show the scroll link on mobile", "default": false },
+    { "type": "text", "id": "scroll_label", "label": "Scroll link on the right", "default": "Discover below ↓", "info": "Clears to hide it. Scrolls to the next section." },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_text", "label": "Text, bars and icons", "info": "Buttons use the on-image pill variants from the global CSS.", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_overlay", "label": "Image overlay", "default": "#201C1A" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30, "info": "Slightly stronger at the top and bottom so the header and bottom row stay readable." }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "About 2560 × 1440. Set the focal point in the media library." },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Portrait, about 1100 × 1500." },
+        { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The Balmoral Collection" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Heirlooms from the very first night" },
+        { "type": "text", "id": "text", "label": "Text", "default": "A beautiful beginning, thoughtfully made for your little one." },
+        { "type": "text", "id": "button_1_label", "label": "First button label", "default": "Shop cots" },
+        { "type": "url", "id": "button_1_link", "label": "First button link" },
+        { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Book a design consultation" },
+        { "type": "text", "id": "button_2_label_mobile", "label": "Second button label on mobile", "default": "Book a consultation" },
+        { "type": "url", "id": "button_2_link", "label": "Second button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Hero",
+      "blocks": [
+        { "type": "slide", "settings": { "eyebrow": "The Balmoral Collection", "heading": "Heirlooms from the very first night" } },
+        { "type": "slide", "settings": { "eyebrow": "Made for your little one", "heading": "A world of their own" } },
+        { "type": "slide", "settings": { "eyebrow": "Beautiful beginnings", "heading": "Little dreams. Lasting memories." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

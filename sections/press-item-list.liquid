@@ -1,0 +1,40 @@
+ <div class="row">
+   
+      {% for block in section.blocks %}
+        <div class="item-press">
+        <img width="" height="" src="{{ block.settings.image | image_url  }}">
+    </div>
+      {% endfor %}
+    </div>
+
+
+{% schema %}
+{
+  "name": "Press Item",
+  "tag": "section",
+  "class": "press_grid_section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Collection Grid",
+      "limit": 50,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "select an image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid with button"
+    }
+  ]
+}
+{% endschema %}

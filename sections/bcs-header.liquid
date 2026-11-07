@@ -1,0 +1,775 @@
+{%- comment -%}
+  The Baby Cot Shop: header
+  sections/bcs-header.liquid
+
+  - Sits directly under the announcement bar and floats over the hero (transparent, white logo/text).
+  - Turns solid white after scrolling, while the mega menu / search is open.
+  - Desktop (990px and up): nav left, logo centre, icons right, click-to-open mega menu.
+  - Mobile: hamburger left, logo centre, icons right, full-screen "Explore" drawer with accordions.
+  - Links are placeholders until menus are chosen. Pick a Menu in each mega-menu column to switch to menu data.
+  - Needs sections/cart-icon-bubble.liquid (provided) so the cart count keeps the same markup after add-to-cart.
+{%- endcomment -%}
+
+{%- liquid
+  assign overlay = false
+  case section.settings.transparent_on
+    when 'home'
+      if request.page_type == 'index'
+        assign overlay = true
+      endif
+    when 'all'
+      assign overlay = true
+  endcase
+
+  assign has_light_logo = false
+  if section.settings.logo_light != blank
+    assign has_light_logo = true
+  endif
+
+  assign dummy_shop = 'Cots & Cot Beds,Cribs,Moses Baskets,Nursery Furniture,Bedding & Canopies,Blankets,Lighting' | split: ','
+  assign dummy_collections = 'Balmoral,Cadogan,Chelsea,Kensington,Tribeca,Regency,Athens' | split: ','
+
+  assign nav_html = ''
+  assign panels_html = ''
+  assign drawer_html = ''
+-%}
+
+{%- comment -%} Build desktop nav, desktop mega panels and mobile drawer in one pass {%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- liquid
+    assign vis = block.settings.visibility
+    assign show_desktop = true
+    assign show_mobile = true
+    if vis == 'mobile'
+      assign show_desktop = false
+    elsif vis == 'desktop'
+      assign show_mobile = false
+    endif
+  -%}
+
+  {%- if block.type == 'link' -%}
+
+    {%- if show_desktop -%}
+      {%- capture piece -%}
+        <div class="bcs-nav__item" {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.url | default: '#' }}" class="bcs-nav__link{% if block.settings.uppercase %} is-upper{% endif %}">{{ block.settings.label | escape }}</a>
+        </div>
+      {%- endcapture -%}
+      {%- assign nav_html = nav_html | append: piece -%}
+    {%- endif -%}
+
+    {%- if show_mobile -%}
+      {%- capture piece -%}
+        <a href="{{ block.settings.url | default: '#' }}" class="bcs-drawer__link" {% unless show_desktop %}{{ block.shopify_attributes }}{% endunless %}>{{ block.settings.label | escape }}</a>
+      {%- endcapture -%}
+      {%- assign drawer_html = drawer_html | append: piece -%}
+    {%- endif -%}
+
+  {%- elsif block.type == 'mega' -%}
+
+    {%- capture col1_items -%}
+      {%- if block.settings.col1_menu != blank -%}
+        {%- for link in block.settings.col1_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+      {%- elsif block.settings.use_dummy -%}
+        {%- for t in dummy_shop -%}<li><a href="#">{{ t | escape }}</a></li>{%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- capture col2_items -%}
+      {%- if block.settings.col2_menu != blank -%}
+        {%- for link in block.settings.col2_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+      {%- elsif block.settings.use_dummy -%}
+        {%- for t in dummy_collections -%}<li><a href="#">{{ t | escape }}</a></li>{%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if show_desktop -%}
+      {%- capture piece -%}
+        <div class="bcs-nav__item" {{ block.shopify_attributes }}>
+          <button type="button"
+            class="bcs-nav__link bcs-nav__link--mega{% if block.settings.uppercase %} is-upper{% endif %}{% if block.settings.underline %} is-underlined{% endif %}"
+            data-mega-trigger="{{ block.id }}"
+            aria-expanded="false"
+            aria-controls="bcs-mega-{{ block.id }}">
+            <span class="bcs-nav__label">{{ block.settings.label | escape }}</span>
+            <span class="bcs-nav__plus" aria-hidden="true"></span>
+          </button>
+        </div>
+      {%- endcapture -%}
+      {%- assign nav_html = nav_html | append: piece -%}
+
+      {%- capture piece -%}
+        <div class="bcs-mega" id="bcs-mega-{{ block.id }}" data-mega="{{ block.id }}" aria-hidden="true">
+          <div class="bcs-mega__grid">
+            <div class="bcs-mega__group">
+              {%- if block.settings.col1_heading != blank -%}<p class="bcs-mega__heading">{{ block.settings.col1_heading | escape }}</p>{%- endif -%}
+              <ul class="bcs-mega__list bcs-mega__list--cols">
+                {{ col1_items }}
+                {%- if block.settings.all_label != blank and block.settings.url != blank -%}
+                  <li><a href="{{ block.settings.url }}">{{ block.settings.all_label | escape }}</a></li>
+                {%- endif -%}
+              </ul>
+            </div>
+            <div class="bcs-mega__group">
+              {%- if block.settings.col2_heading != blank -%}<p class="bcs-mega__heading">{{ block.settings.col2_heading | escape }}</p>{%- endif -%}
+              <ul class="bcs-mega__list">{{ col2_items }}</ul>
+            </div>
+            {%- if block.settings.feature_title != blank or block.settings.feature_image != blank -%}
+              <a class="bcs-mega__card" href="{{ block.settings.feature_link | default: '#' }}">
+                <span class="bcs-mega__card-media">
+                  {%- if block.settings.feature_image != blank -%}
+                    <img src="{{ block.settings.feature_image | image_url: width: 700 }}" alt="{{ block.settings.feature_image.alt | default: block.settings.feature_title | escape }}" width="350" height="190" loading="lazy">
+                  {%- else -%}
+                    {{ 'collection-1' | placeholder_svg_tag: 'bcs-placeholder' }}
+                  {%- endif -%}
+                </span>
+                <span class="bcs-mega__card-body">
+                  <span class="bcs-mega__card-title">{{ block.settings.feature_title | escape }}</span>
+                  {%- if block.settings.feature_cta != blank -%}
+                    <span class="bcs-mega__card-cta">{{ block.settings.feature_cta | escape }} <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M16 7l5 5-5 5"/></svg></span>
+                  {%- endif -%}
+                </span>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endcapture -%}
+      {%- assign panels_html = panels_html | append: piece -%}
+    {%- endif -%}
+
+    {%- if show_mobile -%}
+      {%- capture piece -%}
+        <div class="bcs-drawer__group" {% unless show_desktop %}{{ block.shopify_attributes }}{% endunless %}>
+          {%- if block.settings.mobile_all_label != blank and block.settings.url != blank -%}
+            <a href="{{ block.settings.url }}" class="bcs-drawer__link">{{ block.settings.mobile_all_label | escape }}</a>
+          {%- endif -%}
+          {%- assign m1 = block.settings.mobile_label_1 | default: block.settings.col1_heading -%}
+          {%- if col1_items != blank -%}
+            <details class="bcs-acc"{% if block.settings.open_first %} open{% endif %}>
+              <summary>{{ m1 | escape }}</summary>
+              <ul class="bcs-acc__list">{{ col1_items }}</ul>
+            </details>
+          {%- endif -%}
+          {%- assign m2 = block.settings.mobile_label_2 | default: block.settings.col2_heading -%}
+          {%- if col2_items != blank -%}
+            <details class="bcs-acc">
+              <summary>{{ m2 | escape }}</summary>
+              <ul class="bcs-acc__list">{{ col2_items }}</ul>
+            </details>
+          {%- endif -%}
+        </div>
+      {%- endcapture -%}
+      {%- assign drawer_html = drawer_html | append: piece -%}
+    {%- endif -%}
+
+  {%- endif -%}
+{%- endfor -%}
+
+{%- style -%}
+  :root { --bcs-header-h: {{ section.settings.height_mobile }}px; }
+  @media screen and (min-width: 990px) { :root { --bcs-header-h: {{ section.settings.height_desktop }}px; } }
+
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.sticky %} position: sticky; top: 0;{% else %} position: relative;{% endif %}
+    z-index: 50;
+    height: {% if overlay %}0{% else %}var(--bcs-header-h){% endif %};
+  }
+
+  #bcs-header-{{ section.id }} {
+    --hh: var(--bcs-header-h);
+    --c-solid-bg: {{ section.settings.color_solid_bg }};
+    --c-solid-text: {{ section.settings.color_solid_text }};
+    --c-solid-border: {% if section.settings.show_border %}{{ section.settings.color_solid_border }}{% else %}transparent{% endif %};
+    --c-clear-text: {{ section.settings.color_clear_text }};
+    --c-clear-border: {% if section.settings.show_border %}{{ section.settings.color_clear_text | color_modify: 'alpha', 0.35 }}{% else %}transparent{% endif %};
+    --c-badge-bg: {{ section.settings.color_badge_bg }};
+    --c-badge-text: {{ section.settings.color_badge_text }};
+    --c-mega-bg: {{ section.settings.color_mega_bg }};
+    --c-mega-heading: {{ section.settings.color_mega_heading }};
+    --c-mega-link: {{ section.settings.color_mega_link }};
+    --c-card-bg: {{ section.settings.color_card_bg }};
+    --c-drawer-bg: {{ section.settings.color_drawer_bg }};
+    --c-drawer-text: {{ section.settings.color_drawer_text }};
+    --c-drawer-line: {{ section.settings.color_drawer_line }};
+    --nav-fs: {{ section.settings.nav_font_size }}px;
+    --nav-gap: {{ section.settings.nav_gap }}px;
+    --logo-w: {{ section.settings.logo_width_mobile }}px;
+  }
+  @media screen and (min-width: 990px) {
+    #bcs-header-{{ section.id }} { --logo-w: {{ section.settings.logo_width_desktop }}px; }
+  }
+{%- endstyle -%}
+
+<bcs-header
+  id="bcs-header-{{ section.id }}"
+  class="bcs-header{% if overlay %} is-transparent is-overlay{% endif %}{% if has_light_logo %} has-light-logo{% elsif section.settings.invert_logo %} invert-logo{% endif %}{% unless section.settings.show_account_mobile %} hide-account-mobile{% endunless %}{% if section.settings.hide_zero_count %} hide-zero{% endif %}"
+  data-overlay="{{ overlay }}"
+  data-threshold="{{ section.settings.solid_threshold }}"
+>
+  <div class="bcs-header__bar">
+
+    {%- comment -%} Left: hamburger (mobile) + nav (desktop) {%- endcomment -%}
+    <div class="bcs-header__left">
+      <button type="button" class="bcs-icon bcs-burger" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="bcs-drawer-{{ section.id }}">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="bcs-nav" aria-label="Main navigation">{{ nav_html }}</nav>
+    </div>
+
+    {%- comment -%} Centre: logo {%- endcomment -%}
+    <a href="{{ routes.root_url }}" class="bcs-logo" aria-label="{{ shop.name | escape }} home">
+      {%- if section.settings.logo != blank -%}
+        <img class="bcs-logo__img bcs-logo__img--dark" src="{{ section.settings.logo | image_url: width: 700 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" alt="{{ shop.name | escape }}" loading="eager" fetchpriority="high">
+        {%- if has_light_logo -%}
+          <img class="bcs-logo__img bcs-logo__img--light" src="{{ section.settings.logo_light | image_url: width: 700 }}" width="{{ section.settings.logo_light.width }}" height="{{ section.settings.logo_light.height }}" alt="" aria-hidden="true" loading="eager">
+        {%- endif -%}
+      {%- else -%}
+        <span class="bcs-logo__text">The Baby<br>Cot Shop<small>Chelsea</small></span>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} Right: icons {%- endcomment -%}
+    <div class="bcs-header__right">
+      {%- if section.settings.show_search -%}
+        <button type="button" class="bcs-icon" data-search-toggle aria-label="Search" aria-expanded="false" aria-controls="bcs-search-{{ section.id }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+      {%- endif -%}
+      {%- if section.settings.show_account -%}
+        <a class="bcs-icon bcs-icon--account" href="{{ routes.account_url }}" aria-label="Your account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c.6-4.4 3.7-6.6 7.5-6.6s6.9 2.2 7.5 6.6"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_wishlist -%}
+        <a class="bcs-icon" href="{{ section.settings.wishlist_url | default: '#' }}" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.3C20.5 15 12 20.5 12 20.5z"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_cart -%}
+        <a class="bcs-icon bcs-icon--cart" href="{{ routes.cart_url }}" id="cart-icon-bubble" data-cart-open aria-label="Open bag">
+          {%- render 'bcs-cart-icon' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {{ panels_html }}
+
+  {%- if section.settings.show_search -%}
+    <div class="bcs-search" id="bcs-search-{{ section.id }}" data-search aria-hidden="true">
+      <form class="bcs-search__form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="bcs-visually-hidden visually-hidden" for="bcs-search-input-{{ section.id }}">Search</label>
+        <input id="bcs-search-input-{{ section.id }}" class="bcs-search__input" type="search" name="q" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off">
+        <button type="submit" class="bcs-btn bcs-search__submit">Search</button>
+        <button type="button" class="bcs-search__close" data-search-toggle aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </form>
+    </div>
+  {%- endif -%}
+
+  <div class="bcs-drawer" id="bcs-drawer-{{ section.id }}" data-drawer role="dialog" aria-modal="true" aria-label="{{ section.settings.drawer_title | escape }}" aria-hidden="true">
+    <div class="bcs-drawer__head">
+      <span class="bcs-drawer__title">{{ section.settings.drawer_title | escape }}</span>
+      <button type="button" class="bcs-icon" data-drawer-close aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <nav class="bcs-drawer__body" aria-label="Mobile navigation">
+      {{ drawer_html }}
+      {%- if section.settings.drawer_footer != blank -%}
+        <div class="bcs-drawer__foot">{{ section.settings.drawer_footer | escape | newline_to_br }}</div>
+      {%- endif -%}
+    </nav>
+  </div>
+</bcs-header>
+
+{% stylesheet %}
+  html.bcs-lock { overflow: hidden; }
+
+  /* ---------- Shell ---------- */
+  .bcs-header {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--hh, 104px);
+    background: var(--c-solid-bg, #fff);
+    color: var(--c-solid-text, #3B3838);
+    border-bottom: 1px solid var(--c-solid-border, #817C79);
+    font-family: var(--bcs-font-body, "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif);
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+  }
+  .bcs-header.is-overlay { position: absolute; top: 0; left: 0; right: 0; }
+  .bcs-header.is-transparent {
+    background: transparent;
+    color: var(--c-clear-text, #fff);
+    border-bottom-color: var(--c-clear-border, rgba(255,255,255,.35));
+  }
+  .bcs-header a { color: inherit; text-decoration: none; }
+
+  .bcs-header__bar {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: 16px 14px;
+  }
+  .bcs-header__left { display: flex; align-items: center; justify-self: start; min-width: 0; }
+  .bcs-header__right { display: flex; align-items: center; justify-self: end; }
+
+  /* ---------- Logo ---------- */
+  .bcs-logo { display: block; justify-self: center; line-height: 0; }
+  .bcs-logo__img { width: var(--logo-w); height: auto; max-width: none; transition: opacity .35s ease, filter .35s ease; }
+  .bcs-logo__img--light { display: none; }
+  .bcs-header.has-light-logo.is-transparent .bcs-logo__img--dark { display: none; }
+  .bcs-header.has-light-logo.is-transparent .bcs-logo__img--light { display: block; }
+  .bcs-header.invert-logo.is-transparent .bcs-logo__img--dark { filter: brightness(0) invert(1); }
+  .bcs-logo__text {
+    display: block; text-align: center; text-transform: uppercase; line-height: 1.05;
+    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-weight: 300; font-size: calc(var(--logo-w) * .2); letter-spacing: .02em;
+  }
+  .bcs-logo__text small { display: block; margin-top: 4px; font-family: var(--bcs-font-body, sans-serif); font-size: .3em; letter-spacing: .3em; opacity: .8; }
+
+  /* ---------- Icons ---------- */
+  .bcs-icon {
+    position: relative; display: grid; place-items: center;
+    width: 38px; height: 38px; padding: 0; margin: 0;
+    border: 0; background: transparent; color: inherit; cursor: pointer;
+    transition: opacity .2s ease;
+  }
+  .bcs-icon:hover { opacity: .65; }
+  .bcs-icon svg { width: 20px; height: 20px; }
+  .bcs-header.hide-account-mobile .bcs-icon--account { display: none; }
+  .bcs-burger { display: grid; }
+
+  .bcs-cart-count {
+    position: absolute; right: 1px; bottom: 5px;
+    min-width: 14px; height: 14px; padding-inline: 3px;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    background: var(--c-badge-bg, #F7EDEA); color: var(--c-badge-text, #7A5B50);
+    font-size: 9px; font-weight: 600; line-height: 1;
+  }
+  .bcs-header.hide-zero .bcs-cart-count[data-count="0"] { display: none; }
+
+  .bcs-nav { display: none; }
+
+  /* ---------- Desktop ---------- */
+  @media screen and (min-width: 990px) {
+    .bcs-header__bar { padding-inline: var(--bcs-gutter, clamp(20px, 4.2vw, 64px)); }
+    .bcs-burger { display: none; }
+    .bcs-icon { width: 40px; height: 40px; margin-left: 7px; }
+    .bcs-icon svg { width: 21px; height: 21px; }
+    .bcs-header.hide-account-mobile .bcs-icon--account { display: grid; }
+    .bcs-header__right { gap: 0; }
+    .bcs-header__right .bcs-icon:first-child { margin-left: 0; }
+
+    .bcs-nav { display: flex; align-items: center; gap: var(--nav-gap, 24px); }
+    .bcs-nav__item { display: flex; align-items: center; }
+    .bcs-nav__link {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 8px 0; border: 0; background: transparent; cursor: pointer;
+      color: inherit; font: inherit; font-size: var(--nav-fs, 13px);
+      font-weight: 300; letter-spacing: .03em; line-height: 1.2;
+    }
+    .bcs-nav__link.is-upper { text-transform: uppercase; font-weight: 600; letter-spacing: .06em; font-size: calc(var(--nav-fs, 13px) - 1px); }
+    .bcs-nav__link.is-underlined .bcs-nav__label { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .bcs-nav__link:hover { opacity: .7; }
+    .bcs-nav__plus {
+      position: relative; width: 11px; height: 11px;
+      border-bottom: 1px solid currentColor; /* underline under the plus, as in the design */
+      padding-bottom: 6px; box-sizing: content-box;
+    }
+    .bcs-nav__plus::before, .bcs-nav__plus::after {
+      content: ""; position: absolute; left: 50%; top: 5px; background: currentColor; transform: translate(-50%, -50%);
+      transition: transform .3s ease;
+    }
+    .bcs-nav__plus::before { width: 9px; height: 1px; }
+    .bcs-nav__plus::after { width: 1px; height: 9px; }
+    .bcs-nav__link[aria-expanded="true"] .bcs-nav__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  }
+
+  /* ---------- Mega menu ---------- */
+  .bcs-mega { display: none; }
+  @media screen and (min-width: 990px) {
+    .bcs-mega {
+      display: block;
+      position: absolute; top: 100%; left: 0; right: 0;
+      max-height: calc(100vh - var(--hh, 104px) - 24px); overflow: auto;
+      background: var(--c-mega-bg, #fff);
+      border-radius: 10px;
+      border-bottom: 1px solid var(--c-solid-border, #817C79);
+      box-shadow: 0 20px 25px -25px #666;
+      padding: 40px var(--bcs-gutter, clamp(20px, 4.2vw, 64px));
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+    }
+    .bcs-mega.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+    .bcs-mega__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; align-items: start; }
+    .bcs-mega__heading {
+      margin: 0 0 31px;
+      font-size: 10px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--c-mega-heading, #666);
+    }
+    .bcs-mega__list { list-style: none; margin: 0; padding: 0; }
+    .bcs-mega__list--cols { columns: 2; column-gap: 10px; }
+    .bcs-mega__list li { break-inside: avoid; margin: 0 0 12px; line-height: 20px; }
+    .bcs-mega__list a { font-size: 13px; font-weight: 300; color: var(--c-mega-link, #666); transition: color .2s ease, opacity .2s ease; }
+    .bcs-mega__list a:hover { opacity: .6; }
+
+    .bcs-mega__card { display: block; overflow: hidden; border-radius: 10px; background: var(--c-card-bg, #F1EDE8); color: var(--c-mega-link, #666); }
+    .bcs-mega__card-media { display: block; aspect-ratio: 296 / 161; overflow: hidden; }
+    .bcs-mega__card-media img, .bcs-mega__card-media svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .bcs-mega__card:hover .bcs-mega__card-media img { transform: scale(1.04); }
+    .bcs-mega__card-body { display: block; padding: 18px 15px 20px; }
+    .bcs-mega__card-title {
+      display: block; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+      font-size: 24px; font-weight: 400; line-height: 1.2; color: var(--c-solid-text, #3B3838);
+    }
+    .bcs-mega__card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-solid-text, #3B3838); }
+  }
+
+  /* ---------- Search panel ---------- */
+  .bcs-search {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--c-mega-bg, #fff); color: var(--c-solid-text, #3B3838);
+    border-bottom: 1px solid var(--c-solid-border, #817C79);
+    padding: 22px var(--bcs-gutter, clamp(20px, 4.2vw, 64px));
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  }
+  .bcs-search.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+  .bcs-search__form { display: flex; align-items: center; gap: 12px; max-width: 760px; margin-inline: auto; }
+  .bcs-search__input {
+    flex: 1; min-width: 0; height: var(--bcs-btn-h, 48px); box-sizing: border-box; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 300;
+    color: inherit; background: transparent; border: 1px solid var(--c-drawer-line, #817C79); border-radius: var(--bcs-btn-radius, 2px);
+  }
+  .bcs-search__input:focus { outline: none; border-color: currentColor; }
+  .bcs-search__submit { flex: none; }
+  .bcs-search__close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+
+  /* ---------- Mobile drawer ---------- */
+  .bcs-drawer {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column;
+    background: var(--c-drawer-bg, #fff); color: var(--c-drawer-text, #3B3838);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .4s cubic-bezier(.22,.61,.36,1), visibility 0s linear .4s;
+  }
+  .bcs-drawer.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.22,.61,.36,1), visibility 0s; }
+  .bcs-drawer__head {
+    flex: none; display: flex; align-items: center; justify-content: space-between;
+    height: 60px; padding: 0 14px 0 21px;
+    border-bottom: 1px solid var(--c-drawer-line, #817C79);
+  }
+  .bcs-drawer__title { font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 26px; font-weight: 300; }
+  .bcs-drawer__body { flex: 1; overflow-y: auto; padding: 22px 30px 40px; -webkit-overflow-scrolling: touch; }
+  .bcs-drawer__link { display: block; padding: 11px 0; font-size: 16px; font-weight: 300; color: inherit; text-decoration: none; }
+  .bcs-drawer__group { margin: 0; }
+
+  .bcs-acc { border-bottom: 1px solid var(--c-drawer-line, #817C79); padding: 8px 0 14px; }
+  .bcs-acc + .bcs-acc { padding-top: 14px; }
+  .bcs-acc > summary {
+    display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer;
+    padding: 8px 0; font-size: 16px; font-weight: 300;
+  }
+  .bcs-acc > summary::-webkit-details-marker { display: none; }
+  .bcs-acc > summary::before {
+    content: ""; flex: none; width: 0; height: 0;
+    border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor;
+    transition: transform .25s ease;
+  }
+  .bcs-acc[open] > summary::before { transform: rotate(90deg); }
+  .bcs-acc__list { list-style: none; margin: 0; padding: 4px 0 0 15px; }
+  .bcs-acc__list a { display: block; padding: 8px 0; font-size: 14px; font-weight: 300; color: inherit; text-decoration: none; }
+  .bcs-drawer__group > .bcs-drawer__link + .bcs-acc { margin-top: 4px; }
+  .bcs-drawer__foot { margin-top: 34px; font-size: 13px; font-weight: 300; line-height: 1.6; opacity: .9; }
+
+  @media screen and (min-width: 990px) {
+    .bcs-drawer { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-header, .bcs-mega, .bcs-search, .bcs-drawer, .bcs-logo__img { transition: none !important; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bcs-header')) {
+    class BcsHeader extends HTMLElement {
+      connectedCallback() {
+        this.overlay = this.dataset.overlay === 'true';
+        this.threshold = parseInt(this.dataset.threshold, 10) || 0;
+        this.drawer = this.querySelector('[data-drawer]');
+        this.search = this.querySelector('[data-search]');
+        this.panels = Array.from(this.querySelectorAll('[data-mega]'));
+        this.triggers = Array.from(this.querySelectorAll('[data-mega-trigger]'));
+        this.burger = this.querySelector('[data-drawer-open]');
+        this.scrolled = false;
+        this.ticking = false;
+
+        this.triggers.forEach((t) =>
+          t.addEventListener('click', (e) => { e.stopPropagation(); this.toggleMega(t.dataset.megaTrigger); })
+        );
+        this.querySelectorAll('[data-search-toggle]').forEach((b) =>
+          b.addEventListener('click', (e) => { e.stopPropagation(); this.toggleSearch(); })
+        );
+        if (this.burger) this.burger.addEventListener('click', () => this.openDrawer());
+        this.querySelector('[data-drawer-close]')?.addEventListener('click', () => this.closeDrawer());
+
+        this.onDocClick = (e) => { if (!this.contains(e.target)) this.closeAll(); };
+        this.onKey = (e) => { if (e.key === 'Escape') { this.closeAll(); this.closeDrawer(); } };
+        this.onScroll = () => {
+          if (this.ticking) return;
+          this.ticking = true;
+          requestAnimationFrame(() => { this.ticking = false; this.update(); });
+        };
+        this.wide = window.innerWidth >= 990;
+        this.onResize = () => {
+          const wide = window.innerWidth >= 990;
+          if (wide === this.wide) return; // ignore mobile URL-bar / keyboard resizes
+          this.wide = wide;
+          this.closeDrawer();
+          this.closeAll();
+        };
+
+        this.onCartOpen = () => this.closeAll();
+        document.addEventListener('click', this.onDocClick);
+        document.addEventListener('keydown', this.onKey);
+        document.addEventListener('cart:open', this.onCartOpen);
+        window.addEventListener('scroll', this.onScroll, { passive: true });
+        window.addEventListener('resize', this.onResize);
+
+        // Theme editor: open the mega panel for the selected block
+        this.addEventListener('shopify:block:select', (e) => {
+          const item = e.target.closest('.bcs-nav__item');
+          const trigger = item && item.querySelector('[data-mega-trigger]');
+          if (trigger) this.openMega(trigger.dataset.megaTrigger);
+        });
+        this.addEventListener('shopify:block:deselect', () => this.closeAll());
+
+        this.update();
+      }
+
+      disconnectedCallback() {
+        document.removeEventListener('click', this.onDocClick);
+        document.removeEventListener('keydown', this.onKey);
+        document.removeEventListener('cart:open', this.onCartOpen);
+        window.removeEventListener('scroll', this.onScroll);
+        window.removeEventListener('resize', this.onResize);
+        document.documentElement.classList.remove('bcs-lock');
+      }
+
+      update() {
+        this.scrolled = window.scrollY > this.threshold;
+        const anyOpen = this.querySelector('.bcs-mega.is-open, .bcs-search.is-open');
+        const clear = this.overlay && !this.scrolled && !anyOpen;
+        this.classList.toggle('is-transparent', clear);
+        this.classList.toggle('is-scrolled', this.scrolled);
+      }
+
+      openMega(id) {
+        this.closeSearch();
+        this.panels.forEach((p) => {
+          const on = p.dataset.mega === id;
+          p.classList.toggle('is-open', on);
+          p.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+        this.triggers.forEach((t) => t.setAttribute('aria-expanded', t.dataset.megaTrigger === id ? 'true' : 'false'));
+        this.update();
+      }
+      closeMega() {
+        this.panels.forEach((p) => { p.classList.remove('is-open'); p.setAttribute('aria-hidden', 'true'); });
+        this.triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+      }
+      toggleMega(id) {
+        const panel = this.panels.find((p) => p.dataset.mega === id);
+        if (panel && panel.classList.contains('is-open')) { this.closeMega(); this.update(); }
+        else this.openMega(id);
+      }
+
+      openSearch() {
+        if (!this.search) return;
+        this.closeMega();
+        this.search.classList.add('is-open');
+        this.search.setAttribute('aria-hidden', 'false');
+        this.querySelectorAll('[data-search-toggle][aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+        this.update();
+        setTimeout(() => this.search.querySelector('input')?.focus(), 50);
+      }
+      closeSearch() {
+        if (!this.search) return;
+        this.search.classList.remove('is-open');
+        this.search.setAttribute('aria-hidden', 'true');
+        this.querySelectorAll('[data-search-toggle][aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      }
+      toggleSearch() {
+        if (this.search && this.search.classList.contains('is-open')) { this.closeSearch(); this.update(); }
+        else this.openSearch();
+      }
+
+      closeAll() { this.closeMega(); this.closeSearch(); this.update(); }
+
+      openDrawer() {
+        this.closeAll();
+        this.drawer.classList.add('is-open');
+        this.drawer.setAttribute('aria-hidden', 'false');
+        this.burger.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('bcs-lock');
+        this.drawer.querySelector('[data-drawer-close]')?.focus();
+      }
+      closeDrawer() {
+        if (!this.drawer || !this.drawer.classList.contains('is-open')) return;
+        this.drawer.classList.remove('is-open');
+        this.drawer.setAttribute('aria-hidden', 'true');
+        this.burger.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('bcs-lock');
+        this.burger.focus();
+      }
+    }
+    customElements.define('bcs-header', BcsHeader);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Header",
+  "tag": "section",
+  "class": "bcs-header-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select", "id": "transparent_on", "label": "Transparent over the hero on",
+      "default": "home",
+      "options": [
+        { "value": "home", "label": "Homepage only" },
+        { "value": "all", "label": "All pages" },
+        { "value": "never", "label": "Never (always solid)" }
+      ],
+      "info": "Pages using the transparent header must start with a full-width hero. Other pages get a solid header with normal spacing."
+    },
+    { "type": "checkbox", "id": "sticky", "label": "Keep header at the top when scrolling", "default": true },
+    { "type": "range", "id": "height_desktop", "label": "Height (desktop)", "min": 72, "max": 140, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 56, "max": 100, "step": 2, "unit": "px", "default": 76 },
+    { "type": "range", "id": "solid_threshold", "label": "Turns solid after scrolling", "min": 0, "max": 200, "step": 5, "unit": "px", "default": 10 },
+    { "type": "checkbox", "id": "show_border", "label": "Show bottom line", "default": true },
+
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (dark, shown on the solid header)" },
+    { "type": "image_picker", "id": "logo_light", "label": "Logo (light, shown over the hero)", "info": "Optional. If empty, the dark logo is turned white automatically." },
+    { "type": "checkbox", "id": "invert_logo", "label": "Turn dark logo white over the hero", "default": true },
+    { "type": "range", "id": "logo_width_desktop", "label": "Logo width (desktop)", "min": 80, "max": 260, "step": 2, "unit": "px", "default": 150 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 200, "step": 2, "unit": "px", "default": 104 },
+
+    { "type": "header", "content": "Navigation (desktop)" },
+    { "type": "range", "id": "nav_font_size", "label": "Font size", "min": 11, "max": 16, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "nav_gap", "label": "Space between links", "min": 12, "max": 56, "step": 2, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Icons" },
+    { "type": "checkbox", "id": "show_search", "label": "Search", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search the collection" },
+    { "type": "checkbox", "id": "show_account", "label": "Account", "default": true },
+    { "type": "checkbox", "id": "show_account_mobile", "label": "Show account icon on mobile", "default": false },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Wishlist", "default": true },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist link" },
+    { "type": "checkbox", "id": "show_cart", "label": "Bag", "default": true },
+    { "type": "checkbox", "id": "hide_zero_count", "label": "Hide the bag count when empty", "default": false },
+
+    { "type": "header", "content": "Mobile menu" },
+    { "type": "text", "id": "drawer_title", "label": "Title", "default": "Explore" },
+    { "type": "textarea", "id": "drawer_footer", "label": "Footer text", "default": "A beautiful beginning starts here.\nChelsea, London" },
+
+    { "type": "header", "content": "Colours: header" },
+    { "type": "color", "id": "color_clear_text", "label": "Text and icons over the hero", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_solid_bg", "label": "Solid background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_solid_text", "label": "Solid text and icons", "default": "#3B3838" },
+    { "type": "color", "id": "color_solid_border", "label": "Solid bottom line", "default": "#817C79" },
+    { "type": "color", "id": "color_badge_bg", "label": "Bag count background", "default": "#F7EDEA" },
+    { "type": "color", "id": "color_badge_text", "label": "Bag count text", "default": "#7A5B50" },
+
+    { "type": "header", "content": "Colours: mega menu" },
+    { "type": "color", "id": "color_mega_bg", "label": "Panel background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_mega_heading", "label": "Column headings", "default": "#666666" },
+    { "type": "color", "id": "color_mega_link", "label": "Links", "default": "#666666" },
+    { "type": "color", "id": "color_card_bg", "label": "Featured card background", "default": "#F1EDE8" },
+
+    { "type": "header", "content": "Colours: mobile menu" },
+    { "type": "color", "id": "color_drawer_bg", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_drawer_text", "label": "Text", "default": "#3B3838" },
+    { "type": "color", "id": "color_drawer_line", "label": "Dividers", "default": "#817C79" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Collections" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "checkbox", "id": "uppercase", "label": "Bold uppercase", "default": false },
+        {
+          "type": "select", "id": "visibility", "label": "Show on", "default": "all",
+          "options": [
+            { "value": "all", "label": "Desktop and mobile" },
+            { "value": "desktop", "label": "Desktop only" },
+            { "value": "mobile", "label": "Mobile menu only" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mega",
+      "name": "Mega menu",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "url", "label": "Link for the label / 'all' link" },
+        { "type": "checkbox", "id": "uppercase", "label": "Bold uppercase", "default": true },
+        { "type": "checkbox", "id": "underline", "label": "Underline label", "default": true },
+        {
+          "type": "select", "id": "visibility", "label": "Show on", "default": "all",
+          "options": [
+            { "value": "all", "label": "Desktop and mobile" },
+            { "value": "desktop", "label": "Desktop only" },
+            { "value": "mobile", "label": "Mobile menu only" }
+          ]
+        },
+        { "type": "checkbox", "id": "use_dummy", "label": "Show placeholder links when no menu is chosen", "default": true },
+
+        { "type": "header", "content": "Column one" },
+        { "type": "text", "id": "col1_heading", "label": "Heading", "default": "A world for your little one" },
+        { "type": "link_list", "id": "col1_menu", "label": "Menu", "info": "Shown in two columns on desktop." },
+        { "type": "text", "id": "mobile_label_1", "label": "Mobile accordion label", "default": "Shop by category" },
+        { "type": "checkbox", "id": "open_first", "label": "Open this accordion by default on mobile", "default": true },
+
+        { "type": "header", "content": "Column two" },
+        { "type": "text", "id": "col2_heading", "label": "Heading", "default": "Our collections" },
+        { "type": "link_list", "id": "col2_menu", "label": "Menu" },
+        { "type": "text", "id": "mobile_label_2", "label": "Mobile accordion label", "default": "Collections" },
+
+        { "type": "header", "content": "'View all' links" },
+        { "type": "text", "id": "all_label", "label": "Last link in column one (desktop)", "default": "Explore all nursery" },
+        { "type": "text", "id": "mobile_all_label", "label": "Top link in the mobile menu", "default": "Shop all nursery" },
+
+        { "type": "header", "content": "Featured card" },
+        { "type": "image_picker", "id": "feature_image", "label": "Image" },
+        { "type": "text", "id": "feature_title", "label": "Title", "default": "The Balmoral Collection" },
+        { "type": "url", "id": "feature_link", "label": "Link" },
+        { "type": "text", "id": "feature_cta", "label": "Link text", "default": "Discover" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Header",
+      "blocks": [
+        { "type": "mega" },
+        { "type": "link", "settings": { "label": "Collections" } },
+        { "type": "link", "settings": { "label": "Interior Design" } },
+        { "type": "link", "settings": { "label": "Our Story" } },
+        { "type": "link", "settings": { "label": "Visit our boutique", "visibility": "mobile" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

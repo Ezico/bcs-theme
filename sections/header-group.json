@@ -1,0 +1,197 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "bcs-announcement-bar",
+      "blocks": {
+        "msg-1": {
+          "type": "message",
+          "settings": {
+            "text": "Complimentary design consultation with every nursery",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "msg-2": {
+          "type": "message",
+          "settings": {
+            "text": "Visit us in Chelsea & at Harrods, 4th floor",
+            "link": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg-1",
+        "msg-2"
+      ],
+      "settings": {
+        "color_background": "#f7edea",
+        "color_text": "#7a5b50",
+        "color_border": "",
+        "font_size": 11,
+        "font_size_mobile": 10,
+        "letter_spacing": 12,
+        "text_case": "uppercase",
+        "font_weight": "400",
+        "height": 32,
+        "alignment": "center",
+        "hide_on_mobile": false,
+        "autoplay": true,
+        "speed": 5,
+        "show_arrows": true,
+        "show_close": false,
+        "dismiss_version": "1"
+      }
+    },
+    "header": {
+      "type": "bcs-header",
+      "blocks": {
+        "nav-shop": {
+          "type": "mega",
+          "settings": {
+            "label": "Shop",
+            "url": "/collections/all",
+            "uppercase": true,
+            "underline": true,
+            "visibility": "all",
+            "use_dummy": true,
+            "col1_heading": "A world for your little one",
+            "col1_menu": "",
+            "mobile_label_1": "Shop by category",
+            "open_first": true,
+            "col2_heading": "Our collections",
+            "col2_menu": "",
+            "mobile_label_2": "Collections",
+            "all_label": "Explore all nursery",
+            "mobile_all_label": "Shop all nursery",
+            "feature_title": "The Balmoral Collection",
+            "feature_link": "/collections/balmoral",
+            "feature_cta": "Discover"
+          }
+        },
+        "nav-collections": {
+          "type": "link",
+          "settings": {
+            "label": "Collections",
+            "url": "/pages/collections",
+            "uppercase": false,
+            "visibility": "all"
+          }
+        },
+        "nav-interior": {
+          "type": "link",
+          "settings": {
+            "label": "Interior Design",
+            "url": "/pages/luxury-nursery-interior-design",
+            "uppercase": false,
+            "visibility": "all"
+          }
+        },
+        "nav-story": {
+          "type": "link",
+          "settings": {
+            "label": "Our Story",
+            "url": "/pages/about-us",
+            "uppercase": false,
+            "visibility": "all"
+          }
+        },
+        "nav-boutique": {
+          "type": "link",
+          "settings": {
+            "label": "Visit our boutique",
+            "url": "/pages/contact",
+            "uppercase": false,
+            "visibility": "mobile"
+          }
+        }
+      },
+      "block_order": [
+        "nav-shop",
+        "nav-collections",
+        "nav-interior",
+        "nav-story",
+        "nav-boutique"
+      ],
+      "settings": {
+        "transparent_on": "home",
+        "sticky": true,
+        "height_desktop": 104,
+        "height_mobile": 76,
+        "solid_threshold": 10,
+        "show_border": true,
+        "invert_logo": true,
+        "logo_width_desktop": 150,
+        "logo_width_mobile": 104,
+        "nav_font_size": 13,
+        "nav_gap": 24,
+        "show_search": true,
+        "search_placeholder": "Search the collection",
+        "show_account": true,
+        "show_account_mobile": false,
+        "show_wishlist": true,
+        "wishlist_url": "",
+        "show_cart": true,
+        "hide_zero_count": false,
+        "drawer_title": "Explore",
+        "drawer_footer": "A beautiful beginning starts here.\nChelsea, London",
+        "color_clear_text": "#ffffff",
+        "color_solid_bg": "#ffffff",
+        "color_solid_text": "#3b3838",
+        "color_solid_border": "#817c79",
+        "color_badge_bg": "#f7edea",
+        "color_badge_text": "#7a5b50",
+        "color_mega_bg": "#ffffff",
+        "color_mega_heading": "#666666",
+        "color_mega_link": "#666666",
+        "color_card_bg": "#f1ede8",
+        "color_drawer_bg": "#ffffff",
+        "color_drawer_text": "#3b3838",
+        "color_drawer_line": "#817c79"
+      }
+    },
+    "cart-drawer": {
+      "type": "bcs-cart-drawer",
+      "settings": {
+        "title": "Your bag",
+        "tone_text": "Beautiful beginnings, thoughtfully chosen.",
+        "subtotal_label": "Subtotal",
+        "note": "Starting prices shown. Personalisation and delivery confirmed at checkout.",
+        "checkout_label": "Checkout",
+        "continue_label": "Continue shopping",
+        "show_remove": false,
+        "remove_label": "Remove",
+        "empty_heading": "A little room for something lovely",
+        "empty_text": "Your bag is waiting for its first piece.",
+        "empty_button_label": "Explore the collection",
+        "empty_button_url": "",
+        "ajax_forms": true,
+        "open_on_add": true,
+        "sticky_footer": false,
+        "width": 500,
+        "color_bg": "#ffffff",
+        "color_text": "#3b3838",
+        "color_line": "#817c79",
+        "color_image_bg": "#ffffff",
+        "color_overlay": "#201c1a",
+        "overlay_opacity": 45
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "cart-drawer"
+  ]
+}

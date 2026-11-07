@@ -1,0 +1,73 @@
+<div
+  class="large-up-hide image_medium_bg"
+  style="background:linear-gradient(182deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 71.88%, rgba(255, 255, 255, 0.00) 100%),url({{collection.image | image_url}})"
+>
+  <div class="page-width">
+    {% render 'breadcrumb' %}
+    <br>
+    <div class="banner-content" style="font-family: var(--font-body-family);">
+      <h2 class="banner-title">
+        {{ collection.title }}
+      </h2>
+      <p class="banner-desc">
+        {% if section.settings.desc.size > 0  %}
+             {{ section.settings.desc }}
+        {% else %}
+           {{ collection.description }}  
+        {% endif %}
+       
+      </p>
+    </div>
+    <div class="hidden-content"></div>
+  </div>
+</div>
+
+<div
+  class="small-hide medium-hide image_medium_bg"
+  style="background: linear-gradient(87deg, rgb(255 255 255) 0%, rgb(255 255 255 / 0%) 71.88%, rgb(255 255 255 / 0%) 100%),url({{collection.image | image_url}})"
+>
+  <div class="page-width">
+    {% render 'breadcrumb' %}
+    <div class="banner-content">
+      <h2 class="banner-title">
+        {{ collection.title }}
+      </h2>
+      <p class="banner-desc">
+        {% if section.settings.desc.size > 0 %}
+             {{ section.settings.desc }}
+        {% else %}
+           {{ collection.description }}  
+        {% endif %}
+      </p>
+    </div>
+    <div class="hidden-content"></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.page.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "page",
+      "id": "page",
+      "label": "t:sections.page.settings.page.label"
+    }, {
+        "type": "richtext",
+        "label": "short description",
+        "id": "desc",
+        "info": "short description under the colection name"
+    }   
+  ],
+  "presets": [
+    {
+      "name": "t:sections.page.presets.name"
+    }
+  ]
+}
+{% endschema %}

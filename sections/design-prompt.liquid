@@ -1,0 +1,36 @@
+{%- comment %}
+  Design Service Prompt – Panel linking to Nursery Vision Session booking.
+  Content comes ONLY from collection metafields.
+  Section appears if heading, body, or button text + link is present.
+  No fallback, no schema.
+{%- endcomment %}
+
+{%- assign heading = collection.metafields.custom.design_heading -%}
+{%- assign body = collection.metafields.custom.design_body -%}
+{%- assign cta_text = collection.metafields.custom.design_cta_text -%}
+{%- assign cta_link = collection.metafields.custom.design_cta_link -%}
+
+{%- if heading != blank or body != blank or cta_text != blank and cta_link != blank -%}
+  <div
+    class="design-prompt"
+    style="background: white; padding: 28px 24px; border-top: 1px solid #E8E0D8; border-bottom: 1px solid #E8E0D8; text-align: center;"
+  >
+    <div style="max-width: 800px; margin: 0 auto;">
+      {%- if heading != blank -%}
+        <h2 style="margin-bottom: 16px; font-size: 24px;">{{ heading }}</h2>
+      {%- endif -%}
+      {%- if body != blank -%}
+        <div class="rte" style="margin-bottom: 24px;">{{ body | metafield_tag }}</div>
+      {%- endif -%}
+      {%- if cta_text != blank and cta_link != blank -%}
+        <a
+          href="{{ cta_link }}"
+          class="button button--primary"
+          style="display: inline-block; min-width: 220px; width: auto; max-width: 280px; margin: 0 auto; text-align: center; padding: 10px;"
+        >
+          {{ cta_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

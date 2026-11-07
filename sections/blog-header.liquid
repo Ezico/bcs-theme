@@ -1,0 +1,47 @@
+{{ 'blog.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width">
+  <div class="blog-header">
+    {% render 'breadcrumb' %}
+    <div class="contained-header">
+      <h2 class="page-title">{{ blog.title }}</h2>
+      <div class="desc">
+        {{ blog.metafields.custom.description | metafield_tag }}
+        </div>
+    </div>
+  </div>
+
+  {% comment %} navigation  {% endcomment %}
+   <br/>
+{% assign handlex = "/blogs/" | append: blog.handle %}
+
+ <div class="blog-navigation">
+  <ul class="blog-nav">
+    <a class="" href="/blog">
+      <li class="blog-item ">All</li>
+    </a>
+    
+    {% for link in linklists['blog-navigation'].links %}
+    
+      <a class="{% if link.url == handlex %} active-blog {% endif %}" href="{{link.url}}">
+        <li class="blog-item">
+          {{ link.title }}
+        </li>
+      </a>
+    {% endfor %}
+  </ul>
+</div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Blog Top",
+  "tag": "section",
+  "class": "blog-class",
+  "settings": [
+    
+  ]
+}
+{% endschema %}

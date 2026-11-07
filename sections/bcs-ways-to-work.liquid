@@ -1,0 +1,92 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-wwu-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; --cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-wwu { padding: 40px 0 36px; }
+  .bcs-wwu__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .bcs-wwu__title { text-align: center; margin-bottom: 28px !important; }
+  .bcs-wwu__grid { display: grid; grid-template-columns: 1fr; }
+  .bcs-wwu__item { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 0; border-top: 1px solid rgba(95, 72, 67, 0.15); }
+  .bcs-wwu__item:first-child { border-top: 0; padding-top: 0; }
+  .bcs-wwu__label { margin: 0 0 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+  .bcs-wwu__name { margin: 0 0 8px; font-family: Cormorant, serif; font-size: 22px; font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: inherit; }
+  .bcs-wwu__text { margin: 0; font-size: 14px; line-height: 1.6; }
+  .bcs-s.bcs-wwu .bcs-link { margin-top: auto; }
+  .bcs-wwu__text { margin-bottom: 16px !important; }
+  @media screen and (min-width: 600px) and (max-width: 989px) {
+    .bcs-wwu__grid { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .bcs-wwu__item:nth-child(2) { border-top: 0; padding-top: 0; }
+  }
+  @media screen and (min-width: 990px) {
+    .bcs-wwu { padding: 56px 0 56px; }
+    .bcs-wwu__title { margin-bottom: 40px !important; }
+    .bcs-wwu__grid { grid-template-columns: repeat(var(--cols), 1fr); }
+    .bcs-wwu__item { padding: 4px 28px; border-top: 0; border-left: 1px solid rgba(95, 72, 67, 0.15); }
+    .bcs-wwu__item:first-child { padding-top: 4px; padding-left: 0; border-left: 0; }
+    .bcs-wwu__name { font-size: 20px; }
+    .bcs-wwu__text { font-size: 13px; }
+  }
+</style>
+
+<section id="bcs-wwu-{{ section.id }}" class="bcs-s bcs-wwu">
+  <div class="bcs-wwu__wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="bcs-eyebrow bcs-wwu__title">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <div class="bcs-wwu__grid">
+      {%- for block in section.blocks -%}
+        <div class="bcs-wwu__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.label != blank -%}
+            <p class="bcs-wwu__label">{{ block.settings.label }}</p>
+          {%- endif -%}
+          <h3 class="bcs-wwu__name">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="bcs-wwu__text">{{ block.settings.text | newline_to_br }}</p>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <a class="bcs-link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Ways to work",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#faf6f2" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Our design services" }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Option",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Option title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Find out more" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Ways to work",
+      "blocks": [
+        { "type": "option", "settings": { "label": "Begin here", "title": "The Vision Session", "text": "A complimentary conversation about the nursery you imagine, at our King's Road studio or by video call.", "link_label": "Book your Vision Session" } },
+        { "type": "option", "settings": { "label": "01", "title": "The Signature Nursery", "text": "Our full design service. Nursery design starts from £3,500 per room.", "link_label": "Find out more" } },
+        { "type": "option", "settings": { "label": "02", "title": "Multi-Room & Private Residences", "text": "For families creating several children's spaces within one home. By proposal.", "link_label": "Find out more" } },
+        { "type": "option", "settings": { "label": "03", "title": "The Nursery Edit®", "text": "Discover your style in 5–7 minutes at home. Our team guides your choice of pieces, at no additional cost. £395.", "link_label": "Find out more" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

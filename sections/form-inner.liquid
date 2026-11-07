@@ -1,0 +1,59 @@
+{% render 'breadcrumb' %}
+
+<div class="page-inner-small">
+    <br/>
+  <div class="iframe-container">
+    <div class="frame-heading">{{ section.settings.title }}</div>
+    {% form 'contact', return_to: '/pages/event-form-success'%}
+  {{ form.errors | default_errors }}
+  <div class="event-form-container">
+    <input hidden  name="contact[form]" value="{{ section.settings.title }}" />
+<div class="row">
+    <input placeholder="First Name"  type="text" class="half-col" name="contact[first_name]" id="first-name" />
+    <input placeholder="Last Name"  type="text" class="half-col" name="contact[last_name]" id="last-name" />
+</div>
+
+<div class="row">
+    <input placeholder="Phone Number"  type="tel" class="half-col" name="contact[tel]" id="first-name" />
+    <input placeholder="Email Address"  type="email" class="half-col" name="contact[email]" id="last-name" />
+</div>
+
+<div class="row">
+    <input placeholder="Any Allergies?" type="text" class="half-col" name="contact[Allergies]" id="first-name" />
+  
+   <select class="half-col" id="request-type" name="contact[request_type]">
+    <option disabled selected>How did you find out about this event?</option>
+    <option>Email</option>
+    <option>In-store</option>
+    <option>Word of mouth</option>
+    <option>Social Media</option>
+    <option>Online</option>
+  </select>
+
+
+</div>
+
+  <div class="submit">
+    <input class="button-primary" type="submit" value="Create" />
+  </div>
+  </div>
+{% endform %}
+
+    </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Event Form",
+    "tag": "section",
+    "class": "event-class",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Event title",
+        "default": "Parenting Event Registration."
+      }
+    ], 
+  }
+{% endschema %}

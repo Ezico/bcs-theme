@@ -1,0 +1,456 @@
+/* ==========================================================================
+   The Baby Cot Shop — global brand stylesheet  (assets/bcs-global.css)
+   Source of truth: babycotshop-prototype (measured at a 1280px viewport).
+   Load AFTER Dawn's base.css so these rules win. All custom classes are
+   prefixed .bcs- so they never collide with Dawn; the "Dawn bridge" block at
+   the end restyles Dawn's own .button / inputs / headings to match.
+
+   NOTE: Dawn sets html { font-size: 62.5% } (1rem = 10px). To avoid rem
+   surprises, every size below is in px / clamp() / em, never rem.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts
+   Add once in layout/theme.liquid <head> (before this stylesheet):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+   (Prototype body stack is "Avenir Next", Avenir, "Nunito Sans" — Avenir is
+   not web-licensed, so Nunito Sans is the loaded fallback.)
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colour — measured from the prototype */
+  --bcs-bg:            #F3EFEA;   /* page background (theme-color)            */
+  --bcs-surface:       #FFFFFF;   /* cards, drawers, inputs                    */
+  --bcs-text:          #3B3838;   /* body + headings on light                  */
+  --bcs-text-soft:     #6E6968;   /* secondary copy (derived, adjust to taste) */
+  --bcs-line:          #817C79;   /* header rule / hairlines                   */
+  --bcs-line-soft:     #D9D3CC;   /* subtle dividers (derived)                 */
+  --bcs-blush:         #F7EDEA;   /* announcement bar background               */
+  --bcs-blush-text:    #7A5B50;   /* announcement bar text                     */
+  /* Brand guide colours (button spec). Editable in Theme settings -> BCS brand;
+     snippets/bcs-brand-vars.liquid re-declares them on :root from those settings. */
+  --bcs-slate:         #666666;   /* guide: Slate  - primary fill, text, borders  */
+  --bcs-beige:         #F3EFEA;   /* guide: Beige  - hover fill, disabled fill    */
+  --bcs-taupe:         #C0B6AB;   /* guide: Taupe  - disabled text + border       */
+  --bcs-rose:          #BDA399;   /* guide: Dusty Rose - text-link hover          */
+  --bcs-white:         #FFFFFF;
+  --bcs-overlay:       rgba(32, 28, 26, .28); /* hero image scrim              */
+
+  /* Typography */
+  --bcs-font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --bcs-font-body:    "Avenir Next", Avenir, "Nunito", "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bcs-fs-body:      16px;
+  --bcs-fs-small:     13px;
+  --bcs-fs-eyebrow:   10px;
+  --bcs-fs-h1:        clamp(32px, 3.4vw, 56px);    /* 43.5px @1280 */
+  --bcs-fs-h2:        clamp(28px, 3.1vw, 52px);    /* 39.7px @1280 */
+  --bcs-fs-h3:        clamp(22px, 2.1vw, 32px);
+  --bcs-fs-h4:        clamp(19px, 1.6vw, 24px);
+
+  /* Layout */
+  --bcs-gutter:       clamp(20px, 4.2vw, 64px);
+  --bcs-max:          1440px;
+  --bcs-max-narrow:   880px;
+  --bcs-header-h:     104px;
+  --bcs-announce-h:   32px;
+
+  /* Section spacing scale */
+  --bcs-space-xs:     12px;
+  --bcs-space-s:      24px;
+  --bcs-space-m:      40px;
+  --bcs-space-l:      clamp(56px, 7vw, 110px);
+  --bcs-space-xl:     clamp(80px, 10vw, 160px);
+
+  /* Shape + motion */
+  --bcs-radius-pill:  9999px;
+  --bcs-radius-s:     2px;
+
+  /* Buttons (guide spec) */
+  --bcs-btn-h:        48px;
+  --bcs-btn-px:       32px;
+  --bcs-btn-fs:       14px;
+  --bcs-btn-ls:       .15em;
+  --bcs-btn-radius:   2px;
+  --bcs-btn-t:        .2s ease;
+  --bcs-ease:         cubic-bezier(.22, .61, .36, 1);
+  --bcs-t-fast:       .2s;
+  --bcs-t:            .35s;
+  --bcs-t-slow:       .9s;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base
+   -------------------------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bcs-bg);
+  color: var(--bcs-text);
+  font-family: var(--bcs-font-body);
+  font-size: var(--bcs-fs-body);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img, video, svg { max-width: 100%; display: block; }
+img { height: auto; }
+
+::selection { background: var(--bcs-taupe); color: var(--bcs-white); }
+
+:focus-visible {
+  outline: 2px solid var(--bcs-slate);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+.bcs-h1, .bcs-h2, .bcs-h3, .bcs-h4, .bcs-display {
+  font-family: var(--bcs-font-heading);
+  font-weight: 300;
+  color: inherit;
+  text-transform:none;
+  margin: 0;
+  text-wrap: balance;
+}
+.bcs-h1 { font-size: var(--bcs-fs-h1); line-height: 1.05; letter-spacing: -.015em; }
+.bcs-h2 { font-size: var(--bcs-fs-h2); line-height: 1.35; letter-spacing: normal; }
+.bcs-h3 { font-size: var(--bcs-fs-h3); line-height: 1.25; }
+.bcs-h4 { font-size: var(--bcs-fs-h4); line-height: 1.3; }
+
+/* Large statement text, e.g. "Handmade, personalised nursery furniture…" */
+.bcs-display {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.3;
+  max-width: 24em;
+  margin-inline: auto;
+}
+
+/* Small uppercase label above headings */
+.bcs-eyebrow {
+  display: block;
+  font-family: var(--bcs-font-body);
+  font-size: var(--bcs-fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin: 0 0 var(--bcs-space-s);
+}
+
+.bcs-body    { font-size: var(--bcs-fs-body); line-height: 1.6; }
+.bcs-lead    { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; }
+.bcs-small   { font-size: var(--bcs-fs-small); line-height: 1.5; }
+.bcs-muted   { color: var(--bcs-text-soft); }
+.bcs-center  { text-align: center; }
+.bcs-upper   { text-transform: uppercase; letter-spacing: .12em; }
+
+/* Text link: slate caps, 1px underline. Hover: underline turns Dusty Rose.
+   Offset stays 4px in every state so nothing moves. */
+.bcs-link {
+  font-family: var(--bcs-font-body);
+  font-size: var(--bcs-btn-fs);
+  font-weight: 400;
+  letter-spacing: var(--bcs-btn-ls);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--bcs-slate);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--bcs-slate);
+  cursor: pointer;
+  transition: text-decoration-color var(--bcs-btn-t);
+}
+@media (hover: hover) { .bcs-link:hover { text-decoration-color: var(--bcs-rose); } }
+.bcs-link:active { text-decoration-color: var(--bcs-rose); }
+.bcs-link:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
+.bcs-link[aria-disabled="true"] { color: var(--bcs-taupe); text-decoration-color: var(--bcs-taupe); pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   5. Layout
+   -------------------------------------------------------------------------- */
+.bcs-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--bcs-max);
+  margin-inline: auto;
+  padding-inline: var(--bcs-gutter);
+}
+.bcs-container--narrow { max-width: var(--bcs-max-narrow); }
+.bcs-container--full   { max-width: none; }
+
+.bcs-section        { padding-block: var(--bcs-space-l); }
+.bcs-section--tight { padding-block: var(--bcs-space-m); }
+.bcs-section--loose { padding-block: var(--bcs-space-xl); }
+.bcs-section--white { background: var(--bcs-surface); }
+.bcs-section--blush { background: var(--bcs-blush); }
+
+/* Section header: eyebrow + heading + optional link on the right */
+.bcs-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bcs-space-s);
+  margin-bottom: var(--bcs-space-m);
+}
+.bcs-section-head--center { flex-direction: column; align-items: center; text-align: center; }
+
+.bcs-grid { display: grid; gap: clamp(16px, 2vw, 32px); }
+.bcs-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.bcs-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.bcs-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 989px) { .bcs-grid--4 { grid-template-columns: repeat(2, 1fr); } .bcs-grid--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 599px) { .bcs-grid--2, .bcs-grid--3, .bcs-grid--4 { grid-template-columns: 1fr; } }
+
+.bcs-media { position: relative; overflow: hidden; background: #E7E2DB; }
+.bcs-media img { width: 100%; height: 100%; object-fit: cover; }
+.bcs-media--portrait  { aspect-ratio: 4 / 5; }
+.bcs-media--square    { aspect-ratio: 1 / 1; }
+.bcs-media--landscape { aspect-ratio: 3 / 2; }
+
+/* --------------------------------------------------------------------------
+   6. Buttons. Follows the brand button guide exactly:
+      48px high, 32px side padding, 2px corners, Avenir 400, 14px caps, .15em.
+      Only colour / background / border-colour change (.2s). Nothing grows,
+      slides or fades. Hover only where a real hover exists.
+      .bcs-btn                 Primary   (slate fill, white text)
+      .bcs-btn--secondary      Secondary (white fill, slate border + text)
+      .bcs-link                Text link (above)
+   -------------------------------------------------------------------------- */
+.bcs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--bcs-btn-h);
+  padding: 0 var(--bcs-btn-px);
+  margin: 0;
+  font-family: var(--bcs-font-body);
+  font-size: var(--bcs-btn-fs);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--bcs-btn-ls);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--bcs-slate);
+  border-radius: var(--bcs-btn-radius);
+  background: var(--bcs-slate);
+  color: var(--bcs-white);
+  transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t);
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bcs-btn--secondary { background: var(--bcs-white); color: var(--bcs-slate); }
+
+/* Hover (mouse only) and pressed share one look */
+@media (hover: hover) {
+  .bcs-btn:hover { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
+}
+.bcs-btn:active { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
+
+/* Focus: keyboard only */
+.bcs-btn:focus { outline: none; }
+.bcs-btn:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
+
+/* Disabled */
+.bcs-btn[disabled], .bcs-btn[aria-disabled="true"], .bcs-btn.is-disabled {
+  background: var(--bcs-beige); color: var(--bcs-taupe); border-color: var(--bcs-taupe);
+  cursor: not-allowed; pointer-events: none;
+}
+.bcs-btn--secondary[disabled], .bcs-btn--secondary[aria-disabled="true"], .bcs-btn--secondary.is-disabled { background: var(--bcs-white); }
+
+/* Busy (ajax in flight): keeps the look, just blocks clicks */
+.bcs-btn[aria-busy="true"] { pointer-events: none; }
+
+/* On-image variants (hero etc.): pill buttons as in the prototype.
+   .bcs-btn--light          white pill, slate text, hover -> transparent + white border/text
+   .bcs-btn--outline-light  transparent pill, white border + text, hover -> white fill */
+.bcs-btn--light, .bcs-btn--outline-light {
+  height: auto;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: var(--bcs-radius-pill, 9999px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 17px;
+}
+.bcs-btn--light { background: var(--bcs-white); color: var(--bcs-text); border-color: var(--bcs-white); }
+.bcs-btn--outline-light { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
+@media (hover: hover) {
+  .bcs-btn--light:hover { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
+  .bcs-btn--outline-light:hover { background: var(--bcs-white); color: var(--bcs-text); border-color: var(--bcs-white); }
+}
+.bcs-btn--light:active { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
+.bcs-btn--outline-light:active { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
+.bcs-btn--light:focus-visible, .bcs-btn--outline-light:focus-visible { outline-color: var(--bcs-white); }
+.bcs-btn--light[disabled], .bcs-btn--outline-light[disabled] { opacity: .5; }
+
+/* Dark pill (prototype's "Book a consultation" on blush backgrounds) */
+.bcs-btn--dark {
+  height: auto; gap: 12px; padding: 16px 36px;
+  border-radius: var(--bcs-radius-pill, 9999px);
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; line-height: 17px;
+  background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text);
+}
+@media (hover: hover) { .bcs-btn--dark:hover { background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); } }
+.bcs-btn--dark:active { background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); }
+
+.bcs-btn--full { width: 100%; }
+.bcs-btn .bcs-arrow { width: 16px; height: 16px; flex: none; margin-left: 10px; }
+
+.bcs-btn-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* --------------------------------------------------------------------------
+   7. Forms
+   -------------------------------------------------------------------------- */
+.bcs-field { display: flex; flex-direction: column; gap: 8px; }
+.bcs-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.bcs-input, .bcs-select, .bcs-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: var(--bcs-font-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--bcs-text);
+  background: var(--bcs-surface);
+  border: 1px solid var(--bcs-line-soft);
+  border-radius: var(--bcs-radius-s);
+  transition: border-color var(--bcs-t-fast) var(--bcs-ease);
+}
+.bcs-input::placeholder, .bcs-textarea::placeholder { color: var(--bcs-text-soft); opacity: .8; }
+.bcs-input:focus, .bcs-select:focus, .bcs-textarea:focus { outline: none; border-color: var(--bcs-text); }
+
+/* Pill newsletter field: input + button joined */
+.bcs-inline-form { display: flex; gap: 10px; max-width: 520px; margin-inline: auto; }
+.bcs-inline-form .bcs-input { border-radius: var(--bcs-radius-pill); padding-inline: 24px; }
+
+/* --------------------------------------------------------------------------
+   8. Announcement bar + header chrome
+   -------------------------------------------------------------------------- */
+.bcs-announce {
+  display: flex; align-items: center; justify-content: center;
+  min-height: var(--bcs-announce-h);
+  padding-inline: var(--bcs-gutter);
+  background: var(--bcs-blush);
+  color: var(--bcs-blush-text);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.bcs-announce a { color: inherit; }
+
+/* Header on hero is transparent with white text; solid after scroll.
+   Toggle .is-solid with JS on scroll, or add .bcs-header--solid on inner pages. */
+.bcs-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--bcs-header-h);
+  background: var(--bcs-bg);
+  color: var(--bcs-text);
+  border-bottom: 1px solid var(--bcs-line);
+  transition: background var(--bcs-t) var(--bcs-ease), color var(--bcs-t) var(--bcs-ease);
+}
+.bcs-header--transparent { background: transparent; color: var(--bcs-white); border-bottom-color: rgba(255,255,255,.35); }
+.bcs-header--transparent.is-solid { background: var(--bcs-bg); color: var(--bcs-text); border-bottom-color: var(--bcs-line); }
+
+.bcs-nav-link {
+  font-size: var(--bcs-fs-small);
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: inherit;
+  text-decoration: none;
+}
+.bcs-nav-link:hover, .bcs-nav-link[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+
+/* --------------------------------------------------------------------------
+   9. Hero helpers
+   -------------------------------------------------------------------------- */
+.bcs-herobase { position: relative; min-height: min(680px, 90vh); color: var(--bcs-white); text-align: center; overflow: hidden; }
+.bcs-herobase::after { content: ""; position: absolute; inset: 0; background: var(--bcs-overlay); pointer-events: none; }
+.bcs-herobase > * { position: relative; z-index: 1; }
+.bcs-herobase .bcs-h1 { color: var(--bcs-white); }
+
+/* --------------------------------------------------------------------------
+   10. Scroll reveal  (add .reveal-ready, JS adds .is-visible)
+   -------------------------------------------------------------------------- */
+.reveal-ready { opacity: 0; transform: translateY(18px); transition: opacity var(--bcs-t-slow) var(--bcs-ease), transform var(--bcs-t-slow) var(--bcs-ease); }
+.reveal-ready.is-visible { opacity: 1; transform: none; }
+
+/* --------------------------------------------------------------------------
+   11. Utilities
+   -------------------------------------------------------------------------- */
+.bcs-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.bcs-stack > * + * { margin-top: var(--bcs-space-s); }
+.bcs-mt-0 { margin-top: 0 !important; }
+.bcs-hide-mobile  { display: initial; }
+@media (max-width: 749px) { .bcs-hide-mobile { display: none !important; } }
+@media (min-width: 750px) { .bcs-show-mobile { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal-ready { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   12. Dawn bridge — makes Dawn's native elements match the brand until each
+   section is rebuilt. Safe to delete a rule once the section using it is
+   replaced with a .bcs- one.
+   -------------------------------------------------------------------------- */
+body { font-family: var(--bcs-font-body); background-color: var(--bcs-bg); color: var(--bcs-text); }
+/* Form controls don't inherit fonts by default, and Dawn sets its own */
+button, input, select, textarea, .button, .field__input, .select__select { font-family: var(--bcs-font-body); }
+
+h1, h2, h3, h4, h5, h6,
+.h0, .h1, .h2, .h3, .h4, .h5 {
+  font-family: var(--bcs-font-heading);
+  font-weight: 300;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.button,
+.shopify-challenge__button,
+.customer button,
+button.shopify-payment-button__button--unbranded {
+  --color-button: 102, 102, 102;           /* slate */
+  --color-button-text: 255, 255, 255;
+  border-radius: var(--bcs-btn-radius);
+  font-family: var(--bcs-font-body);
+  font-size: var(--bcs-btn-fs);
+  font-weight: 400;
+  letter-spacing: var(--bcs-btn-ls);
+  text-transform: uppercase;
+  min-height: var(--bcs-btn-h);
+  padding: 0 var(--bcs-btn-px);
+}
+.button::before, .button::after { border-radius: var(--bcs-btn-radius); box-shadow: none; }
+.button--secondary { --color-button: 255, 255, 255; --color-button-text: 102, 102, 102; border: 1px solid var(--bcs-slate); }
+
+.field__input, .select__select, .customer .field input, .customer select {
+  font-family: var(--bcs-font-body);
+  font-weight: 300;
+  border-radius: var(--bcs-radius-s);
+}

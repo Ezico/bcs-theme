@@ -1,0 +1,363 @@
+{% comment %}
+  Final CTA Section – Ready to begin?
+  Centered content: italic heading, description text, button.
+  Fully customizable via theme customizer.
+{% endcomment %}
+
+{% if section.settings.enable_section %}
+  <div class="signature-cta section-{{ section.id }}">
+    <div class="signature-cta__container">
+      <h2 class="signature-cta__heading">{{ section.settings.heading }}</h2>
+      <div class="signature-cta__description rte">
+        {{ section.settings.description }}
+      </div>
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="signature-cta__button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      background: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .signature-cta__container {
+      max-width: {{ section.settings.container_max_width }}px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .signature-cta__heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: {{ section.settings.heading_size }}px;
+      font-weight: {{ section.settings.heading_weight }};
+      font-style: italic;
+      color: {{ section.settings.heading_color }};
+      margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+    }
+    .signature-cta__description {
+      max-width: {{ section.settings.description_max_width }}px;
+      margin: 0 auto {{ section.settings.description_margin_bottom }}px;
+      font-size: {{ section.settings.description_size }}px;
+      line-height: 1.6;
+      color: {{ section.settings.description_color }};
+    }
+    .signature-cta__description p {
+      margin: 0;
+    }
+    .signature-cta__button {
+      display: inline-block;
+      background: {{ section.settings.button_bg }};
+      color: {{ section.settings.button_text_color }};
+      padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+      font-size: {{ section.settings.button_size }}px;
+      font-weight: {{ section.settings.button_weight }};
+      text-decoration: none;
+      border-radius: {{ section.settings.button_border_radius }}px;
+      transition: opacity 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .signature-cta__button:hover {
+      opacity: 0.85;
+    }
+
+    @media (max-width: 768px) {
+      .signature-cta__heading {
+        font-size: {{ section.settings.heading_size_mobile }}px;
+      }
+      .signature-cta__description {
+        font-size: {{ section.settings.description_size_mobile }}px;
+      }
+      .signature-cta__button {
+        padding: {{ section.settings.button_padding_vertical_mobile }}px {{ section.settings.button_padding_horizontal_mobile }}px;
+        font-size: {{ section.settings.button_size_mobile }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "CTA (Ready to Begin)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to begin?"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description text",
+      "default": "<p>The first step is a complimentary Nursery Vision Session — a relaxed conversation about your nursery, your home, and how you would like to move forward.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Book Your Nursery Vision Session"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "label": "Description max width (px)",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "default": 500,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "Heading margin bottom (px)",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_margin_bottom",
+      "label": "Description margin bottom (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F9F6F3"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description text color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size (px)",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description font size (px)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "Button font size (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_weight",
+      "label": "Button font weight",
+      "min": 400,
+      "max": 700,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button vertical padding (px)",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button horizontal padding (px)",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading font size (px) - mobile",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "label": "Description font size (px) - mobile",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_size_mobile",
+      "label": "Button font size (px) - mobile",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical_mobile",
+      "label": "Button vertical padding (px) - mobile",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal_mobile",
+      "label": "Button horizontal padding (px) - mobile",
+      "min": 16,
+      "max": 40,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA (Ready to Begin)"
+    }
+  ]
+}
+{% endschema %}

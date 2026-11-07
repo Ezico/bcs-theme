@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_overlay_3DTL7U": {
+      "type": "image-with-overlay",
+      "name": "Banner with text",
+      "settings": {
+        "banner": "shopify:\/\/shop_images\/6f4327_02aea99c9c3849698983212619bf52b3_mv2.avif",
+        "header": "THE REVEALRY",
+        "title": "Luxury Interiors. Grown-Up Spaces. The Same Artistry You Trust.",
+        "url": "https:\/\/www.therevealry.com\/",
+        "button_text": "Explore The Revealry"
+      }
+    },
+    "multirow_eVbJpB": {
+      "type": "multirow",
+      "blocks": {
+        "row_XAPFgz": {
+          "type": "row",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Untitled_design_20251005_011626_0000.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h4>What is The Revealry?<\/h4><p>The Revealry is the elegant evolution of the craftsmanship you’ve come to expect from The Baby Cot Shop. While we’ve long been known for designing exquisite spaces for little ones, The Revealry extends our expertise to the rest of your home with refined furniture and interior pieces crafted for bedrooms, dining rooms, lounges, and beyond. The Revealry's clientele enjoy unparalleled service, where their vision of luxury living is brought to life with grace and sophistication.<\/p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_x7h3qk": {
+          "type": "row",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/e0bex53zvhzbky87hd8llk677lu81oto.jpg",
+            "caption": "",
+            "heading": "",
+            "text": "<h4>The Revealry Experience<\/h4><p>Every Revealry piece is made to order, and thoughtfully designed for discerning homeowners who seek beauty, intention, and quiet luxury in their living spaces. Whether you’re creating a master suite, outfitting a pied-à-terre, or sourcing a show-stopping accent for your home, The Revealry is your destination for timeless pieces. Created for those who inhabit exceptional homes, expansive estates, and private retreats, The Revealry's collections epitomise sophistication, craftsmanship, and exclusivity.<\/p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_4kbQkE": {
+          "type": "row",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/0huwi38ms25baxufs04ox4s62hotwkgk.jpg",
+            "caption": "",
+            "heading": "",
+            "text": "<h4>Collections include<\/h4><ul><li><strong>Bespoke beds<\/strong> that serve as elegant centrepieces while delivering exceptional function.<\/li><li><strong>Dining tables and chairs<\/strong> that transform mealtime into daily rituals of beauty and calm.<\/li><li><strong>Upholstered seating<\/strong> defined by generous proportions, graceful lines, and sumptuous fabrics that invite rest and relaxation.<\/li><li><strong>Statement lighting<\/strong> that illuminate your interiors with character and sophistication.<\/li><li><strong>Custom cabinetry and finishes<\/strong> tailored to enhance your home’s architecture and individual style.<\/li><\/ul>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_wBnbXV": {
+          "type": "row",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/vtamrypfd6okmwer9q04u97ilhj4mwuy.jpg",
+            "caption": "",
+            "heading": "",
+            "text": "<h4>Unparalleled Luxury<\/h4><p>Our ethos speaks for itself: to create pieces that don’t just furnish a space but define it. Every piece you commission is made to order, reflecting the values of intentional living, enduring quality, and unmistakable beauty. From the soft curvature of a bespoke headboard to the rich depth of hand-applied finishes, every element is guided by an appreciation for artful design and timeless appeal.<\/p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_XAPFgz",
+        "row_x7h3qk",
+        "row_4kbQkE",
+        "row_wBnbXV"
+      ],
+      "name": "t:sections.multirow.presets.name",
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_BJGpH3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PKU8nU": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "h1"
+          }
+        },
+        "text_nW34Wc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Explore our curated line or commission a fully bespoke piece. With The Revealry, your home becomes the sanctuary you deserve. Ready to outfit your home with luxurious pieces? Contact our team to learn more about Revealry commissions.<\/p>"
+          }
+        },
+        "button_8piwXz": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contact The Revealry Team",
+            "button_link": "mailto:studio@therevealry.com",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_PKU8nU",
+        "text_nW34Wc",
+        "button_8piwXz"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_overlay_3DTL7U",
+    "multirow_eVbJpB",
+    "rich_text_BJGpH3"
+  ]
+}

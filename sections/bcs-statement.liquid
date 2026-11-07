@@ -1,0 +1,79 @@
+{%- comment -%}
+  The Baby Cot Shop: statement section ("A very special beginning")
+  sections/bcs-statement.liquid
+  Uses the global classes only: .bcs-section, .bcs-container, .bcs-eyebrow, .bcs-display, .bcs-link.
+{%- endcomment -%}
+
+{%- style -%}
+  #bcs-statement-{{ section.id }} {
+    {%- if section.settings.color_bg != blank and section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text != blank and section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+  #bcs-statement-{{ section.id }} .bcs-statement__image { width: min(100%, {{ section.settings.image_width }}px); aspect-ratio: {{ section.settings.image_ratio }}; margin: 0 auto {{ section.settings.image_gap }}px; {% if section.settings.image_shape == 'arch' %}border-radius: 999px 999px 0 0;{% elsif section.settings.image_shape == 'round' %}border-radius: 50%;{% endif %} }
+  #bcs-statement-{{ section.id }} .bcs-statement__text { max-width: {{ section.settings.max_width }}em; }
+  @media screen and (max-width: 749px) {
+    #bcs-statement-{{ section.id }} { padding-block: {{ section.settings.padding_top | times: 0.6 | round }}px {{ section.settings.padding_bottom | times: 0.6 | round }}px; }
+  }
+{%- endstyle -%}
+
+<div id="bcs-statement-{{ section.id }}" class="bcs-statement bcs-center">
+  <div class="bcs-container bcs-container--narrow">
+    {%- if section.settings.image != blank -%}
+      <div class="bcs-statement__image">
+        {% render 'bcs-image', image: section.settings.image, sizes: '(min-width: 750px) 520px, 90vw', widths: '400,600,900,1200' %}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="bcs-display bcs-statement__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <p class="bcs-statement__link"><a class="bcs-link" href="{{ section.settings.link_url | default: '#' }}">{{ section.settings.link_label | escape }}</a></p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-statement .bcs-container--narrow { max-width: 1100px; }
+  .bcs-statement .bcs-display { margin-inline: auto; }
+  .bcs-statement__image { overflow: hidden; }
+  .bcs-statement__image img { display: block; width: 100%; height: 100%;}
+  .bcs-statement__link { margin: 32px 0 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Statement",
+  "tag": "section",
+  "class": "bcs-statement-section",
+  "settings": [
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image above the text" },
+    { "type": "range", "id": "image_width", "label": "Image width", "min": 100, "max": 1100, "step": 10, "unit": "px", "default": 520 },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "4 / 5", "options": [
+      { "value": "4 / 5", "label": "Portrait" }, { "value": "1 / 1", "label": "Square" }, { "value": "3 / 2", "label": "Landscape" }, { "value": "16 / 9", "label": "Wide" } ] },
+    { "type": "select", "id": "image_shape", "label": "Corners", "default": "square", "options": [
+      { "value": "square", "label": "Square" }, { "value": "arch", "label": "Arch (rounded top)" }, { "value": "round", "label": "Round" } ] },
+    { "type": "range", "id": "image_gap", "label": "Space under image", "min": 12, "max": 96, "step": 4, "unit": "px", "default": 40 },
+
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A very special beginning" },
+    { "type": "textarea", "id": "text", "label": "Statement", "default": "Handmade, personalised nursery furniture, crafted to be treasured and passed down through generations." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Our story, your next chapter" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Text width", "min": 14, "max": 36, "step": 1, "unit": "em", "default": 24 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 20, "max": 200, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 20, "max": 200, "step": 4, "unit": "px", "default": 96 },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Leave empty to use the page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Leave empty to use the brand text colour." }
+  ],
+  "presets": [{ "name": "BCS Statement" }]
+}
+{% endschema %}

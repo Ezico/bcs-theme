@@ -1,0 +1,295 @@
+{% comment %}
+  Full-Width Feature Image with Caption Overlay
+  Shows design scheme example (e.g., The Garden Song, 100 Acre Wood).
+  Gradient overlay ensures caption is readable.
+{% endcomment %}
+
+{% if section.settings.enable_section %}
+  <div class="signature-feature-image section-{{ section.id }}">
+    <div class="signature-feature-image__container">
+      {% if section.settings.image != blank %}
+        <img
+          src="{{ section.settings.image | image_url: width: 1920 }}"
+          srcset="
+            {% if section.settings.image.width >= 768 %}{{ section.settings.image | image_url: width: 768 }} 768w,{% endif %}
+            {% if section.settings.image.width >= 1024 %}{{ section.settings.image | image_url: width: 1024 }} 1024w,{% endif %}
+            {% if section.settings.image.width >= 1440 %}{{ section.settings.image | image_url: width: 1440 }} 1440w,{% endif %}
+            {{ section.settings.image | image_url: width: 1920 }} 1920w
+          "
+          sizes="100vw"
+          alt="{{ section.settings.image.alt | default: section.settings.caption }}"
+          class="signature-feature-image__img"
+        >
+      {% else %}
+        <div class="signature-feature-image__placeholder"></div>
+      {% endif %}
+      <div class="signature-feature-image__overlay"></div>
+      {% if section.settings.head != blank %}
+        <div class="signature-feature-image__head">
+          {{ section.settings.head }}
+        </div>
+      {% endif %}
+      {% if section.settings.caption != blank %}
+        <div class="signature-feature-image__caption">
+          {{ section.settings.caption }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      margin: 0;
+      padding: 0;
+
+    }
+    .signature-feature-image__head{
+        position: absolute;
+    bottom: 50px;
+    text-transform: uppercase;
+    left: 24px;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.3;
+    max-width: 80%;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+    }
+    .signature-feature-image__container {
+      position: relative;
+      width: 100%;
+      height: {{ section.settings.desktop_height }}px;
+      overflow: hidden;
+    }
+    .signature-feature-image__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: {{ section.settings.image_position }};
+      display: block;
+    }
+    .signature-feature-image__placeholder {
+      width: 100%;
+      height: 100%;
+      background: #E8E0D8;
+    }
+    /* Gradient overlay (bottom left) */
+    .signature-feature-image__overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: {{ section.settings.gradient_height }}%;
+      background: linear-gradient(to bottom, {{ section.settings.gradient_start }} 0%, {{ section.settings.gradient_end }} 100%);
+      pointer-events: none;
+    }
+    /* Caption bottom left */
+    .signature-feature-image__caption {
+      position: absolute;
+      bottom: {{ section.settings.caption_bottom }}px;
+      left: {{ section.settings.caption_left }}px;
+      color: {{ section.settings.caption_color }};
+      font-size: {{ section.settings.caption_size }}px;
+      font-weight: {{ section.settings.caption_weight }};
+      line-height: 1.3;
+      max-width: 80%;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .signature-feature-image__container {
+        height: {{ section.settings.mobile_height }}px;
+      }
+      .signature-feature-image__caption {
+        bottom: {{ section.settings.caption_bottom_mobile }}px;
+        left: {{ section.settings.caption_left_mobile }}px;
+        font-size: {{ section.settings.caption_size_mobile }}px;
+        max-width: 90%;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Feature Image",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image",
+      "info": "Recommended: The Garden Song scheme (IMG_1134) or 100 Acre Wood scheme"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "header",
+      "content": "Caption"
+    },
+    {
+      "type": "text",
+      "id": "head",
+      "label": "head text",
+      "default": "Example design scheme"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption text",
+      "default": "The Garden Song — Fromental wallpaper, Belgian linen, Wimbourne White"
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "Caption text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "caption_size",
+      "label": "Caption font size (px) - desktop",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "caption_weight",
+      "label": "Caption font weight",
+      "min": 300,
+      "max": 800,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "caption_bottom",
+      "label": "Caption position from bottom (px) - desktop",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "caption_left",
+      "label": "Caption position from left (px) - desktop",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "caption_size_mobile",
+      "label": "Caption font size (px) - mobile",
+      "min": 10,
+      "max": 24,
+      "step": 2,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "caption_bottom_mobile",
+      "label": "Caption position from bottom (px) - mobile",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "caption_left_mobile",
+      "label": "Caption position from left (px) - mobile",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Overlay Gradient"
+    },
+    {
+      "type": "color",
+      "id": "gradient_start",
+      "label": "Gradient start (top of overlay)",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "gradient_end",
+      "label": "Gradient end (bottom of overlay)",
+      "default": "rgba(0,0,0,0.6)"
+    },
+    {
+      "type": "range",
+      "id": "gradient_height",
+      "label": "Overlay height (% of container)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 35,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Dimensions"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop height (px)",
+      "min": 280,
+      "max": 600,
+      "step": 20,
+      "default": 400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile height (px)",
+      "min": 180,
+      "max": 400,
+      "step": 20,
+      "default": 280,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Image (Full Width)"
+    }
+  ]
+}
+{% endschema %}

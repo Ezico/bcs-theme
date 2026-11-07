@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/luxury-baby-bedding-london.png",
+        "BannerM": "shopify://shop_images/luxury-baby-bedding-london.png",
+        "compact": false,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/1_63fb3a32-12b7-47cd-a94a-8f6e6a1e0949.jpg",
+            "title": "",
+            "link": "shopify://collections/baby-bedding-by-collection",
+            "text": "Shop by collection"
+          }
+        },
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/2_c6cfbdf7-15dd-4cc8-8e9a-7081ec790925.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-cot-bumpers",
+            "text": "Shop cot bumpers"
+          }
+        },
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-baby-fitted-sheets_c7d04946-71e6-41d0-a625-6d0ef181c856.png",
+            "title": "",
+            "link": "https://www.thebabycotshop.com/collections/fitted-sheets-for-cots",
+            "text": "Shop fitted sheets"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/4_6a9b6ba5-48f3-4fc8-8357-8c138d756e37.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-blankets",
+            "text": "Shop baby blankets"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/5_78b3378c-092c-4790-8e60-68c9f397d135.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-duvet-covers",
+            "text": "Shop duvet covers"
+          }
+        },
+        "55876bcb-9724-4914-b0b7-692a465759ba": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/6_d9afba95-ccc7-4638-88cf-149a95ffeafc.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-hooded-bath-towels",
+            "text": "Shop Towel & mitt set"
+          }
+        },
+        "c3ac38af-36b3-43f1-95ab-b417592eda2a": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/7_c64e6324-f000-4bc8-98ec-8fd188cbe332.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-cot-valances",
+            "text": "Shop Cot Valances"
+          }
+        },
+        "heading_AQcJXi": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Canopies.png",
+            "title": "",
+            "link": "shopify://collections/luxury-baby-cot-canopies",
+            "text": "Shop Cot Canopies"
+          }
+        }
+      },
+      "block_order": [
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "1a886574-7038-49c8-b157-67988b69421c",
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "55876bcb-9724-4914-b0b7-692a465759ba",
+        "c3ac38af-36b3-43f1-95ab-b417592eda2a",
+        "heading_AQcJXi"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "luxury-bed-linens-for-children",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "disabled": true,
+      "settings": {
+        "header": "How To Choose The Best Baby Cot Bed?",
+        "body": "Some parents choose to have their baby's name painted or carved on to make their baby's luxury cot bed even more special. Our timeless and beautiful upholstered cots make the perfect centrepiece for your child’s nursery and convert to toddler beds. Cots can be purchased alone or as part of a <a href=\"/\" title=\"/\"><strong>NURSERY ROOM SET</strong></a>. Smaller cots are also available for the smaller nursery; ask about our free nursery consultation or <a href=\"/\" title=\"/\"><strong>NURSERY INTERIOR DESIGN SERVICE</strong></a> For expert help in designing your munchkin's nursery room. Because our nursery cots are bespoke, choose from the featured finishes or tell us your preferred colour, and we will match it. All our cots are made with your baby's safety in mind and conform to the latest safety standard, BS EN 716-1:2017",
+        "embed": "",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

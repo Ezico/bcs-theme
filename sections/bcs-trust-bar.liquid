@@ -1,0 +1,97 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-trust-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-trust { padding: 16px 20px; }
+  .bcs-trust__list { list-style: none; margin: 0 auto; padding: 0; max-width: 1200px; display: flex; flex-direction: column; gap: 10px; }
+  .bcs-trust__item { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
+  .bcs-trust__in { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+  a.bcs-trust__in { padding: 4px 0; }
+  a.bcs-trust__in span:last-child { border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
+  a.bcs-trust__in:hover span:last-child, a.bcs-trust__in:focus-visible span:last-child { border-bottom-color: currentColor; }
+  .bcs-trust__icon { flex: 0 0 auto; display: block; }
+  .bcs-trust__icon svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  @media screen and (min-width: 990px) {
+    .bcs-trust { padding: 18px 20px; }
+    .bcs-trust__list { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 0; }
+    .bcs-trust__item { padding: 0 28px; font-size: 10px; }
+    .bcs-trust__item + .bcs-trust__item { border-left: 1px solid rgba(0, 0, 0, 0.18); }
+  }
+</style>
+
+<section id="bcs-trust-{{ section.id }}" class="bcs-s bcs-trust">
+  <ul class="bcs-trust__list">
+    {%- for block in section.blocks -%}
+      <li class="bcs-trust__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a class="bcs-trust__in" href="{{ block.settings.link }}">
+        {%- else -%}
+          <span class="bcs-trust__in">
+        {%- endif -%}
+        {%- if block.settings.icon != 'none' -%}
+          <span class="bcs-trust__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {%- case block.settings.icon -%}
+                {%- when 'home' -%}<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>
+                {%- when 'bag' -%}<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                {%- when 'heart' -%}<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>
+                {%- when 'star' -%}<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>
+                {%- when 'shield' -%}<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+        {%- endif -%}
+        <span>{{ block.settings.text }}</span>
+        {%- if block.settings.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Trust bar",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#d8e9e1" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "home", "label": "House" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "star", "label": "Star" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "home"
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Trust point" },
+        { "type": "url", "id": "link", "label": "Link (optional)", "info": "Blog post, press release or partnership page. The item becomes clickable when set." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "home", "text": "Official nursery design partner to the Lindo Wing" } },
+        { "type": "item", "settings": { "icon": "bag", "text": "A concession inside Harrods" } },
+        { "type": "item", "settings": { "icon": "heart", "text": "The BCS Aftercare Promise, on every project" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

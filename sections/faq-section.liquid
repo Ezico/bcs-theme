@@ -1,0 +1,74 @@
+{%- comment %}
+  FAQ Section – accordion on mobile, static on desktop
+  Content source: collection metafield 'custom.faq_items'
+  Expected metafield type: JSON (list of objects with 'question' and 'answer' keys)
+  Example: [{"question": "Q1?", "answer": "<p>A1</p>"}, ...]
+{%- endcomment %}
+
+{%- assign faq_heading = 'Frequently Asked Questions' -%}
+{%- assign faq_metafield = collection.metafields.custom.faq_items -%}
+{%- assign faq_items = faq_metafield.value -%}
+
+{%- if faq_items != blank and faq_items.size > 0 -%}
+  <div class="faq-section" style="background: #F3EFEA; padding: 8px;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2 class="faq-section__heading" style="text-align: center; margin-bottom: 8px;">
+        {{ faq_heading }}
+      </h2>
+      <div class="faq-items">
+        {%- for item in faq_items -%}
+          <div class="faq-item" style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+            <div
+              class="faq-question"
+              style="cursor: pointer; padding: 16px 0; font-weight: bold; display: flex; justify-content: space-between; align-items: center;"
+            >
+              <h3 style="margin: 0; font-size: 16px; color: #666;">{{ item.question }}</h3>
+              <span class="faq-icon" style="font-size: 19px;">+</span>
+            </div>
+            <div class="faq-answer" style="display: none; padding-bottom: 16px;">
+              <div class="rte">{{ item.answer }}</div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(function (question) {
+      question.addEventListener('click', function () {
+        var answer = question.nextElementSibling;
+        var icon = question.querySelector('.faq-icon');
+        var isVisible = answer.style.display === 'block';
+        answer.style.display = isVisible ? 'none' : 'block';
+        icon.textContent = isVisible ? '+' : '−';
+      });
+    });
+  </script>
+
+  <style>
+    @media (min-width: 769px) {
+      .faq-answer { display: block !important; }
+      .faq-question { cursor: default; }
+      .faq-icon { display: none; }
+    }
+    @media (max-width: 768px) {
+      .faq-question { cursor: pointer; }
+      .faq-answer { display: none; }
+      .faq-icon { display: inline-block; }
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "FAQ Section"
+    }
+  ]
+}
+{% endschema %}

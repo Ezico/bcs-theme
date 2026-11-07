@@ -1,0 +1,163 @@
+{{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+<style>
+        .testimonial {
+          text-align: center;
+      }
+      .testimonial p{
+        font-size:40px
+      }
+      .testimonials .stars .yellow-star path
+     {
+        fill: #c0b6a8!important;
+    }
+    p.testimonial-name {
+      font-size: 18px;
+  }
+</style>
+<br>
+<br>
+<div class="related-products isolate page-width multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+  <div
+    class="section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+    {% endif %}
+  >
+    {% comment %} reviews starts here  {% endcomment %}
+    <div
+      class="related-products section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+    >
+      <h2 class="show-all">{{ section.settings.title }}</h2>
+      <hr style="margin: 24px 0;">
+      <div class="review-slider">
+        {%- for block in section.blocks -%}
+          <div class="testimonial">
+            <div class="stars">
+              <svg
+                class="yellow-star"
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.2"
+                height="24"
+                viewBox="0 0 25.2 24"
+              >
+                <path id="Polygon_19" data-name="Polygon 19" d="M11.657,2.672a1,1,0,0,1,1.886,0l1.978,5.6a1,1,0,0,0,.917.667l5.936.152a1,1,0,0,1,.583,1.793l-4.716,3.619a1,1,0,0,0-.35,1.078l1.69,5.7a1,1,0,0,1-1.526,1.108l-4.889-3.369a1,1,0,0,0-1.135,0L7.144,22.394a1,1,0,0,1-1.526-1.108l1.69-5.7a1,1,0,0,0-.35-1.078L2.242,10.888a1,1,0,0,1,.583-1.793l5.936-.152a1,1,0,0,0,.917-.667Z" fill="#f2dc38"></path>
+              </svg>
+
+              <svg
+                class="yellow-star"
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.2"
+                height="24"
+                viewBox="0 0 25.2 24"
+              >
+                <path id="Polygon_19" data-name="Polygon 19" d="M11.657,2.672a1,1,0,0,1,1.886,0l1.978,5.6a1,1,0,0,0,.917.667l5.936.152a1,1,0,0,1,.583,1.793l-4.716,3.619a1,1,0,0,0-.35,1.078l1.69,5.7a1,1,0,0,1-1.526,1.108l-4.889-3.369a1,1,0,0,0-1.135,0L7.144,22.394a1,1,0,0,1-1.526-1.108l1.69-5.7a1,1,0,0,0-.35-1.078L2.242,10.888a1,1,0,0,1,.583-1.793l5.936-.152a1,1,0,0,0,.917-.667Z" fill="#f2dc38"></path>
+              </svg>
+
+              <svg
+                class="yellow-star"
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.2"
+                height="24"
+                viewBox="0 0 25.2 24"
+              >
+                <path id="Polygon_19" data-name="Polygon 19" d="M11.657,2.672a1,1,0,0,1,1.886,0l1.978,5.6a1,1,0,0,0,.917.667l5.936.152a1,1,0,0,1,.583,1.793l-4.716,3.619a1,1,0,0,0-.35,1.078l1.69,5.7a1,1,0,0,1-1.526,1.108l-4.889-3.369a1,1,0,0,0-1.135,0L7.144,22.394a1,1,0,0,1-1.526-1.108l1.69-5.7a1,1,0,0,0-.35-1.078L2.242,10.888a1,1,0,0,1,.583-1.793l5.936-.152a1,1,0,0,0,.917-.667Z" fill="#f2dc38"></path>
+              </svg>
+
+              <svg
+                class="yellow-star"
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.2"
+                height="24"
+                viewBox="0 0 25.2 24"
+              >
+                <path id="Polygon_19" data-name="Polygon 19" d="M11.657,2.672a1,1,0,0,1,1.886,0l1.978,5.6a1,1,0,0,0,.917.667l5.936.152a1,1,0,0,1,.583,1.793l-4.716,3.619a1,1,0,0,0-.35,1.078l1.69,5.7a1,1,0,0,1-1.526,1.108l-4.889-3.369a1,1,0,0,0-1.135,0L7.144,22.394a1,1,0,0,1-1.526-1.108l1.69-5.7a1,1,0,0,0-.35-1.078L2.242,10.888a1,1,0,0,1,.583-1.793l5.936-.152a1,1,0,0,0,.917-.667Z" fill="#f2dc38"></path>
+              </svg>
+
+              <svg
+                class="yellow-star"
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.2"
+                height="24"
+                viewBox="0 0 25.2 24"
+              >
+                <path id="Polygon_19" data-name="Polygon 19" d="M11.657,2.672a1,1,0,0,1,1.886,0l1.978,5.6a1,1,0,0,0,.917.667l5.936.152a1,1,0,0,1,.583,1.793l-4.716,3.619a1,1,0,0,0-.35,1.078l1.69,5.7a1,1,0,0,1-1.526,1.108l-4.889-3.369a1,1,0,0,0-1.135,0L7.144,22.394a1,1,0,0,1-1.526-1.108l1.69-5.7a1,1,0,0,0-.35-1.078L2.242,10.888a1,1,0,0,1,.583-1.793l5.936-.152a1,1,0,0,0,.917-.667Z" fill="#f2dc38"></path>
+              </svg>
+            </div>
+            <h3 class="testimonial-text">
+              <p>{{ block.settings.title }}</p>
+            </h3>
+
+            <p class="testimonial-name">
+              {{ block.settings.text }}
+            </p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
+</div>
+
+{% javascript %}
+  $('.review-slider').slick({
+    infinite: true,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    prevArrow:
+      '<img loading="lazy" class="nav-left" style="top:-91px; right:60px;width:40px" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/left.png">',
+    nextArrow:
+      '<img loading="lazy" class="nav-right" style="top:-91px;right:0; width:40px" src="https://cdn.shopify.com/s/files/1/0779/1745/4639/files/right.png">',
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Festive Wreath Making",
+          "label": "Event"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "default": "cotswolds",
+          "label": "Location"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.presets.name",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

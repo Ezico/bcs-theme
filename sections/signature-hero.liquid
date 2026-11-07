@@ -1,0 +1,377 @@
+{%- comment %}
+  Signature Hero Section – Full-width with overlay
+  Fully editable via theme customizer.
+  Includes: background image, overlay, eyebrow, heading, subtext, fee text, CTA button.
+{%- endcomment %}
+
+{%- if section.settings.enable_hero -%}
+  <div
+    class="signature-hero"
+    style="position: relative; width: 100%; height: {{ section.settings.desktop_height }}px; overflow: hidden;"
+  >
+    {%- comment %} Background Image (z-index: 1) {%- endcomment %}
+    {%- if section.settings.hero_image != blank -%}
+      <div
+        class="signature-hero__image"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"
+      >
+        <img
+          src="{{ section.settings.hero_image | image_url: width: 1920 }}"
+          srcset="
+            {% if section.settings.hero_image.width >= 768 %}{{ section.settings.hero_image | image_url: width: 768 }} 768w,{% endif %}
+            {% if section.settings.hero_image.width >= 1024 %}{{ section.settings.hero_image | image_url: width: 1024 }} 1024w,{% endif %}
+            {% if section.settings.hero_image.width >= 1440 %}{{ section.settings.hero_image | image_url: width: 1440 }} 1440w,{% endif %}
+            {{ section.settings.hero_image | image_url: width: 1920 }} 1920w
+          "
+          sizes="100vw"
+          alt="{{ section.settings.hero_image.alt | default: 'Hero background' }}"
+          style="width: 100%; height: 100%; object-fit: cover; object-position: {{ section.settings.image_position }};"
+        >
+      </div>
+    {%- else -%}
+      <div
+        class="signature-hero__placeholder"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #E8E0D8;"
+      ></div>
+    {%- endif -%}
+
+    {%- comment %} Overlay (z-index: 2) {%- endcomment %}
+    <div
+      class="signature-hero__overlay"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; background: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity | times: 0.01 }};"
+    ></div>
+
+    {%- comment %} Content Wrapper (z-index: 3) {%- endcomment %}
+    <div
+      class="signature-hero__content"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: {{ section.settings.content_alignment }}; align-items: center; text-align: {{ section.settings.text_alignment }}; padding: 0 24px;"
+    >
+      <div style="max-width: {{ section.settings.content_max_width }}px; width: 100%;">
+        {%- if section.settings.eyebrow != blank -%}
+          <div
+            class="signature-hero__eyebrow"
+            style="font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; font-weight: 500; color: {{ section.settings.eyebrow_color }};"
+          >
+            {{ section.settings.eyebrow }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h1
+            class="signature-hero__heading"
+            style="font-size: {{ section.settings.heading_size }}px; font-weight: {{ section.settings.heading_weight }}; line-height: 1.2; margin-bottom: 16px; color: {{ section.settings.heading_color }}; font-family: 'Cormorant';"
+          >
+            {{ section.settings.heading }}
+          </h1>
+        {%- endif -%}
+
+        {%- if section.settings.subtext != blank -%}
+          <div
+            class="signature-hero__subtext"
+            style="font-size: {{ section.settings.subtext_size }}px; line-height: 1.4; margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto; color: {{ section.settings.subtext_color }};"
+          >
+            {{ section.settings.subtext }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.fee_text != blank -%}
+          <div
+            class="signature-hero__fee"
+            style="font-size: 16px; font-weight: 500; margin-bottom: 32px; color: {{ section.settings.fee_color }};"
+          >
+            {{ section.settings.fee_text }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_text != blank and section.settings.button_link != blank -%}
+          <a
+            href="{{ section.settings.button_link }}"
+            class="signature-hero__button"
+            style="display: inline-block; background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }}; padding: 14px 32px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: opacity 0.2s;"
+          >
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 768px) {
+      .signature-hero {
+        height: {{ section.settings.mobile_height }}px !important;
+      }
+      .signature-hero__heading {
+        font-size: {{ section.settings.heading_size_mobile }}px !important;
+      }
+      .signature-hero__subtext {
+        font-size: {{ section.settings.subtext_size_mobile }}px !important;
+      }
+      .signature-hero__content {
+        padding: 0 16px !important;
+      }
+      .signature-hero__button {
+        padding: 12px 24px !important;
+        font-size: 14px !important;
+      }
+    }
+    .signature-hero__button:hover {
+      opacity: 0.85;
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Signature Hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_hero",
+      "label": "Enable hero section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Background & Overlay"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image",
+      "info": "Recommended width: 1920px, height: 520px for desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "The Signature Nursery Experience"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main heading (H1)",
+      "default": "Your baby's nursery, designed from first conversation to final detail."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext / description",
+      "default": "Our most comprehensive design service — a complete, designer-led process from blank room to finished space."
+    },
+    {
+      "type": "text",
+      "id": "fee_text",
+      "label": "Fee text",
+      "default": "£2,500 design fee  ·  International clients do not pay VAT"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Book Your Complimentary Nursery Vision Session"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Confirm booking page URL with Toks before going live"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "fee_color",
+      "label": "Fee text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Styling"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop height (px)",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "default": 520,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile height (px)",
+      "min": 400,
+      "max": 700,
+      "step": 10,
+      "default": 520,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content max width (px)",
+      "min": 400,
+      "max": 1200,
+      "step": 20,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content vertical alignment",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size (px)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "min": 300,
+      "max": 900,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "subtext_size",
+      "label": "Subtext font size (px)",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading font size (px) - mobile",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtext_size_mobile",
+      "label": "Subtext font size (px) - mobile",
+      "min": 12,
+      "max": 24,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Signature Hero"
+    }
+  ]
+}
+{% endschema %}

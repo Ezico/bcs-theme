@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "event_form_tWKK7e": {
+      "type": "event-form",
+      "blocks": {
+        "custom_text_Q9zMtB": {
+          "type": "custom_text",
+          "disabled": true,
+          "settings": {
+            "field_label": "Additional information",
+            "required": false
+          }
+        },
+        "custom_text_RcgLh3": {
+          "type": "custom_text",
+          "settings": {
+            "field_label": "First Name",
+            "required": true
+          }
+        },
+        "custom_text_8DF6rf": {
+          "type": "custom_text",
+          "settings": {
+            "field_label": "Last Name",
+            "required": true
+          }
+        },
+        "custom_tel_LTxaQn": {
+          "type": "custom_tel",
+          "settings": {
+            "field_label": "Phone",
+            "required": true
+          }
+        },
+        "custom_email_zJbyae": {
+          "type": "custom_email",
+          "settings": {
+            "field_label": "Email",
+            "required": true
+          }
+        },
+        "custom_text_P8Gtje": {
+          "type": "custom_text",
+          "settings": {
+            "field_label": "Any Allergies?",
+            "required": false
+          }
+        },
+        "custom_select_XWVYtN": {
+          "type": "custom_select",
+          "settings": {
+            "field_label": "How did you find out about this event?",
+            "options": "Email, In-store, Word of mouth, Social Media, Online",
+            "required": true
+          }
+        },
+        "custom_checkbox_ChYwed": {
+          "type": "custom_checkbox",
+          "settings": {
+            "field_label": "By submitting your details, you agree to be contacted regarding this event and to receive occasional updates from The Baby Cot Shop. You may unsubscribe at any time.",
+            "required": true
+          }
+        }
+      },
+      "block_order": [
+        "custom_text_Q9zMtB",
+        "custom_text_RcgLh3",
+        "custom_text_8DF6rf",
+        "custom_tel_LTxaQn",
+        "custom_email_zJbyae",
+        "custom_text_P8Gtje",
+        "custom_select_XWVYtN",
+        "custom_checkbox_ChYwed"
+      ],
+      "name": "Event Form (AJAX)",
+      "settings": {
+        "enable_section": true,
+        "event_title": "An Evening with ESB Consulting and The Baby Cot Shop",
+        "event_description": "<p>You are warmly welcome to this private evening at our Chelsea boutique, an intimate gathering for expectant and new parents facing one of the most personal decisions of early family life.<br/><br/>In conversation with ESB Consulting, a trusted specialist in pregnancy and the early years, the evening will centre on finding the right maternity nurse or nanny for your home. Guidance will be led by a Norland-trained family consultant whose counsel is entirely independent of agencies, offering a clear and independent perspective on your options and the confidence to make the right choice for your family.<br/><br/>The conversation will explore the different forms of support available, where to find reputable and trusted candidates, and how to approach the selection and hiring process with care — whether through an agency or an independent search.<br/><br/>The gathering is intentionally small, allowing space for open conversation, unhurried questions, and personalised guidance.<br/><br/><strong>Date:</strong> July 2026<br/><br/><strong>Location:</strong> The Baby Cot Shop · 408 King's Road · Chelsea · London · SW10 0LJ<br/><br/>To register your interest, please complete the form below.<br/></p>",
+        "event_image": "shopify://shop_images/new-parents-evening-chelsea.png",
+        "button_text": "Register Your Interest",
+        "container_max_width": 1200,
+        "gap": 48,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#ffffff",
+        "title_color": "#1a1a1a",
+        "description_color": "#333333",
+        "title_size": 32,
+        "title_weight": 600,
+        "description_size": 16,
+        "image_border_radius": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "event_form_tWKK7e"
+  ]
+}

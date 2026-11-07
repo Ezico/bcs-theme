@@ -1,0 +1,38 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-cs-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-cs { padding: 20px; border-top: 1px solid rgba(95, 72, 67, 0.12); }
+  .bcs-cs__row { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 12px; letter-spacing: 0.03em; }
+  .bcs-cs a { color: inherit; text-decoration: none; }
+  .bcs-cs a:hover { text-decoration: underline; }
+  @media screen and (min-width: 750px) {
+    .bcs-cs { padding: 18px 40px; }
+    .bcs-cs__row { flex-direction: row; justify-content: space-between; font-size: 11px; }
+  }
+</style>
+
+<section id="bcs-cs-{{ section.id }}" class="bcs-s bcs-cs">
+  <div class="bcs-cs__row">
+    {%- if section.settings.address != blank -%}<span>{{ section.settings.address }}</span>{%- endif -%}
+    {%- if section.settings.phone != blank -%}<a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' }}">{{ section.settings.phone }}</a>{%- endif -%}
+    {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Contact strip",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#faf6f2" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "address", "label": "Address", "default": "408 King's Road, Chelsea, London SW10 0LJ" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+44 (0)20 3371 7530" },
+    { "type": "text", "id": "email", "label": "Email", "default": "interiors@thebabycotshop.com" }
+  ],
+  "presets": [ { "name": "BCS Contact strip" } ]
+}
+{% endschema %}

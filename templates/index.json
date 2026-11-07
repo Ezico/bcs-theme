@@ -1,0 +1,202 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bcs_hero_N83AWw": {
+      "type": "bcs-hero",
+      "blocks": {
+        "slide_Lp4EX4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/nursery-sage-cot.jpg",
+            "eyebrow": "The Balmoral Collection",
+            "heading": "Heirlooms from the very first night",
+            "text": "A beautiful beginning, thoughtfully made for your little one.",
+            "button_1_label": "Shop cots",
+            "button_1_link": "",
+            "button_2_label": "Book a design consultation",
+            "button_2_label_mobile": "Book a consultation",
+            "button_2_link": ""
+          }
+        },
+        "slide_YgkYUc": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/mother-and-baby.jpg",
+            "eyebrow": "Made for your little one",
+            "heading": "A world of their own",
+            "text": "A beautiful beginning, thoughtfully made for your little one.",
+            "button_1_label": "Shop cots",
+            "button_1_link": "",
+            "button_2_label": "Book a design consultation",
+            "button_2_label_mobile": "Book a consultation",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_Lp4EX4",
+        "slide_YgkYUc"
+      ],
+      "name": "BCS Hero",
+      "settings": {
+        "height_desktop": 680,
+        "height_mobile": 640,
+        "autoplay": true,
+        "interval": 6,
+        "fade_duration": 1000,
+        "zoom": true,
+        "zoom_duration": 9,
+        "show_controls": true,
+        "aria_label": "Featured collections",
+        "tagline": "Crafted with care. Treasured for generations.",
+        "scroll_mobile": true,
+        "scroll_label": "Discover below ↓",
+        "color_text": "#ffffff",
+        "color_overlay": "#201c1a",
+        "overlay_opacity": 30
+      }
+    },
+    "bcs_statement_Xq4TqU": {
+      "type": "bcs-statement",
+      "name": "BCS Statement",
+      "settings": {
+        "image": "shopify://shop_images/monogram.png",
+        "image_width": 100,
+        "image_ratio": "1 / 1",
+        "image_shape": "square",
+        "image_gap": 28,
+        "eyebrow": "A very special beginning",
+        "text": "Handmade, personalised nursery furniture, crafted to be treasured and passed down through generations.",
+        "link_label": "Our story, your next chapter",
+        "link_url": "",
+        "max_width": 24,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "color_bg": "",
+        "color_text": ""
+      }
+    },
+    "bcs_category_tiles_XG3hc3": {
+      "type": "bcs-category-tiles",
+      "blocks": {
+        "tile_xMtJbg": {
+          "type": "tile",
+          "settings": {
+            "label": "Cots & Cot Beds",
+            "link": ""
+          }
+        },
+        "tile_w7kyQ3": {
+          "type": "tile",
+          "settings": {
+            "label": "Cribs",
+            "link": ""
+          }
+        },
+        "tile_x4cQDr": {
+          "type": "tile",
+          "settings": {
+            "label": "Moses Baskets",
+            "link": ""
+          }
+        },
+        "tile_ptetWF": {
+          "type": "tile",
+          "settings": {
+            "label": "Nursery Furniture",
+            "link": ""
+          }
+        },
+        "tile_NbnU7c": {
+          "type": "tile",
+          "settings": {
+            "label": "Bedding & Canopies",
+            "link": ""
+          }
+        },
+        "tile_HRATxx": {
+          "type": "tile",
+          "settings": {
+            "label": "Lighting",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_xMtJbg",
+        "tile_w7kyQ3",
+        "tile_x4cQDr",
+        "tile_ptetWF",
+        "tile_NbnU7c",
+        "tile_HRATxx"
+      ],
+      "name": "BCS Category tiles",
+      "settings": {
+        "eyebrow": "Their little world starts here",
+        "heading": "Made for every little moment",
+        "head_link_label": "Shop all nursery",
+        "head_link_url": "",
+        "cta": "Discover",
+        "columns": 3,
+        "ratio": "4 / 5",
+        "image_fit": "cover",
+        "color_tile": "#ffffff",
+        "radius": 12,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "color_bg": "#faf9f7"
+      }
+    },
+    "bcs_product_carousel_FAKMYg": {
+      "type": "bcs-product-carousel",
+      "name": "BCS Product carousel",
+      "settings": {
+        "eyebrow": "Loved for a lifetime",
+        "heading": "The Icons",
+        "collection": "luxury-baby-cots",
+        "limit": 8,
+        "per_view": 4,
+        "hover_image": true,
+        "link_label": "View all pieces",
+        "link_url": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "color_bg": ""
+      }
+    },
+    "bcs_banner_M8Wjrx": {
+      "type": "bcs-banner",
+      "name": "BCS Banner",
+      "settings": {
+        "image": "shopify://shop_images/mother-and-baby.jpg",
+        "image_side": "left",
+        "image_width": 50,
+        "height_desktop": 560,
+        "ratio_mobile": "375 / 422",
+        "eyebrow": "Interior design",
+        "heading": "Nurseries & children's rooms, designed with care",
+        "text": "Our in-house design team creates complete, personalised nurseries from first sketch to final touch.",
+        "button_label": "Book a design consultation",
+        "button_url": "",
+        "color_bg": "#f7edea",
+        "color_text": "#7a5b50",
+        "color_eyebrow": "#7a5b50"
+      }
+    }
+  },
+  "order": [
+    "bcs_hero_N83AWw",
+    "bcs_statement_Xq4TqU",
+    "bcs_category_tiles_XG3hc3",
+    "bcs_product_carousel_FAKMYg",
+    "bcs_banner_M8Wjrx"
+  ]
+}

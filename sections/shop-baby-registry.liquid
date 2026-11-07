@@ -1,0 +1,522 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+{%- liquid
+  assign sid = section.id
+  assign category_cards = section.blocks | where: 'type', 'category_card'
+  assign price_cards = section.blocks | where: 'type', 'price_card'
+  assign feature_icons = section.blocks | where: 'type', 'feature_icon'
+-%}
+
+<style>
+/* =========================================================
+   SHOP THE BABY REGISTRY — landing page section
+   Namespaced with #shopify-section-{{ sid }}
+   ========================================================= */
+#shopify-section-{{ sid }} {
+  --sr-cream:       {{ section.settings.color_cream | default: '#F7F3EC' }};
+  --sr-cream-deep:  {{ section.settings.color_cream_deep | default: '#F0E9DC' }};
+  --sr-white:       #FFFFFF;
+  --sr-ink:         {{ section.settings.color_ink | default: '#3B342C' }};
+  --sr-ink-soft:    {{ section.settings.color_ink_soft | default: '#6E655A' }};
+  --sr-taupe:       {{ section.settings.color_accent | default: '#A38B69' }};
+  --sr-taupe-dark:  {{ section.settings.color_accent_dark | default: '#8A7455' }};
+  --sr-line:        #E4DCCB;
+  --sr-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sr-font-sans:  'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --sr-container: 1240px;
+}
+
+#shopify-section-{{ sid }} .sr-wrap * { box-sizing: border-box; }
+#shopify-section-{{ sid }} .sr-wrap {
+  font-family: var(--sr-font-sans);
+  color: var(--sr-ink);
+  background: var(--sr-white);
+  -webkit-font-smoothing: antialiased;
+  font-weight: 300;
+  line-height: 1.6;
+}
+#shopify-section-{{ sid }} .sr-wrap img { max-width: 100%; display: block; }
+#shopify-section-{{ sid }} .sr-wrap a { color: inherit; text-decoration: none; }
+#shopify-section-{{ sid }} .sr-container { max-width: var(--sr-container); margin: 0 auto; padding: 0 40px; }
+
+/* ---------- Breadcrumb ---------- */
+#shopify-section-{{ sid }} .sr-breadcrumb {
+  font-size: 12px;
+  color: var(--sr-ink-soft);
+  padding: 22px 0 0;
+}
+#shopify-section-{{ sid }} .sr-breadcrumb a { color: var(--sr-ink-soft); }
+#shopify-section-{{ sid }} .sr-breadcrumb a:hover { color: var(--sr-ink); }
+#shopify-section-{{ sid }} .sr-breadcrumb .sr-sep { margin: 0 8px; color: var(--sr-line); }
+
+/* ---------- Hero ---------- */
+#shopify-section-{{ sid }} .sr-hero {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  background-color: var(--sr-cream);
+  {% if section.settings.hero_image != blank %}
+  background-image: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 35%, rgba(255,255,255,.15) 62%, rgba(255,255,255,0) 78%), url({{ section.settings.hero_image | image_url: width: 1920 | json }});
+  {% endif %}
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+#shopify-section-{{ sid }} .sr-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  padding: 60px 40px;
+  margin-left: max(40px, calc((100% - var(--sr-container)) / 2 + 40px));
+}
+
+#shopify-section-{{ sid }} .sr-hero-divider {
+  width: 60px;
+  height: 1px;
+  background: {{ section.settings.hero_text_color | default: '#3B342C' }};
+  opacity: .35;
+  margin: 0 0 24px;
+  position: relative;
+}
+#shopify-section-{{ sid }} .sr-hero-divider::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 5px;
+  background: var(--sr-taupe);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#shopify-section-{{ sid }} .sr-hero-copy p {
+  color: {{ section.settings.hero_text_color | default: '#3B342C' }};
+  opacity: .85;
+  font-size: 15px;
+  max-width: 380px;
+  margin: 0;
+}
+#shopify-section-{{ sid }} .sr-hero-copy p strong { font-weight: 500; opacity: 1; }
+
+@media (max-width: 900px) {
+  #shopify-section-{{ sid }} .sr-hero { min-height: 380px; }
+  #shopify-section-{{ sid }} .sr-hero-copy { margin-left: 0; padding: 40px 24px; max-width: 100%; }
+  #shopify-section-{{ sid }} .sr-hero-copy h1 { font-size: 34px; }
+}
+
+/* ---------- Generic section ---------- */
+#shopify-section-{{ sid }} .sr-section { padding: 80px 0; }
+#shopify-section-{{ sid }} .sr-section-title {
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sr-ink);
+  margin: 0 0 25px;
+}
+#shopify-section-{{ sid }} .sr-title-divider {
+  width: 40px; height: 1px; background: var(--sr-line);
+  margin: 0 auto 50px; position: relative;
+}
+#shopify-section-{{ sid }} .sr-title-divider::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 4px; height: 4px; background: var(--sr-taupe);
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+
+/* ---------- Card grids (category + price share styling) ---------- */
+#shopify-section-{{ sid }} .sr-card-grid {
+  display: grid;
+  gap: 26px;
+}
+#shopify-section-{{ sid }} .sr-card-grid.sr-cols-4 { grid-template-columns: repeat({{ category_cards.size | at_least: 1 | at_most: 4 }}, 1fr); }
+#shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 { grid-template-columns: repeat({{ price_cards.size | at_least: 1 | at_most: 3 }}, 1fr); }
+
+#shopify-section-{{ sid }} .sr-card { background: var(--sr-cream); display: flex; flex-direction: column; }
+#shopify-section-{{ sid }} .sr-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: linear-gradient(150deg,#EFE7D8,#DED1B7);
+  position: relative;
+  flex-shrink: 0;
+}
+#shopify-section-{{ sid }} .sr-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+#shopify-section-{{ sid }} .sr-card:hover .sr-card-image img { transform: scale(1.04); }
+#shopify-section-{{ sid }} .sr-card-body {
+  text-align: center;
+  padding: 26px 22px 30px;
+  background: var(--sr-cream);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+#shopify-section-{{ sid }} .sr-card-body h3 {
+    text-transform: none;
+    font-family: var(--sr-font-serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: #666;
+}
+#shopify-section-{{ sid }} .sr-card-body p {
+  font-size: 13.5px;
+  color: var(--sr-ink-soft);
+  margin: 0 0 18px;
+}
+#shopify-section-{{ sid }} .sr-card-btn {
+  display: inline-block;
+  background: var(--sr-taupe);
+  color: var(--sr-white);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  transition: background .25s ease;
+  margin-top: auto;
+}
+#shopify-section-{{ sid }} .sr-card-btn:hover { background: var(--sr-taupe-dark); }
+#shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 .sr-card-image { aspect-ratio: 4 / 3; }
+
+@media (max-width: 900px) {
+  #shopify-section-{{ sid }} .sr-card-grid.sr-cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  #shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 560px) {
+  #shopify-section-{{ sid }} .sr-card-grid.sr-cols-4,
+  #shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Feature strip ---------- */
+#shopify-section-{{ sid }} .sr-feature-strip {
+  background: var(--sr-cream);
+  padding: 46px 40px;
+  display: grid;
+  grid-template-columns: repeat({{ feature_icons.size | at_least: 1 }}, 1fr);
+}
+#shopify-section-{{ sid }} .sr-feature-item { text-align: center; padding: 0 20px; }
+#shopify-section-{{ sid }} .sr-feature-icon { width: 34px; height: 34px; margin: 0 auto 16px; stroke: var(--sr-taupe); fill: none; stroke-width: 1.1; }
+#shopify-section-{{ sid }} .sr-feature-item h4 { font-size: 14px; font-weight: 500; margin: 0 0 6px; }
+#shopify-section-{{ sid }} .sr-feature-item p { font-size: 12.5px; color: var(--sr-ink-soft); margin: 0; }
+
+@media (max-width: 780px) {
+  #shopify-section-{{ sid }} .sr-feature-strip { grid-template-columns: repeat(2, 1fr) !important; row-gap: 32px; }
+}
+@media (max-width: 480px) {
+  #shopify-section-{{ sid }} .sr-feature-strip { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Help / appointment banner ---------- */
+#shopify-section-{{ sid }} .sr-help {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  background-color: var(--sr-cream);
+  {% if section.settings.help_image != blank %}
+  background-image: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 35%, rgba(255,255,255,.15) 62%, rgba(255,255,255,0) 78%), url({{ section.settings.help_image | image_url: width: 1920 | json }});
+  {% endif %}
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+#shopify-section-{{ sid }} .sr-help-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  text-align: left;
+  padding: 50px 40px;
+  margin-left: max(40px, calc((100% - var(--sr-container)) / 2 + 40px));
+}
+#shopify-section-{{ sid }} .sr-help-copy h2 {
+  font-size: 23px; letter-spacing: .18em; text-transform: uppercase;
+  color: {{ section.settings.help_text_color | default: '#3B342C' }};
+  margin: 0 0 14px;
+}
+#shopify-section-{{ sid }} .sr-help-copy p {
+  font-size: 16px;
+  color: {{ section.settings.help_text_color | default: '#3B342C' }};
+  opacity: .85;
+  margin: 0 0 16px;
+}
+#shopify-section-{{ sid }} .sr-help-copy a.sr-text-link {
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--sr-taupe-dark);
+  border-bottom: 1px solid var(--sr-taupe-dark);
+  padding-bottom: 3px;
+}
+
+@media (max-width: 900px) {
+  #shopify-section-{{ sid }} .sr-help { min-height: 300px; }
+  #shopify-section-{{ sid }} .sr-help-copy { margin-left: 0; padding: 36px 24px; max-width: 100%; text-align: center; }
+}
+</style>
+
+<div class="sr-wrap">
+
+  {%- comment -%} ============ BREADCRUMB ============ {%- endcomment -%}
+  {% if section.settings.show_breadcrumb %}
+  <div class="sr-container">
+    <nav class="sr-breadcrumb">
+      <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | default: 'Home' }}</a>
+      {% if section.settings.breadcrumb_parent_label != blank %}
+        <span class="sr-sep">/</span>
+        <a href="{{ section.settings.breadcrumb_parent_link | default: '#' }}">{{ section.settings.breadcrumb_parent_label }}</a>
+      {% endif %}
+      {% if section.settings.breadcrumb_current != blank %}
+        <span class="sr-sep">/</span>
+        <span>{{ section.settings.breadcrumb_current }}</span>
+      {% endif %}
+    </nav>
+  </div>
+  {% endif %}
+<style>
+    h1.slider_action {
+    color: var(--black-black-text, #000);
+    font-size: 48px;
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    margin-top: 110px;
+}
+</style>
+  {%- comment -%} ============ HERO ============ {%- endcomment -%}
+  <section class="sr-hero">
+    <div class="sr-hero-copy">
+      {% if section.settings.hero_heading != blank %}<h1 class="slider_action">{{ section.settings.hero_heading }}</h1>{% endif %}
+      <div class="sr-hero-divider"></div>
+      {% if section.settings.hero_text != blank %}<p>{{ section.settings.hero_text }}</p>{% endif %}
+    </div>
+  </section>
+
+  {%- comment -%} ============ SHOP BY CATEGORY ============ {%- endcomment -%}
+  {% if category_cards.size > 0 %}
+  <section class="sr-section">
+    <div class="sr-container">
+      {% if section.settings.category_heading != blank %}
+        <h2 class="sr-section-title">{{ section.settings.category_heading }}</h2>
+      {% endif %}
+      <div class="sr-title-divider"></div>
+      <div class="sr-card-grid sr-cols-4">
+        {% for block in category_cards %}
+          {%- liquid
+            assign card_url = '#'
+            if block.settings.collection != blank
+              assign card_url = block.settings.collection.url
+            elsif block.settings.link_url != blank
+              assign card_url = block.settings.link_url
+            endif
+          -%}
+          <div class="sr-card" {{ block.shopify_attributes }}>
+            <a href="{{ card_url }}" class="sr-card-image">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+              {% elsif block.settings.collection != blank and block.settings.collection.image != blank %}
+                {{ block.settings.collection.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+              {% endif %}
+            </a>
+            <div class="sr-card-body">
+              {% if block.settings.heading != blank %}<h3>{{ block.settings.heading }}</h3>{% endif %}
+              {% if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif %}
+              {% if block.settings.button_label != blank %}
+                <a href="{{ card_url }}" class="sr-card-btn">{{ block.settings.button_label }}</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {%- comment -%} ============ SHOP BY PRICE ============ {%- endcomment -%}
+  {% if price_cards.size > 0 %}
+  <section class="sr-section" style="padding-top:0;">
+    <div class="sr-container">
+      {% if section.settings.price_heading != blank %}
+        <h2 class="sr-section-title">{{ section.settings.price_heading }}</h2>
+      {% endif %}
+      <div class="sr-title-divider"></div>
+      <div class="sr-card-grid sr-cols-3">
+        {% for block in price_cards %}
+          {%- liquid
+            assign card_url = '#'
+            if block.settings.collection != blank
+              assign card_url = block.settings.collection.url
+            elsif block.settings.link_url != blank
+              assign card_url = block.settings.link_url
+            endif
+          -%}
+          <div class="sr-card" {{ block.shopify_attributes }}>
+            <a href="{{ card_url }}" class="sr-card-image">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+              {% elsif block.settings.collection != blank and block.settings.collection.image != blank %}
+                {{ block.settings.collection.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+              {% endif %}
+            </a>
+            <div class="sr-card-body">
+              {% if block.settings.heading != blank %}<h3>{{ block.settings.heading }}</h3>{% endif %}
+              {% if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif %}
+              {% if block.settings.button_label != blank %}
+                <a href="{{ card_url }}" class="sr-card-btn">{{ block.settings.button_label }}</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {%- comment -%} ============ FEATURE STRIP ============ {%- endcomment -%}
+  {% if feature_icons.size > 0 %}
+  <section class="sr-section" style="padding-top:0;">
+    <div class="sr-container">
+      <div class="sr-feature-strip">
+        {% for block in feature_icons %}
+          <div class="sr-feature-item" {{ block.shopify_attributes }}>
+            {% case block.settings.icon %}
+              {% when 'heart' %}
+                <svg class="sr-feature-icon" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2 4 6 4c2.3 0 3.9 1.3 6 4 2.1-2.7 3.7-4 6-4 4 0 5.6 4.1 4 7.7C19.5 16.4 12 21 12 21Z"/></svg>
+              {% when 'people' %}
+                <svg class="sr-feature-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="5" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M2 21v-1a3.5 3.5 0 0 1 3-3.46M22 21v-1a3.5 3.5 0 0 0-3-3.46"/></svg>
+              {% when 'truck' %}
+                <svg class="sr-feature-icon" viewBox="0 0 24 24"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.7"/><circle cx="17.5" cy="19" r="1.7"/></svg>
+              {% else %}
+                <svg class="sr-feature-icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18"/><path d="M12 8v13"/><path d="M12 8c-1.5-4-6-4-6-1s3 1 6 1Z"/><path d="M12 8c1.5-4 6-4 6-1s-3 1-6 1Z"/></svg>
+            {% endcase %}
+            {% if block.settings.heading != blank %}<h4>{{ block.settings.heading }}</h4>{% endif %}
+            {% if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {%- comment -%} ============ NEED HELP CHOOSING ============ {%- endcomment -%}
+  {% if section.settings.help_heading != blank %}
+  <section class="sr-help">
+    <div class="sr-help-copy">
+      <h2>{{ section.settings.help_heading }}</h2>
+      {% if section.settings.help_text != blank %}<p>{{ section.settings.help_text }}</p>{% endif %}
+      {% if section.settings.help_link_label != blank %}
+        <a href="{{ section.settings.help_link_url | default: '#' }}" class="sr-text-link">{{ section.settings.help_link_label }} →</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Shop Baby Registry",
+  "settings": [
+    { "type": "header", "content": "Breadcrumb" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "breadcrumb_home", "label": "Home label", "default": "Home" },
+    { "type": "text", "id": "breadcrumb_parent_label", "label": "Parent label", "default": "Baby Registry" },
+    { "type": "url", "id": "breadcrumb_parent_link", "label": "Parent link" },
+    { "type": "text", "id": "breadcrumb_current", "label": "Current page label", "default": "Shop the Baby Registry" },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "hero_heading", "label": "Heading", "default": "Shop the Baby Registry" },
+    { "type": "textarea", "id": "hero_text", "label": "Text", "default": "Choose furniture, bedding, décor and gifts to add to your Baby Registry." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background image" },
+    { "type": "color", "id": "hero_text_color", "label": "Hero text color", "default": "#3B342C", "info": "Use a dark color on light images, or white (#FFFFFF) on dark/busy images." },
+
+    { "type": "header", "content": "Shop by category" },
+    { "type": "text", "id": "category_heading", "label": "Heading", "default": "Shop By Category" },
+
+    { "type": "header", "content": "Shop by price" },
+    { "type": "text", "id": "price_heading", "label": "Heading", "default": "Shop By Price" },
+
+    { "type": "header", "content": "Need help choosing" },
+    { "type": "text", "id": "help_heading", "label": "Heading", "default": "Need Help Choosing?" },
+    { "type": "textarea", "id": "help_text", "label": "Text", "default": "Book a complimentary Baby Registry appointment with our design team." },
+    { "type": "text", "id": "help_link_label", "label": "Link label", "default": "Book An Appointment" },
+    { "type": "url", "id": "help_link_url", "label": "Link URL" },
+    { "type": "image_picker", "id": "help_image", "label": "Background image" },
+    { "type": "color", "id": "help_text_color", "label": "Text color", "default": "#3B342C", "info": "Use a dark color on light images, or white (#FFFFFF) on dark/busy images." },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "color_cream", "label": "Cream background", "default": "#F7F3EC" },
+    { "type": "color", "id": "color_cream_deep", "label": "Cream deep", "default": "#F0E9DC" },
+    { "type": "color", "id": "color_ink", "label": "Text (dark)", "default": "#3B342C" },
+    { "type": "color", "id": "color_ink_soft", "label": "Text (soft)", "default": "#6E655A" },
+    { "type": "color", "id": "color_accent", "label": "Accent (buttons)", "default": "#A38B69" },
+    { "type": "color", "id": "color_accent_dark", "label": "Accent hover", "default": "#8A7455" }
+  ],
+  "blocks": [
+    {
+      "type": "category_card",
+      "name": "Category card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Card links here and can auto-use the collection image if no image is set below." },
+        { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
+        { "type": "url", "id": "link_url", "label": "Custom link (used only if no collection is selected)" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Nursery Furniture" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Cots, cribs, changing furniture and nursing chairs." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Nursery Furniture" }
+      ]
+    },
+    {
+      "type": "price_card",
+      "name": "Price card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Card links here and can auto-use the collection image if no image is set below." },
+        { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
+        { "type": "url", "id": "link_url", "label": "Custom link (used only if no collection is selected)" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Gifts Under £250" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Thoughtful pieces they'll love." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Under £250" }
+      ]
+    },
+    {
+      "type": "feature_icon",
+      "name": "Feature icon",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gift", "options": [
+          { "value": "gift", "label": "Gift" },
+          { "value": "heart", "label": "Heart" },
+          { "value": "people", "label": "People" },
+          { "value": "truck", "label": "Truck" }
+        ]},
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Curated for You" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "A considered edit of our most loved pieces." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Baby Registry",
+      "blocks": [
+        { "type": "category_card", "settings": { "heading": "Nursery Furniture", "text": "Cots, cribs, changing furniture and nursing chairs.", "button_label": "Shop Nursery Furniture" } },
+        { "type": "category_card", "settings": { "heading": "Bedding & Textiles", "text": "Bedding, blankets, cushions and nursery textiles.", "button_label": "Shop Bedding" } },
+        { "type": "category_card", "settings": { "heading": "Décor & Accessories", "text": "Lighting, artwork, rugs and finishing pieces.", "button_label": "Shop Décor" } },
+        { "type": "category_card", "settings": { "heading": "Gifts for Baby", "text": "Keepsakes, toys and smaller gifts for family and friends.", "button_label": "Shop Gifts" } },
+
+        { "type": "price_card", "settings": { "heading": "Gifts Under £250", "text": "Thoughtful pieces they'll love.", "button_label": "Shop Under £250" } },
+        { "type": "price_card", "settings": { "heading": "Gifts Under £500", "text": "Beautiful gifts for every nursery.", "button_label": "Shop Under £500" } },
+        { "type": "price_card", "settings": { "heading": "Signature Gifts", "text": "Timeless pieces to be treasured.", "button_label": "Shop Signature Gifts" } },
+
+        { "type": "feature_icon", "settings": { "icon": "gift", "heading": "Curated for You", "text": "A considered edit of our most loved pieces." } },
+        { "type": "feature_icon", "settings": { "icon": "heart", "heading": "Add with Ease", "text": "Add gifts to your registry as you shop." } },
+        { "type": "feature_icon", "settings": { "icon": "people", "heading": "Share with Loved Ones", "text": "Share your registry and let them choose." } },
+        { "type": "feature_icon", "settings": { "icon": "truck", "heading": "Worldwide Delivery", "text": "Beautifully packed and delivered with care." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,540 @@
+{% comment %}
+  Event Registration Form – Fully dynamic, AJAX submission
+  Shows success/error messages on the same page.
+  Clears all fields on successful submission.
+{% endcomment %}
+
+{% if section.settings.enable_section %}
+  <div class="event-form section-{{ section.id }}">
+    <div class="event-form__container">
+      {% if section.settings.event_image %}
+        <div class="event-form__image">
+          <img
+            src="{{ section.settings.event_image | image_url: width: 800 }}"
+            srcset="
+              {{ section.settings.event_image | image_url: width: 400 }} 400w,
+              {{ section.settings.event_image | image_url: width: 800 }} 800w
+            "
+            sizes="(max-width: 768px) 100vw, 50vw"
+            alt="{{ section.settings.event_title | escape }}"
+            loading="lazy"
+          >
+        </div>
+      {% endif %}
+
+      <div class="event-form__content">
+        <h2 class="event-form__title">{{ section.settings.event_title }}</h2>
+        {% if section.settings.event_description %}
+          <div class="event-form__description rte">
+            {{ section.settings.event_description }}
+          </div>
+        {% endif %}
+
+        {% comment %} Message container for AJAX response {% endcomment %}
+        <div id="form-message-{{ section.id }}" class="event-form__message" style="display: none;"></div>
+
+        {% form 'contact', return_to: '/pages/form-submitted' %}
+          <input type="hidden" name="contact[from]" value="{{ section.settings.event_title }}">
+          {{ form.errors | default_errors }}
+          {% comment %} <input type="hidden" name="contact[form]" value="{{ section.settings.event_title }}"> {% endcomment %}
+          {% comment %} <input type="hidden" name="return_to" value=""> {% endcomment %}
+
+          <div class="event-form__fields">
+            {% for block in section.blocks %}
+              {% assign field_label = block.settings.field_label %}
+              {% assign required = block.settings.required %}
+              {% assign req_attr = '' %}
+              {% if required %}{% assign req_attr = 'required' %}{% endif %}
+
+              {% if field_label == 'First Name' %}
+                <div class="event-form__row">
+                  <input
+                    type="text"
+                    name="contact[first_name]"
+                    placeholder="First Name"
+                    class="event-form__input"
+                    {{ req_attr }}
+                  >
+                </div>
+              {% elsif field_label == 'Last Name' %}
+                <div class="event-form__row">
+                  <input
+                    type="text"
+                    name="contact[last_name]"
+                    placeholder="Last Name"
+                    class="event-form__input"
+                    {{ req_attr }}
+                  >
+                </div>
+              {% elsif field_label == 'Email' or field_label == 'Email Address' or field_label == 'Email address' %}
+                <div class="event-form__row">
+                  <input
+                    type="email"
+                    id="email"
+                    name="contact[email]"
+                    placeholder="Email Address"
+                    class="event-form__input"
+                    {{ req_attr }}
+                  >
+                </div>
+              {% elsif field_label == 'Phone' or field_label == 'Phone Number' or field_label == 'Phone Number' %}
+                <div class="event-form__row">
+                  <input
+                    type="tel"
+                    name="contact[phone]"
+                    placeholder="Phone Number"
+                    class="event-form__input"
+                    {{ req_attr }}
+                  >
+                </div>
+              {% else %}
+                {% case block.type %}
+                  {% when 'custom_text' %}
+                    <div class="event-form__row">
+                      <input
+                        type="text"
+                        name="contact[{{ field_label }}]"
+                        placeholder="{{ field_label }}"
+                        class="event-form__input"
+                        {{ req_attr }}
+                      >
+                    </div>
+                  {% when 'custom_email' %}
+                    <div class="event-form__row">
+                      <input
+                        type="email"
+                        name="contact[{{ field_label }}]"
+                        placeholder="{{ field_label }}"
+                        class="event-form__input"
+                        {{ req_attr }}
+                      >
+                    </div>
+                  {% when 'custom_tel' %}
+                    <div class="event-form__row">
+                      <input
+                        type="tel"
+                        name="contact[{{ field_label }}]"
+                        placeholder="{{ field_label }}"
+                        class="event-form__input"
+                        {{ req_attr }}
+                      >
+                    </div>
+                  {% when 'custom_number' %}
+                    <div class="event-form__row">
+                      <input
+                        type="number"
+                        name="contact[{{ field_label }}]"
+                        placeholder="{{ field_label }}"
+                        class="event-form__input"
+                        {{ req_attr }}
+                      >
+                    </div>
+                  {% when 'custom_textarea' %}
+
+                  {% when 'custom_textarea' %}
+                    <div class="event-form__row event-form__row--full">
+                      <textarea
+                        name="contact[{{ field_label }}]"
+                        rows="3"
+                        placeholder="{{ field_label }}"
+                        class="event-form__textarea"
+                        {{ req_attr -}}
+                      ></textarea>
+                    </div>
+                  {% when 'custom_select' %}
+                    <div class="event-form__row event-form__row--full">
+                      <select
+                        name="contact[{{ field_label }}]"
+                        class="event-form__select"
+                        {{ req_attr }}
+                      >
+                        <option disabled selected>{{ field_label }}</option>
+                        {% assign options = block.settings.options | split: ',' %}
+                        {% for option in options %}
+                          <option value="{{ option | strip }}">{{ option | strip }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  {% when 'custom_checkbox' %}
+                    <div class="event-form__row event-form__row--full">
+                      <label class="event-form__checkbox-label">
+                        <input
+                          type="checkbox"
+                          name="contact[{{ field_label }}]"
+                          value="Yes"
+                          {{ req_attr }}
+                        >
+                        {{ field_label }}
+                      </label>
+                    </div>
+                {% endcase %}
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="event-form__submit">
+            <button type="submit" class="button button--primary">{{ section.settings.button_text }}</button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      background: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .event-form__container {
+      max-width: {{ section.settings.container_max_width }}px;
+      margin: 0 auto;
+      display: flex;
+      gap: {{ section.settings.gap }}px;
+      align-items: center;
+      padding: 0 24px;
+    }
+    .event-form__image {
+      flex: 1;
+    }
+    .event-form__image img {
+      width: 100%;
+      height: auto;
+      border-radius: {{ section.settings.image_border_radius }}px;
+    }
+    .event-form__content {
+      flex: 1;
+    }
+    .event-form__title {
+      font-size: {{ section.settings.title_size }}px;
+      font-weight: {{ section.settings.title_weight }};
+      margin-bottom: 16px;
+      color: {{ section.settings.title_color }};
+    }
+    .event-form__description {
+      font-size: {{ section.settings.description_size }}px;
+      margin-bottom: 24px;
+      color: {{ section.settings.description_color }};
+    }
+    .event-form__fields {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .event-form__row {
+      display: flex;
+      flex-direction: column;
+    }
+    .event-form__row--full {
+      grid-column: span 2;
+    }
+    .event-form__input,
+    .event-form__select,
+    .event-form__textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      color:#757575;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    /* Fix dropdown background on mobile */
+    .event-form__select {
+      background-color: white;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 14px;
+    }
+    .event-form__textarea {
+      resize: vertical;
+    }
+    .event-form__checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color:#757575;
+      width: fit-content;
+    }
+    .event-form__submit {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .event-form__message {
+      margin-bottom: 20px;
+      padding: 12px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .event-form__message.success {
+      background: #e6f4ea;
+      color: #1e7e34;
+      border: 1px solid #c3e6cb;
+    }
+    .event-form__message.error {
+      background: #fce4e4;
+      color: #c00;
+      border: 1px solid #f5c6cb;
+    }
+    @media (max-width: 768px) {
+      .event-form__container {
+        flex-direction: column;
+        gap: 32px;
+      }
+      .event-form__fields {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .event-form__row--full {
+        grid-column: span 1;
+      }
+      .event-form__checkbox-label {
+        font-size: 16px;
+        gap: 12px;
+      }
+      .event-form__checkbox-label input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        cursor: pointer;
+        margin: 0;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Event Form ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Event Details"
+    },
+    {
+      "type": "text",
+      "id": "event_title",
+      "label": "Event title",
+      "default": "Parenting Event Registration"
+    },
+    {
+      "type": "richtext",
+      "id": "event_description",
+      "label": "Event description",
+      "default": "<p>Join us for an afternoon of expert advice and community.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "event_image",
+      "label": "Event image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Submit button text",
+      "default": "Register"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Colors"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 800,
+      "max": 1400,
+      "step": 20,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between image and form (px)",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size (px)",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_weight",
+      "label": "Title font weight",
+      "min": 400,
+      "max": 800,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description font size (px)",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image border radius (px)",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_text",
+      "name": "Text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "field_label",
+          "label": "Field label / placeholder",
+          "default": "Additional information"
+        },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_email",
+      "name": "Email field",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Field label / placeholder", "default": "Email address" },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_tel",
+      "name": "Phone field",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Field label / placeholder", "default": "Phone number" },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_number",
+      "name": "Number field",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Field label / placeholder", "default": "Number of guests" },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_textarea",
+      "name": "Textarea",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Field label / placeholder", "default": "Additional comments" },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_select",
+      "name": "Dropdown",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Field label", "default": "Select an option" },
+        {
+          "type": "textarea",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "Option 1, Option 2, Option 3"
+        },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    },
+    {
+      "type": "custom_checkbox",
+      "name": "Checkbox",
+      "settings": [
+        { "type": "text", "id": "field_label", "label": "Checkbox label", "default": "I agree to the terms" },
+        { "type": "checkbox", "id": "required", "label": "Required field", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Event Form (AJAX)",
+      "blocks": [
+        { "type": "custom_text", "settings": { "field_label": "First Name", "required": true } },
+        { "type": "custom_text", "settings": { "field_label": "Last Name", "required": true } },
+        { "type": "custom_tel", "settings": { "field_label": "Phone", "required": true } },
+        { "type": "custom_email", "settings": { "field_label": "Email", "required": true } },
+        { "type": "custom_text", "settings": { "field_label": "Any Allergies?", "required": false } },
+        {
+          "type": "custom_select",
+          "settings": {
+            "field_label": "How did you find out about this event?",
+            "options": "Email, In-store, Word of mouth, Social Media, Online",
+            "required": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

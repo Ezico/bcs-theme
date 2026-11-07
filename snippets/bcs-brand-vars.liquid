@@ -1,0 +1,24 @@
+{%- comment -%}
+  BCS brand head snippet: loads the brand fonts and sets the brand colour variables.
+  Render once in layout/theme.liquid inside <head>, AFTER bcs-global.css is linked:
+    {% render 'bcs-brand-vars' %}
+  Colours are editable in Theme settings > BCS brand (fall back to the guide values).
+{%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nunito:wght@300;400;600&display=swap">
+<style>
+  :root {
+    --bcs-slate: {{ settings.bcs_slate | default: '#666666' }};
+    --bcs-beige: {{ settings.bcs_beige | default: '#F3EFEA' }};
+    --bcs-taupe: {{ settings.bcs_taupe | default: '#C0B6AB' }};
+    --bcs-rose: {{ settings.bcs_rose | default: '#BDA399' }};
+    --bcs-white: {{ settings.bcs_white | default: '#FFFFFF' }};
+
+    /* Point Dawn's own font variables at the brand fonts so every Dawn component follows */
+    --font-body-family: "Avenir Next", Avenir, "Nunito", "Nunito Sans", system-ui, sans-serif;
+    --font-heading-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-body-weight: 300;
+    --font-heading-weight: 300;
+  }
+</style>

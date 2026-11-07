@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_2_png.png",
+        "BannerM": "shopify://shop_images/Baby_Toddler_Gift_Decor_Collections_Heroes_2_png.png",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "heading_46z9T4": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/LILU_2023_6736.jpg",
+            "title": "",
+            "link": "shopify://collections/luxury-childrens-beds",
+            "text": "Shop Children's Beds"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/childrens-bed-linen.png",
+            "title": "",
+            "link": "shopify://collections/luxury-bed-linens-for-children",
+            "text": "Shop Children's Bed linen"
+          }
+        },
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Chest-of-drawers.png",
+            "title": "",
+            "link": "shopify://collections/chest-of-drawers",
+            "text": "Shop Chest of Drawers"
+          }
+        },
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Childrens-bookcases.png",
+            "title": "",
+            "link": "shopify://collections/bookcases-and-shelving",
+            "text": "Shop Children's Shelving"
+          }
+        },
+        "heading_XPCj79": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/henley-daybed-2.png",
+            "title": "",
+            "link": "shopify://collections/sofa-beds-and-daybeds",
+            "text": "Shop Sofa Beds & Daybeds"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/fun-tables-for-children.png",
+            "title": "",
+            "link": "shopify://collections/tables-and-chair",
+            "text": "Shop Children's Tables & Chairs"
+          }
+        },
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/luxury-childrens-wardrobes-london.png",
+            "title": "",
+            "link": "shopify://collections/wardrobes-and-armoires",
+            "text": "Shop Children's Wardrobes"
+          }
+        }
+      },
+      "block_order": [
+        "heading_46z9T4",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "heading_XPCj79",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "1a886574-7038-49c8-b157-67988b69421c"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "luxury-childrens-beds",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "Designing your child’s bedroom is an exciting opportunity to blend imagination and comfort. Start with a bed that sets the foundation—whether it’s a luxury children’s bed or a convertible bed that grows with them. Upholstered beds bring both style and comfort to the space, creating a cosy atmosphere.Think about how your child will use the room. Is it for quiet relaxation or a playful retreat? Tailor the design to their needs, adding personal touches like rugs, lamps, or art prints. With thoughtful choices, you can create a luxury children’s bedroom that feels safe, inspiring, and uniquely theirs.",
+        "embed": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/SUr919w9P0k?si=z5LtbD0hP-XY80cw\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

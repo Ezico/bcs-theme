@@ -1,0 +1,156 @@
+# Shopify ecommerce platform
+# Updated with crawl waste fixes per SEO brief May 2025
+# Fixed: broken User-agent: * group (Aug 2026) - value was split from directive,
+# meaning the disallow rules below were never actually applying to Googlebot
+User-agent: *
+Allow: /
+# Block tag-filtered blog archive URLs (primary source of crawl waste)
+Disallow: /blogs/*/tagged/
+Disallow: /*/tagged/
+# Block internal search results
+Disallow: /search
+# Block ALL query string / parameter URLs (crawl waste)
+Disallow: /*?*
+# Block collection filter/sort parameter URLs
+Disallow: /collections/*?*
+# Block Shopify app-generated pages
+Disallow: /apps/
+
+# Existing disallows (preserved)
+Disallow: /blogs/nursery-blog.atom
+Disallow: /blogs/nursery-blog.rss
+Disallow: /a/downloads/-/*
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /60351905997/checkouts
+Disallow: /60351905997/orders
+Disallow: /carts
+Disallow: /account
+Disallow: /*?*oseid=*
+Disallow: /*preview_theme_id*
+Disallow: /*preview_script_id*
+Disallow: /policies/
+Disallow: /*/policies/
+Disallow: /*/*?*ls=*&ls=*
+Disallow: /*/*?*ls%3D*%3Fls%3D*
+Disallow: /*/*?*ls%3d*%3fls%3d*
+Disallow: /apple-app-site-association
+Disallow: /.well-known/shopify/monorail
+Disallow: /cdn/wpm/*.js
+Disallow: /recommendations/products
+Disallow: /*/recommendations/products
+
+Sitemap: https://www.thebabycotshop.com/sitemap.xml
+
+# adsbot-google
+User-agent: adsbot-google
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /carts
+Disallow: /orders
+Disallow: /60351905997/checkouts
+Disallow: /60351905997/orders
+Disallow: /*?*oseid=*
+Disallow: /*preview_theme_id*
+Disallow: /*preview_script_id*
+Disallow: /cdn/wpm/*.js
+
+# Nutch
+User-agent: Nutch
+Disallow: /
+
+# AhrefsBot
+User-agent: AhrefsBot
+Crawl-delay: 10
+Disallow: /a/downloads/-/*
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /60351905997/checkouts
+Disallow: /60351905997/orders
+Disallow: /carts
+Disallow: /account
+Disallow: /*?*oseid=*
+Disallow: /*preview_theme_id*
+Disallow: /*preview_script_id*
+Disallow: /policies/
+Disallow: /*/policies/
+Disallow: /*/*?*ls=*&ls=*
+Disallow: /*/*?*ls%3D*%3Fls%3D*
+Disallow: /*/*?*ls%3d*%3fls%3d*
+Disallow: /search
+Disallow: /apple-app-site-association
+Disallow: /.well-known/shopify/monorail
+Disallow: /cdn/wpm/*.js
+
+Sitemap: https://www.thebabycotshop.com/sitemap.xml
+
+# AhrefsSiteAudit
+User-agent: AhrefsSiteAudit
+Crawl-delay: 10
+Disallow: /a/downloads/-/*
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /60351905997/checkouts
+Disallow: /60351905997/orders
+Disallow: /carts
+Disallow: /account
+Disallow: /*?*oseid=*
+Disallow: /*preview_theme_id*
+Disallow: /*preview_script_id*
+Disallow: /policies/
+Disallow: /*/policies/
+Disallow: /*/*?*ls=*&ls=*
+Disallow: /*/*?*ls%3D*%3Fls%3D*
+Disallow: /*/*?*ls%3d*%3fls%3d*
+Disallow: /search
+Disallow: /apple-app-site-association
+Disallow: /.well-known/shopify/monorail
+Disallow: /cdn/wpm/*.js
+
+Sitemap: https://www.thebabycotshop.com/sitemap.xml
+
+# MJ12bot
+User-agent: MJ12bot
+Crawl-delay: 10
+
+# Pinterest
+User-agent: Pinterest
+Crawl-delay: 1
+
+# AI search & assistant crawlers (must repeat the * rules, named groups don't inherit)
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Allow: /
+Disallow: /blogs/*/tagged/
+Disallow: /*/tagged/
+Disallow: /search
+Disallow: /*?*
+Disallow: /apps/
+Disallow: /a/downloads/-/*
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /60351905997/checkouts
+Disallow: /60351905997/orders
+Disallow: /carts
+Disallow: /account
+Disallow: /policies/
+Disallow: /*/policies/
+Disallow: /recommendations/products
+Disallow: /*/recommendations/products

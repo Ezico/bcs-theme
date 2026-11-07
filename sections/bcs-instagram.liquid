@@ -1,0 +1,70 @@
+{%- comment -%}
+  Instagram grid. Manual images (no API/app needed). Each tile can link to its post.
+  sections/bcs-instagram.liquid
+{%- endcomment -%}
+{%- style -%}
+  #bcs-insta-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    --cols: {{ section.settings.columns }};
+  }
+{%- endstyle -%}
+<section id="bcs-insta-{{ section.id }}" class="bcs-insta">
+  <div class="bcs-container">
+    <div class="bcs-section-head bcs-section-head--center">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.handle != blank -%}
+        <a class="bcs-link" href="https://www.instagram.com/{{ section.settings.handle | remove: '@' | strip }}/" target="_blank" rel="noopener">@{{ section.settings.handle | remove: '@' | strip }}</a>
+      {%- endif -%}
+    </div>
+    <ul class="bcs-insta__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- capture tile -%}
+            <div class="bcs-media bcs-media--square bcs-insta__media">
+              {%- if block.settings.image != blank -%}{% render 'bcs-image', image: block.settings.image, sizes: '(min-width: 990px) 17vw, 33vw', widths: '300,500,700' %}
+              {%- else -%}{{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-insta__placeholder' }}{%- endif -%}
+            </div>
+          {%- endcapture -%}
+          {%- if block.settings.link != blank -%}<a class="bcs-insta__tile" href="{{ block.settings.link }}" target="_blank" rel="noopener" aria-label="View on Instagram">{{ tile }}</a>
+          {%- else -%}<div class="bcs-insta__tile">{{ tile }}</div>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bcs-insta .bcs-section-head { gap: 12px; }
+  .bcs-insta__grid { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); gap: clamp(6px, 1vw, 12px); list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 989px) { .bcs-insta__grid { grid-template-columns: repeat(3, 1fr); } }
+  .bcs-insta__tile { display: block; color: inherit; }
+  .bcs-insta__media img, .bcs-insta__placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a.bcs-insta__tile:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Instagram grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Follow along" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Life at The Baby Cot Shop" },
+    { "type": "text", "id": "handle", "label": "Instagram handle", "default": "thebabycotshop" },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 3, "max": 8, "step": 1, "default": 6 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." }
+  ],
+  "blocks": [
+    { "type": "post", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "url", "id": "link", "label": "Post link", "info": "Optional." } ] }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "BCS Instagram grid", "blocks": [
+    { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }
+  ] }]
+}
+{% endschema %}

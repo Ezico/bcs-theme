@@ -1,0 +1,157 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-ps-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-ps__grid { display: grid; grid-template-columns: 1fr; }
+  .bcs-ps__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e9e2dc; }
+  .bcs-ps__img { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
+  .bcs-ps__img.is-active { opacity: 1; visibility: visible; }
+  .bcs-ps__img a { display: block; width: 100%; height: 100%; }
+  .bcs-ps__img img, .bcs-ps__img svg { width: 100%; height: 100%; object-fit: cover; }
+  .bcs-ps__content { padding: 32px 20px 28px; display: flex; flex-direction: column; justify-content: center; }
+  .bcs-ps__inner { max-width: 460px; }
+  .bcs-ps__texts { display: grid; }
+  .bcs-ps__text { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.4s ease; }
+  .bcs-ps__text.is-active { opacity: 1; visibility: visible; }
+  .bcs-ps__dots { display: flex; gap: 6px; margin-top: 20px; }
+  .bcs-ps__dot { min-width: 36px; min-height: 40px; padding: 0 4px; background: none; border: 0; border-bottom: 2px solid transparent; font: 600 11px Nunito, sans-serif; letter-spacing: 0.1em; color: inherit; opacity: 0.55; cursor: pointer; }
+  .bcs-ps__dot[aria-current="true"] { opacity: 1; border-bottom-color: #c9a96e; }
+  @media screen and (min-width: 750px) {
+    .bcs-ps__grid { grid-template-columns: 1.1fr 1fr; }
+    .bcs-ps__media { aspect-ratio: auto; min-height: 460px; }
+    .bcs-ps__content { padding: 48px 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-ps__img, .bcs-ps__text { transition: none; }
+  }
+</style>
+
+<section id="bcs-ps-{{ section.id }}" class="bcs-s bcs-ps" data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed }}">
+  <div class="bcs-ps__grid">
+    <div class="bcs-ps__media">
+      {%- for block in section.blocks -%}
+        <div class="bcs-ps__img{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" aria-label="{{ block.settings.title | escape }}">{%- endif -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign fp = block.settings.image.presentation.focal_point | default: '50% 50%' -%}{%- assign fp_style = 'object-position: ' | append: fp -%}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 750px) 55vw, 100vw', style: fp_style }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-ph' }}
+          {%- endif -%}
+          {%- if block.settings.link != blank -%}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="bcs-ps__content">
+      <div class="bcs-ps__inner">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="bcs-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <div class="bcs-ps__texts" aria-live="polite">
+          {%- for block in section.blocks -%}
+            <div class="bcs-ps__text{% if forloop.first %} is-active{% endif %}">
+              <h2 class="bcs-h2">{{ block.settings.title }}</h2>
+              {%- if block.settings.text != blank -%}
+                <div class="bcs-body">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <a class="bcs-link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label }}</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if section.blocks.size > 1 -%}
+          <div class="bcs-ps__dots">
+            {%- for block in section.blocks -%}
+              <button type="button" class="bcs-ps__dot" aria-label="Show project {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('bcs-ps-{{ section.id }}');
+    if (!root) return;
+    var imgs = root.querySelectorAll('.bcs-ps__img');
+    var texts = root.querySelectorAll('.bcs-ps__text');
+    var dots = root.querySelectorAll('.bcs-ps__dot');
+    var n = texts.length;
+    if (n < 2) return;
+    var cur = 0;
+    var timer = null;
+    function show(i) {
+      cur = (i + n) % n;
+      for (var k = 0; k < n; k++) {
+        imgs[k].classList.toggle('is-active', k === cur);
+        texts[k].classList.toggle('is-active', k === cur);
+        if (dots[k]) { dots[k].setAttribute('aria-current', k === cur ? 'true' : 'false'); }
+      }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var design = window.Shopify && window.Shopify.designMode;
+      if (root.dataset.autoplay !== 'true' || reduce || design) return;
+      timer = setInterval(function () { show(cur + 1); }, (parseInt(root.dataset.speed, 10) || 6) * 1000);
+    }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); start(); }); });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); start(); }
+      x0 = null;
+    });
+    document.addEventListener('shopify:block:select', function (e) {
+      var i = Array.prototype.indexOf.call(imgs, e.target);
+      if (i > -1 && root.contains(e.target)) show(i);
+    });
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BCS Project slider",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f1eeea" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Selected project" },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate projects", "default": true },
+    { "type": "range", "id": "speed", "label": "Seconds per project", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Project title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "View the project" },
+        { "type": "url", "id": "link", "label": "Link (button and image)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Project slider",
+      "blocks": [
+        { "type": "project", "settings": { "title": "A Nursery for a Young Explorer", "text": "<p>A playful, well-travelled nursery designed around a hand-illustrated map mural, in soft duck-egg and ivory tones that will grow with the family for years to come.</p>", "link_label": "View the project" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

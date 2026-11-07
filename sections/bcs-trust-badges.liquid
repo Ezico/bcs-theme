@@ -1,0 +1,78 @@
+{%- comment -%} "Luxury & safety": trust badges. sections/bcs-trust-badges.liquid {%- endcomment -%}
+{%- style -%}
+  #bcs-trust-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.color_bg | default: '#FFFFFF' }};
+    --cols: {{ section.settings.columns }};
+  }
+{%- endstyle -%}
+<section id="bcs-trust-{{ section.id }}" class="bcs-trust">
+  <div class="bcs-container">
+    <div class="bcs-section-head bcs-section-head--center">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bcs-body bcs-trust__intro">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="bcs-trust__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="bcs-trust__item" {{ block.shopify_attributes }}>
+          <div class="bcs-trust__icon">
+            {%- if block.settings.icon_image != blank -%}
+              {% render 'bcs-image', image: block.settings.icon_image, sizes: '64px', widths: '64,128,192' %}
+            {%- else -%}
+              {%- case block.settings.icon -%}
+                {%- when 'shield' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                {%- when 'leaf' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+                {%- when 'hand' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 013 0v5m0-6.5a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v7c0 4-2.5 7-6.5 7S5 17 5 14v-2a1.5 1.5 0 013 0"/></svg>
+                {%- when 'truck' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+          <h3 class="bcs-trust__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p class="bcs-small bcs-trust__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bcs-trust__intro { max-width: 40em; margin: 16px auto 0; }
+  .bcs-trust__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 40px 32px; list-style: none; margin: 0; padding: 0; text-align: center; }
+  @media (max-width: 989px) { .bcs-trust__grid { grid-template-columns: repeat(2, 1fr); } }
+  .bcs-trust__icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 18px; color: var(--bcs-slate, #666); }
+  .bcs-trust__icon svg, .bcs-trust__icon img { width: 100%; height: 100%; object-fit: contain; }
+  .bcs-trust__title { margin: 0 0 8px; font-size: var(--bcs-btn-fs, 14px); font-weight: 400; letter-spacing: var(--bcs-btn-ls, .15em); text-transform: uppercase; line-height: 1.4; color: var(--bcs-slate, #666); }
+  .bcs-trust__text { margin: 0 auto; max-width: 20em; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Trust badges",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Luxury & safety" },
+    { "type": "textarea", "id": "text", "label": "Intro text", "default": "Beautiful design never compromises on safety. Every piece is made to the highest standards." },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    { "type": "badge", "name": "Badge", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
+        { "value": "shield", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }, { "value": "hand", "label": "Hand" }, { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" } ] },
+      { "type": "image_picker", "id": "icon_image", "label": "Or upload your own icon", "info": "Replaces the icon above." },
+      { "type": "text", "id": "title", "label": "Title", "default": "Safety tested" },
+      { "type": "textarea", "id": "text", "label": "Text" } ] }
+  ],
+  "presets": [{ "name": "BCS Trust badges", "blocks": [
+    { "type": "badge", "settings": { "icon": "shield", "title": "Safety tested", "text": "Tested to UK and EU safety standards." } },
+    { "type": "badge", "settings": { "icon": "leaf", "title": "Responsibly made", "text": "Sustainably sourced, non-toxic finishes." } },
+    { "type": "badge", "settings": { "icon": "hand", "title": "Handcrafted", "text": "Made with care by skilled craftspeople." } },
+    { "type": "badge", "settings": { "icon": "truck", "title": "Delivered with care", "text": "White-glove delivery and set-up." } }
+  ] }]
+}
+{% endschema %}

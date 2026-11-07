@@ -1,0 +1,180 @@
+{%- style -%}
+  .mainWrapper {
+    position: relative;
+    background: #f3efea !important;
+  }
+  .event-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 0 40px;
+  }
+  .event-form-container .field {
+    margin-bottom: 16px;
+    text-align: left;
+    display: block;
+  }
+  .event-form-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+  }
+  .event-form-container input[type="text"],
+  .event-form-container input[type="email"],
+  .event-form-container input[type="tel"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d2d2d2;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .event-form-container input:focus {
+    border-color: #6b5b4f;
+    outline: none;
+  }
+  .event-form-container .form-row {
+    display: flex;
+    gap: 16px;
+  }
+  .event-form-container .form-row .field {
+    flex: 1;
+  }
+  .event-form-container .submit-btn {
+    width: 100%;
+  }
+  .event-form-container .submit-btn:hover {
+    opacity: 0.85;
+  }
+  .event-form-container .errors {
+    color: #c00;
+    background: #fce4e4;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+  .event-form-container .errors ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  @media (max-width: 768px) {
+    .event-form-container .form-row {
+      flex-direction: column;
+      gap: 0;
+    }
+    .event-form-container .field {
+      margin-bottom: 16px;
+    }
+    .event-form-container input[type="text"],
+    .event-form-container input[type="email"] {
+      font-size: 16px; /* prevents auto-zoom on iOS */
+    }
+  }
+{%- endstyle -%}
+
+<div
+  style="background:#f3efea"
+  class="related-products isolate page-width multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}"
+>
+  <br>
+  <br>
+  <div
+    class="section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+    {% endif %}
+  >
+    <div
+      class="related-products section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+    >
+      <center>
+        <h2 class="show-all">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.subtitle }}</p>
+        <br>
+      </center>
+
+      <div class="event-form-container">
+        {% form 'contact' %}
+          <input type="hidden" name="contact[from]" value="Join Our Event Form">
+
+          {% if form.errors %}
+            <div class="errors">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          {% if form.posted_successfully? %}
+            <div style="background:#e6f4ea; color:#1e7e34; padding:12px; border-radius:4px; text-align:center; margin-bottom:16px;">
+              Thank you! You’ll be the first to hear about our upcoming events.
+            </div>
+          {% else %}
+            <div class="form-row">
+              <div class="field">
+                <label for="event_first_name">First Name</label>
+                <input
+                  type="text"
+                  name="contact[first_name]"
+                  id="event_first_name"
+                  placeholder="Your first name"
+                  required
+                >
+              </div>
+              <div class="field">
+                <label for="event_last_name">Last Name</label>
+                <input
+                  type="text"
+                  name="contact[last_name]"
+                  id="event_last_name"
+                  placeholder="Your last name"
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label for="event_email">Email Address</label>
+              <input
+                type="email"
+                name="contact[email]"
+                id="event_email"
+                placeholder="Your email address"
+                required
+              >
+            </div>
+            <button type="submit" class="submit-btn slider_action">Keep me updated</button>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
+</div>
+
+{% schema %}
+{
+  "name": "Events",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Join Us At Our Next Event",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Pop your details below to be the first to hear about new events at your local showroom.",
+      "label": "Subtitle"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,226 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "press": {
+      "type": "bcs-press-logos",
+      "blocks": {
+        "p1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/luxury-baby-furniture-brand-tatler.png",
+            "name": "Tatler",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p2": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Waterfront_Magazine_bfe32a27-b0f2-4590-8f54-682a29487db0.png",
+            "name": "Waterfront Magazine",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p3": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/baby-london-the-baby-cot-shop-chelsea.png",
+            "name": "Baby London",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p4": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/the_english_home.png",
+            "name": "The English Home",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p5": {
+          "type": "logo",
+          "settings": {
+            "name": "Yummy Mummy Magazine",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p6": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/my_child_magazine.png",
+            "name": "My Child",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p7": {
+          "type": "logo",
+          "settings": {
+            "name": "Yummy Mummy Magazine",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p8": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/architectural-digest-the-baby-cot-shop.png",
+            "name": "Architectural Digest",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p9": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/the_independent.png",
+            "name": "The Independent",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p10": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/2560px-The_Telegraph_logo_svg_bb3c8b34-aea5-451c-bd15-b37d767bac78.png",
+            "name": "The Telegraph",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p11": {
+          "type": "logo",
+          "settings": {
+            "name": "The Telegraph",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p12": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/the-times-uk-the-baby-cot-shop-london.png",
+            "name": "The Times",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p13": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/red_magazine.png",
+            "name": "Red Magazine",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p14": {
+          "type": "logo",
+          "settings": {
+            "name": "Baby London",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p15": {
+          "type": "logo",
+          "settings": {
+            "name": "Channel 5",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p16": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/hello_-magazine-logo_8e29f0f3-8dbc-4b4d-be20-5c81ded8cc51.png",
+            "name": "Hello! Magazine",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p17": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Vogue-bambini-logo_7c2fd281-8b23-4eca-a480-ff6f32fe1853.png",
+            "name": "Vogue Bambini",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p18": {
+          "type": "logo",
+          "settings": {
+            "name": "Private Air Luxury Homes",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p19": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/the-baby-cot-shop-bbc-press.png",
+            "name": "BBC",
+            "note": "",
+            "link": ""
+          }
+        },
+        "p20": {
+          "type": "logo",
+          "settings": {
+            "name": "Evening Standard",
+            "note": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "",
+        "heading": "In the Press",
+        "text": "<p>The Baby Cot Shop has been featured in leading luxury interiors, parenting, and lifestyle publications, reflecting our reputation for designing exceptional nurseries and crafting heirloom-quality children's furniture. See our latest press coverage and discover why discerning families, interior designers, and respected publications continue to recognise our commitment to timeless design, outstanding craftsmanship, and personalised nursery expertise.</p>",
+        "columns": 5,
+        "grayscale": false,
+        "show_names": false
+      }
+    }
+  },
+  "order": [
+    "press"
+  ]
+}

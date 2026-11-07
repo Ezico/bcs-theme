@@ -1,0 +1,91 @@
+{% render 'bcs-base' %}
+
+{%- style -%}
+  #bcs-gal-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
+{%- endstyle -%}
+
+<style>
+  .bcs-gal { padding: 40px 0 44px; }
+  .bcs-gal__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .bcs-gal__head { max-width: 620px; margin: 0 auto 24px; text-align: center; }
+  .bcs-gal__head .bcs-h2 { margin-bottom: 12px; }
+  .bcs-gal__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .bcs-gal__tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #e9dfd6; color: #fff; text-decoration: none; }
+  .bcs-gal__tile:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .bcs-gal__tile img, .bcs-gal__tile svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  a.bcs-gal__tile:hover img { transform: scale(1.04); }
+  .bcs-gal__shade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgba(30, 20, 18, 0.55), rgba(30, 20, 18, 0)); }
+  .bcs-gal__cap { position: absolute; left: 12px; right: 12px; bottom: 10px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.35; text-shadow: 0 1px 8px rgba(20, 12, 10, 0.5); }
+  @media screen and (min-width: 750px) {
+    .bcs-gal { padding: 56px 0 64px; }
+    .bcs-gal__head { margin-bottom: 36px; }
+    .bcs-gal__grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; gap: 10px; }
+    .bcs-gal__tile, .bcs-gal__tile:first-child { aspect-ratio: auto; }
+    .bcs-gal__tile:first-child { grid-column: span 2; grid-row: span 2; }
+  }
+</style>
+
+<section id="bcs-gal-{{ section.id }}" class="bcs-s bcs-gal">
+  <div class="bcs-gal__wrap">
+    <div class="bcs-gal__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="bcs-body">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="bcs-gal__grid">
+      {%- for block in section.blocks -%}
+        {%- assign g_tag = 'div' -%}
+        {%- if block.settings.link != blank -%}{%- assign g_tag = 'a' -%}{%- endif -%}
+        <{{ g_tag }} class="bcs-gal__tile" {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- assign fp = block.settings.image.presentation.focal_point | default: '50% 50%' -%}{%- assign fp_style = 'object-position: ' | append: fp -%}
+            {%- if forloop.first -%}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 750px) 50vw, 100vw', style: fp_style }}
+            {%- else -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 750px) 25vw, 50vw', style: fp_style }}
+            {%- endif -%}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-ph' }}
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}
+            <span class="bcs-gal__shade"></span>
+            <p class="bcs-gal__cap">{{ block.settings.caption }}</p>
+          {%- endif -%}
+        </{{ g_tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BCS Photo gallery",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f1ece7" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#5f4843" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Inside the boutique" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Intro text" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "The first photo is shown large. Use the focal point to control the crop." },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Photo gallery",
+      "blocks": [
+        { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

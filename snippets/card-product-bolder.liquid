@@ -1,0 +1,267 @@
+{% comment %}
+  Renders a product card with larger images and bolder styling
+{% endcomment %}
+
+{%- if card_product and card_product != empty -%}
+  {%- liquid
+    assign ratio = 1
+    if card_product.featured_media and media_aspect_ratio == 'portrait'
+      assign ratio = 0.8
+    elsif card_product.featured_media and media_aspect_ratio == 'adapt'
+      assign ratio = card_product.featured_media.aspect_ratio
+    endif
+    if ratio == 0 or ratio == null
+      assign ratio = 1
+    endif
+  -%}
+  <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div
+      class="
+        card
+        card--{{ settings.card_style }}
+        {% if card_product.featured_media %} card--media{% else %} card--text{% endif %}
+        {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}
+        {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
+        {% if extend_height %} card--extend-height{% endif %}
+        {% if card_product.featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
+        {% if horizontal_class %} card--horizontal{% endif %}
+      "
+    >
+      <div
+        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} ratio{% endif %}"
+        style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+      >
+        {%- if card_product.featured_media -%}
+          <div class="card__media">
+            <img
+              class="collection_img"
+              src="{{ card_product.featured_media | image_url: width: 800 }}"
+              srcset="
+                {{ card_product.featured_media | image_url: width: 400 }} 400w,
+                {{ card_product.featured_media | image_url: width: 600 }} 600w,
+                {{ card_product.featured_media | image_url: width: 800 }} 800w,
+                {{ card_product.featured_media | image_url: width: 1000 }} 1000w
+              "
+              sizes="(min-width: 1200px) 400px, (min-width: 750px) 33vw, 50vw"
+              alt="{{ card_product.featured_media.alt | escape }}"
+              loading="lazy"
+              width="{{ card_product.featured_media.width }}"
+              height="{{ card_product.featured_media.height }}"
+              style="object-fit: cover; width: 100%; height: auto;"
+            >
+          </div>
+        {%- endif -%}
+
+        <div class="card__badge {{ settings.badge_position }}">
+          {%- if card_product.available == false -%}
+            <!-- Sold out badge hidden as per brief -->
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="card__content">
+        <div class="card__information">
+          <h3
+            class="card__heading"
+            style="font-size: 18px; font-weight: 600; margin-bottom: 8px;"
+          >
+            <a
+              href="{{ card_product.url | within: collection }}"
+              class="full-unstyled-link"
+            >
+              {% if card_product.metafields.custom.abv %}
+                {{ card_product.metafields.custom.abv }}
+              {% else %}
+                {{ card_product.title }}
+              {% endif %}
+            </a>
+          </h3>
+          <div class="card-information">
+            {%- if show_vendor -%}
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+              <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>
+            {%- endif -%}
+
+            {%- if show_rating and card_product.metafields.reviews.rating.value != blank -%}
+              {% liquid
+                assign rating_decimal = 0
+                assign decimal = card_product.metafields.reviews.rating.value.rating | modulo: 1
+                if decimal >= 0.3 and decimal <= 0.7
+                  assign rating_decimal = 0.5
+                elsif decimal > 0.7
+                  assign rating_decimal = 1
+                endif
+              %}
+              <div
+                class="rating"
+                role="img"
+                aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
+              >
+                <span
+                  aria-hidden="true"
+                  class="rating-star"
+                  style="--rating: {{ card_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ card_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+                ></span>
+              </div>
+              <p class="rating-text caption">
+                <span aria-hidden="true">
+                  {{- card_product.metafields.reviews.rating.value }} /
+                  {{ card_product.metafields.reviews.rating.value.scale_max -}}
+                </span>
+              </p>
+              <p class="rating-count caption">
+                <span aria-hidden="true">({{ card_product.metafields.reviews.rating_count }})</span
+                ><span class="visually-hidden">
+                  {{- card_product.metafields.reviews.rating_count }}
+                  {{ 'accessibility.total_reviews' | t -}}
+                </span>
+              </p>
+            {%- endif -%}
+
+            {%- if card_product.template_suffix == 'enquire' -%}
+            {%- else -%}
+              {% if card_product.available %}
+                {% render 'price', product: card_product, price_class: '' %}
+              {% endif %}
+            {%- endif -%}
+
+            {%- if card_product.available == false or card_product.template_suffix == 'enquire' -%}
+              <button class="btn-notte">Enquire</button>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="pro-{{ card_product.variants.first.id }} product_add_tocart small-hide">
+          {% if card_product.metafields.bcpo.bcpo_data or card_product.has_only_default_variant != true %}
+            <a href="{{ card_product.url }}">
+              <button
+                class="quick_add_btn"
+                {% if card_product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+                View Product
+              </button>
+            </a>
+          {% else %}
+            {% if card_product.selected_or_first_available_variant.available == false %}
+              <a href="{{ card_product.url }}">
+                <button class="quick_add_btn" disabled>View Product</button>
+              </a>
+            {% else %}
+              <button
+                class="quick_add_btn"
+                onclick="bts_add_to_cart('pro-{{ card_product.variants.first.id }}', 1 , '{{ card_product.featured_media | image_url: width: 533 }}', '{{ card_product.title }}', '{{ card_product.url }}', '{{ card_product.description | strip_html | truncatewords: 20, '...' }}')"
+              >
+                Add to Cart
+                {% assign id = card_product.variants.first.id %}
+                {% render 'loader', id: id %}
+              </button>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <div class="card__badge {{ settings.badge_position }}">
+          {%- if card_product.available == false -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+            >
+              {{- 'products.product.sold_out' | t -}}
+            </span>
+          {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+            >
+              {{- 'products.product.on_sale' | t -}}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div
+      class="card card--{{ settings.card_style }} card--text {% if extend_height %} card--extend-height{% endif %} {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %} {{ horizontal_class }}"
+      style="--ratio-percent: 100%;"
+    >
+      <div
+        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if settings.card_style == 'standard' %} ratio{% endif %}"
+        style="--ratio-percent: 100%;"
+      >
+        <div class="card__media">
+          {%- if placeholder_image -%}
+            {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- else -%}
+            {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading card__heading--placeholder{% if settings.card_style == 'standard' %} h5{% endif %}">
+            <a role="link" aria-disabled="true" class="full-unstyled-link">{{ 'onboarding.product_title' | t }}</a>
+          </h3>
+          <div class="card-information">
+            {%- if show_vendor -%}
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+              <div class="caption-with-letter-spacing light">{{ 'products.product.vendor' | t }}</div>
+            {%- endif -%}
+            {% if card_product.available %}
+              {% render 'price' %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<style>
+    /* Product card image improvements */
+  .card__media img,
+  .collection_img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .card-wrapper:hover .card__media img {
+    transform: scale(1.02);
+  }
+
+  /* Bolder product title */
+  .card__heading {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  /* Price styling */
+  .price {
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .card__heading {
+      font-size: 16px;
+    }
+    .price {
+      font-size: 14px;
+    }
+    /* Ensure 2 columns on mobile */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

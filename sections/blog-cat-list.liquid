@@ -1,0 +1,139 @@
+<style>
+  .card-row {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+  .parent .content {
+    animation: var(--animation-slide-in);
+    animation-delay: calc(var(--animation-order) * 75ms);
+    position: absolute;
+    bottom: 0;
+    margin: 30px;
+    color: #fff;
+    z-index: 1;
+  }
+  a.hidden_link {
+    text-align: left;
+    animation: var(--animation-slide-in);
+    animation-delay: calc(var(--animation-order) * 75ms);
+    align-items: center;
+    color: var(--Text---white, #fff);
+    font-family: Nunito;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: none;
+    display: none;
+  }
+  .parent .title {
+    color: var(--text-white, #fff);
+    font-family: Cormorant;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: none;
+    text-align: left;
+  }
+  .parent {
+    height: 400px !important;
+  }
+  .parent:hover .hidden_link {
+    display: block;
+  }
+  .parent {
+    margin: 0;
+  }
+  .custom_size {
+    width: 31%;
+  }
+  span.arrow-link {
+    display: flex;
+    align-items: center;
+  }
+  .arrow-link svg path {
+    fill: white;
+  }
+  @media (max-width: 960px) {
+    .content a {
+      text-decoration: none;
+    }
+    .content span {
+      color: #fff;
+    }
+    .parent {
+      margin: 0px 0 !important;
+    }
+  }
+</style>
+
+<div class="page-width">
+  {% render "breadcrumb" %}
+
+  <div class="card-row">
+     {% for block in section.blocks %}
+        {% assign images = block.settings.image | img_url: 'master' %}
+      <div class="col custom_size">
+       
+<div class="parent">
+  <a href="{{ block.settings.blog }}">
+    <div class="child" style="background-image:url({{ images }})">
+      <div class="content" hidden="">
+        <div class="title">{{ block.title }}</div>
+        <div class="description">
+          
+        </div>
+        <button class="colletction_btn">SHOP CATEGORY</button>
+      </div>
+    </div>
+    </a><div class="content"><a href="{{ block.settings.blog }}">
+     <div class="title">{{ block.settings.title }}</div>
+      <div class="description">
+        
+      </div>
+      </a><a href="{{ block.settings.blog }}" class="hidden_link">
+        <span class="arrow-link">Read more <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+  <path d="M14.0008 17.4404V13.4404H5.08078L5.05078 11.4304H14.0008V7.44043L19.0008 12.4404L14.0008 17.4404Z" fill="#BDA399"></path>
+</svg></span>
+      </a>
+    </div>
+  
+</div>
+
+      </div>
+      {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Blog List",
+    "tag": "section",
+    "class": "blog-class",
+    "settings": [],
+    "max_blocks": 50,
+    "blocks": [
+      {
+        "name": "Added Blogs",
+        "type": "text",
+        "settings": [
+           {
+            "type": "url",
+            "id": "blog",
+            "label": "Choose Blog"
+          },{
+            "type": "text",
+            "id": "title",
+            "label": "Category name"
+          },{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

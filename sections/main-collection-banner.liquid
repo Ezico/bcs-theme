@@ -1,0 +1,146 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+ .shopify-section-group-footer-group{
+    margin:0!important
+  }
+  @media screen and (max-width: 749px) {
+    #val{display:none!important}
+    .collection-hero--with-image .collection-hero__inner {
+      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
+    }
+  }
+  #val{
+    width: 150px;
+    border: 1px solid #d2d2d2;
+    border-radius: 6px;
+    padding: 7px;
+    appearance:auto;
+  }
+{%- endstyle -%}
+
+<div
+  class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div
+    class="page-width">
+    {% render 'breadcrumb' %}
+  </div>
+  <div
+    class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+
+    <div
+      class="collection-hero__text-wrapper">
+      <div class="collection_header two-col">
+        <h1
+        class="collection-hero__title">
+        <span
+          class="visually-hidden">{{ 'sections.collection_template.title' | t }}:
+        </span>
+        {{- collection.title | escape -}}
+      </h1>
+          
+        <div class="facet-filters">
+        
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                <h2 class="small-hide facet-filters__label caption-large text-body">
+                <label for="SortBy">Sort by:</label>
+              </h2>
+                <select data='demobox' name="val" id="val" onchange= "setSelectBoxByValue(this.dataset.id, this.value);"
+                  class="facet-filters__sort select__select caption-large"
+                  
+                  aria-describedby="a11y-refresh-page-message">
+                  {%- for option in collection.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                {% comment %} {% render 'icon-caret' %} {% endcomment %}
+
+      </div>
+      
+        
+     
+    
+
+    {%- if section.settings.show_collection_image and collection.image -%}
+      <div
+        class="collection-hero__image-container media gradient">
+        <img loading="lazy"
+          srcset="
+        {%- if collection.image.width >= 165 -%}
+          {{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
+        {%- if collection.image.width >= 360 -%}
+          {{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
+        {%- if collection.image.width >= 535 -%}
+          {{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
+        {%- if collection.image.width >= 750 -%}
+          {{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
+        {%- if collection.image.width >= 1070 -%}
+          {{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
+        {%- if collection.image.width >= 1500 -%}
+          {{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+        {{ collection.image | image_url }} {{ collection.image.width }}w
+                                  "
+        src="{{ collection.image | image_url: width: 750 }}"
+        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+        alt=""
+        width="{{ collection.image.width }}"
+        height="{{ collection.image.height }}">
+      </div>
+    {%- endif -%}
+  </div>
+       {% if collection.description %}
+      <div
+          class="collection-hero__description rte small-hide medium-hide">{{ collection.description }}</div>
+        {% else %}
+          <br/>
+        {% endif %}
+    </div>
+</div>
+
+
+  
+<!-- FIXED SCRIPT -->
+<script>
+  function setSelectBoxByValue(eid, evalValue) {
+    const baseUrl = location.pathname;
+    const newUrl = `${baseUrl}?sort_by=${evalValue}`;
+    location.href = newUrl;
+  }
+</script>
+
+{% schema %}
+  {
+    "name": "t:sections.main-collection-banner.name",
+    "class": "section",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:sections.main-collection-banner.settings.paragraph.content"
+      }, {
+        "type": "checkbox",
+        "id": "show_collection_description",
+        "default": true,
+        "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+      }, {
+        "type": "checkbox",
+        "id": "show_collection_image",
+        "default": false,
+        "label": "t:sections.main-collection-banner.settings.show_collection_image.label",
+        "info": "t:sections.main-collection-banner.settings.show_collection_image.info"
+      }, {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "background-1"
+      }
+    ]
+  }
+{% endschema %}

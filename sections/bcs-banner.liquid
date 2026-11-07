@@ -1,0 +1,87 @@
+{%- comment -%}
+  Split banner: image on one side, text on a coloured panel (the "Your dream nursery" interior design block).
+  Desktop: two equal columns. Mobile: image on top, text below.
+  sections/bcs-banner.liquid
+{%- endcomment -%}
+{%- style -%}
+  #bcs-banner-{{ section.id }} {
+    --bg: {{ section.settings.color_bg }};
+    --text: {{ section.settings.color_text }};
+    --eyebrow: {{ section.settings.color_eyebrow }};
+    --h-d: {{ section.settings.height_desktop }}px;
+    --ratio-m: {{ section.settings.ratio_mobile }};
+    --split: {{ section.settings.image_width }}fr {{ 100 | minus: section.settings.image_width }}fr;
+  }
+{%- endstyle -%}
+<section id="bcs-banner-{{ section.id }}" class="bcs-banner{% if section.settings.image_side == 'right' %} bcs-banner--img-right{% endif %}">
+  <div class="bcs-banner__media">
+    {%- if section.settings.image != blank -%}
+      {% render 'bcs-image', image: section.settings.image, sizes: '(min-width: 750px) 50vw, 100vw', widths: '600,900,1200,1600' %}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-banner__placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="bcs-banner__panel">
+    <div class="bcs-banner__inner">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-banner__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bcs-banner__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_url | default: '#' }}" class="bcs-btn bcs-btn--dark">
+          <span>{{ section.settings.button_label | escape }}</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bcs-banner { display: grid; grid-template-columns: var(--split, 1fr 1fr); min-height: var(--h-d, 660px); background: var(--bg, #F7EDEA); color: var(--text, #3B3838); }
+  .bcs-banner__media { position: relative; overflow: hidden; min-height: 280px; }
+  .bcs-banner__media img, .bcs-banner__placeholder { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #d8cfc4; }
+  .bcs-banner--img-right .bcs-banner__media { order: 2; }
+  .bcs-banner__panel { display: flex; align-items: center; padding: 70px clamp(32px, 7vw, 96px); }
+  .bcs-banner__inner { width: 100%; max-width: 484px; }
+  .bcs-banner__eyebrow { margin: 0 0 24px; color: var(--eyebrow, #7A5B50); }
+  .bcs-banner__heading {
+    margin: 0 0 25px; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: clamp(34px, 3.5vw, 56px); font-weight: 300; line-height: 1.12; letter-spacing: 0; color: inherit;
+  }
+  .bcs-banner__text { margin: 0 0 32px; max-width: 430px; font-size: 13px; font-weight: 300; line-height: 1.95; color: inherit; }
+  @media (max-width: 749px) {
+    .bcs-banner { grid-template-columns: 1fr; min-height: 0; }
+    .bcs-banner__media { order: 0 !important; min-height: 0; aspect-ratio: var(--ratio-m, 375 / 422); }
+    .bcs-banner__panel { padding: 48px 28px; }
+    .bcs-banner__eyebrow { margin-bottom: 20px; font-size: 9px; }
+    .bcs-banner__heading { font-size: 39px; line-height: 1.12; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Banner (split)",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_side", "label": "Image position (desktop)", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
+    { "type": "range", "id": "image_width", "label": "Image column width", "min": 30, "max": 70, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "height_desktop", "label": "Minimum height (desktop)", "min": 360, "max": 900, "step": 10, "unit": "px", "default": 660 },
+    { "type": "select", "id": "ratio_mobile", "label": "Image shape (mobile)", "default": "375 / 422", "options": [
+      { "value": "375 / 422", "label": "Portrait (default)" }, { "value": "1 / 1", "label": "Square" }, { "value": "4 / 3", "label": "Landscape" } ] },
+
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Interior Design Service" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Your dream nursery,\nfrom first sketch to final cushion", "info": "Press Enter for a line break." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "From a classic English nursery to a contemporary little haven, we'll help you bring your vision to life. Enjoy a personalised consultation and a gentle guiding hand, from the first ideas to the finishing touches and installation." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Book a consultation" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_bg", "label": "Panel background", "default": "#F7EDEA" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#3B3838" },
+    { "type": "color", "id": "color_eyebrow", "label": "Small heading", "default": "#7A5B50" }
+  ],
+  "presets": [{ "name": "BCS Banner (split)" }]
+}
+{% endschema %}

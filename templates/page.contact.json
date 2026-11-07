@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "dsc": "<p>Twenty years of designing nurseries for discerning families has taught us that the details matter most. Visit our Chelsea boutique for a personal consultation, or find us within Harrods; we're here to guide you, however you choose to begin.<\/p>",
+        "visit": "",
+        "visit2": "",
+        "email": "<p><strong>Email Address<\/strong><\/p><p><a href=\"mailto:design@thebabycotshop.com\">design@thebabycotshop.com<\/a><\/p>",
+        "phone": "<p><strong>Telephone<\/strong><\/p><p><strong> <\/strong><a href=\"tel:+442033717530\" title=\"tel:+442033717530\">+44 203 371 7530<\/a> <\/p>",
+        "loc": "<p><strong>Location<\/strong><\/p><p>408 King's Road Chelsea, London. SW10 0LJ<\/p>",
+        "whatsapp": "<p><strong>WhatsApp<\/strong> (Priority Line) <\/p><p><a href=\"https:\/\/wa.me\/442033717530\" target=\"_blank\" title=\"https:\/\/wa.me\/442033717530\">+44 203 371 7530<\/a><\/p>",
+        "heading": "Private Shopping & Interior Design Appointments",
+        "desc": "<p>For those seeking a more tailored experience, we invite you to book a <strong>private consultation<\/strong> at our boutique or at <strong>Harrods<\/strong>. Our experts will guide you through our exquisite collections, ensuring a seamless and luxurious experience.<\/p><p>🔗<a href=\"https:\/\/calendly.com\/thebabycotshop\/personal-shopping\" title=\"https:\/\/calendly.com\/thebabycotshop\/personal-shopping\"> <span style=\"text-decoration:underline\"><strong>Schedule Your Appointment<\/strong><\/span><\/a><\/p>",
+        "heading_two": "BOOK AN APPOINTMENT",
+        "desc_two": "<p>We invite you to visit our Chelsea boutique, where you can experience our collection firsthand and enjoy a personalised consultation in a beautiful setting. Private appointments are available if you prefer.<\/p>",
+        "personal": "shopify:\/\/shop_images\/Book_an_appointment_698_by_180_3_png.png",
+        "interior": "shopify:\/\/shop_images\/Book_an_appointment_698_by_180_1_png.png"
+      }
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

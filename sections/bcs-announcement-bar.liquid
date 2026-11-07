@@ -1,0 +1,333 @@
+{%- comment -%}
+  The Baby Cot Shop: announcement bar
+  Place in sections/bcs-announcement-bar.liquid and use it in sections/header-group.json.
+  Everything (colours, type, height, messages, rotation, close button) is editable in the customizer.
+  Works without bcs-global.css; falls back to the prototype's measured values.
+{%- endcomment -%}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign multiple = false
+  if count > 1
+    assign multiple = true
+  endif
+  assign dismiss_key = 'bcs-announce-dismissed'
+-%}
+
+{%- if count > 0 -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} { position: relative; z-index: 40; }
+    #bcs-announce-{{ section.id }} {
+      --ann-bg: {{ section.settings.color_background }};
+      --ann-text: {{ section.settings.color_text }};
+      {%- if section.settings.color_border != blank and section.settings.color_border.alpha > 0 %}
+      --ann-border: {{ section.settings.color_border }};
+      {%- endif %}
+      --ann-height: {{ section.settings.height }}px;
+      --ann-fs: {{ section.settings.font_size_mobile }}px;
+      --ann-ls: {{ section.settings.letter_spacing | times: 0.01 }}em;
+      --ann-fw: {{ section.settings.font_weight }};
+      --ann-align: {{ section.settings.alignment }};
+    }
+    @media screen and (min-width: 750px) {
+      #bcs-announce-{{ section.id }} { --ann-fs: {{ section.settings.font_size }}px; }
+    }
+    {%- if section.settings.hide_on_mobile -%}
+      @media screen and (max-width: 749px) { #shopify-section-{{ section.id }} { display: none; } }
+    {%- endif -%}
+  {%- endstyle -%}
+
+  <bcs-announcement-bar
+    id="bcs-announce-{{ section.id }}"
+    class="bcs-announce"
+    role="region"
+    aria-label="Announcements"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.speed }}"
+    data-case="{{ section.settings.text_case }}"
+    data-key="{{ dismiss_key }}"
+    data-version="{{ section.settings.dismiss_version | escape }}"
+    {% if multiple %}data-multiple{% endif %}
+    {% if section.settings.show_close %}data-closable{% endif %}
+  >
+    <div class="bcs-announce__inner">
+      {%- if multiple and section.settings.show_arrows -%}
+        <button type="button" class="bcs-announce__btn bcs-announce__btn--prev" data-prev aria-label="Previous announcement">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+      {%- endif -%}
+
+      <div class="bcs-announce__track" {% if multiple %}aria-live="off"{% endif %}>
+        {%- for block in section.blocks -%}
+          <div
+            class="bcs-announce__slide{% if forloop.first %} is-active{% endif %}"
+            data-slide
+            {% unless forloop.first %}aria-hidden="true"{% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="bcs-announce__text bcs-announce__link" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+                {{ block.settings.text | escape }}
+                {%- if block.settings.link_label != blank %} <span class="bcs-announce__cta">{{ block.settings.link_label | escape }}</span>{% endif -%}
+              </a>
+            {%- else -%}
+              <p class="bcs-announce__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if multiple and section.settings.show_arrows -%}
+        <button type="button" class="bcs-announce__btn bcs-announce__btn--next" data-next aria-label="Next announcement">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_close -%}
+        <button type="button" class="bcs-announce__btn bcs-announce__btn--close" data-close aria-label="Close announcement bar">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      {%- endif -%}
+    </div>
+  </bcs-announcement-bar>
+
+  {%- unless request.design_mode -%}
+    {%- if section.settings.show_close -%}
+      <script>
+        try {
+          if (localStorage.getItem({{ dismiss_key | json }}) === {{ section.settings.dismiss_version | json }}) {
+            var el = document.getElementById('bcs-announce-{{ section.id }}');
+            if (el) el.hidden = true;
+          }
+        } catch (e) {}
+      </script>
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+
+{% stylesheet %}
+  bcs-announcement-bar { display: block; }
+  bcs-announcement-bar[hidden] { display: none; }
+
+  .bcs-announce {
+    background: var(--ann-bg, #F7EDEA);
+    color: var(--ann-text, #7A5B50);
+    border-bottom: 1px solid var(--ann-border, transparent);
+    font-family: var(--bcs-font-body, "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif);
+    font-size: var(--ann-fs, 11px);
+    font-weight: var(--ann-fw, 400);
+    letter-spacing: var(--ann-ls, .12em);
+    line-height: 1.5;
+  }
+  .bcs-announce__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--ann-height, 32px);
+    padding-inline: 44px;
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+  .bcs-announce__track { display: grid; flex: 1; min-width: 0; }
+  .bcs-announce__slide {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: var(--ann-align, center);
+    text-align: var(--ann-align, center);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s ease, visibility 0s linear .45s;
+  }
+  .bcs-announce__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s ease, visibility 0s;
+  }
+  .bcs-announce__text {
+    margin: 0;
+    padding-block: 6px;
+    color: inherit;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .bcs-announce[data-case="none"] .bcs-announce__text { text-transform: none; }
+  .bcs-announce__link:hover .bcs-announce__cta,
+  .bcs-announce__link:focus-visible .bcs-announce__cta { opacity: .65; }
+  .bcs-announce__cta {
+    margin-left: .6em;
+    padding-bottom: 1px;
+    border-bottom: 1px solid currentColor;
+    transition: opacity .2s ease;
+  }
+
+  .bcs-announce__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .2s ease;
+  }
+  .bcs-announce__btn:hover { opacity: 1; }
+  .bcs-announce__btn--prev { left: 6px; }
+  .bcs-announce__btn--next { right: 6px; }
+  .bcs-announce[data-closable] .bcs-announce__btn--next { right: 38px; }
+  .bcs-announce__btn--close { right: 6px; }
+  .bcs-announce[data-closable]:not([data-multiple]) .bcs-announce__inner { padding-inline: 44px; }
+
+  @media screen and (min-width: 990px) {
+    .bcs-announce__inner { padding-inline: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-announce__slide, .bcs-announce__slide.is-active { transition: none; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bcs-announcement-bar')) {
+    class BcsAnnouncementBar extends HTMLElement {
+      connectedCallback() {
+        this.slides = Array.from(this.querySelectorAll('[data-slide]'));
+        this.index = 0;
+        this.timer = null;
+        this.speed = Math.max(3, parseInt(this.dataset.speed, 10) || 5) * 1000;
+        this.autoplay = this.dataset.autoplay === 'true' && this.slides.length > 1 &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const prev = this.querySelector('[data-prev]');
+        const next = this.querySelector('[data-next]');
+        const close = this.querySelector('[data-close]');
+        if (prev) prev.addEventListener('click', () => { this.go(this.index - 1); this.restart(); });
+        if (next) next.addEventListener('click', () => { this.go(this.index + 1); this.restart(); });
+        if (close) close.addEventListener('click', () => this.dismiss());
+
+        this.addEventListener('mouseenter', () => this.stop());
+        this.addEventListener('mouseleave', () => this.start());
+        this.addEventListener('focusin', () => this.stop());
+        this.addEventListener('focusout', () => this.start());
+
+        // Theme editor: show the block being edited
+        this.addEventListener('shopify:block:select', (e) => {
+          const i = this.slides.findIndex((s) => s.contains(e.target) || s === e.target);
+          if (i > -1) { this.stop(); this.go(i); }
+        });
+        this.addEventListener('shopify:block:deselect', () => this.start());
+
+        this.start();
+      }
+
+      disconnectedCallback() { this.stop(); }
+
+      go(i) {
+        const n = this.slides.length;
+        if (n < 2) return;
+        this.index = (i + n) % n;
+        this.slides.forEach((slide, idx) => {
+          const active = idx === this.index;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          const link = slide.querySelector('a');
+          if (link) link.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      start() {
+        if (!this.autoplay || this.timer) return;
+        this.timer = setInterval(() => this.go(this.index + 1), this.speed);
+      }
+      stop() { clearInterval(this.timer); this.timer = null; }
+      restart() { this.stop(); this.start(); }
+
+      dismiss() {
+        this.hidden = true;
+        this.stop();
+        try { localStorage.setItem(this.dataset.key, this.dataset.version); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('bcs:announcement-dismissed'));
+      }
+    }
+    customElements.define('bcs-announcement-bar', BcsAnnouncementBar);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Announcement bar",
+  "tag": "section",
+  "class": "bcs-announcement-section",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#F7EDEA" },
+    { "type": "color", "id": "color_text", "label": "Text and icons", "default": "#7A5B50" },
+    { "type": "color", "id": "color_border", "label": "Bottom border (clear the colour for none)" },
+
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "font_size", "label": "Font size (desktop)", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
+    { "type": "range", "id": "font_size_mobile", "label": "Font size (mobile)", "min": 8, "max": 14, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "letter_spacing", "label": "Letter spacing", "min": 0, "max": 30, "step": 1, "default": 12, "info": "12 = 0.12em" },
+    {
+      "type": "select", "id": "text_case", "label": "Text case", "default": "uppercase",
+      "options": [
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "none", "label": "As typed" }
+      ]
+    },
+    {
+      "type": "select", "id": "font_weight", "label": "Font weight", "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "600", "label": "Semi-bold" }
+      ]
+    },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "height", "label": "Minimum height", "min": 24, "max": 64, "step": 2, "unit": "px", "default": 32 },
+    {
+      "type": "select", "id": "alignment", "label": "Text alignment", "default": "center",
+      "options": [
+        { "value": "center", "label": "Centre" },
+        { "value": "flex-start", "label": "Left" }
+      ]
+    },
+    { "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on mobile", "default": false },
+
+    { "type": "header", "content": "Behaviour" },
+    { "type": "checkbox", "id": "autoplay", "label": "Rotate messages automatically", "default": true, "info": "Only applies when there is more than one message." },
+    { "type": "range", "id": "speed", "label": "Seconds per message", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 5 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show previous / next arrows", "default": true },
+    { "type": "checkbox", "id": "show_close", "label": "Show close button", "default": false },
+    { "type": "text", "id": "dismiss_version", "label": "Close button reset code", "default": "1", "info": "Visitors who closed the bar see it again when you change this value." }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Message", "default": "Complimentary design consultation with every nursery" },
+        { "type": "url", "id": "link", "label": "Link (optional)", "info": "Makes the whole message clickable." },
+        { "type": "text", "id": "link_label", "label": "Underlined link text (optional)", "info": "e.g. Book now" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Complimentary design consultation with every nursery" } },
+        { "type": "message", "settings": { "text": "Visit us in Chelsea & at Harrods, 4th floor" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

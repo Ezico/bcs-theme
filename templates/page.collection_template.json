@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "e395afcc-4979-405e-a737-86734d4b94a3": {
+      "type": "header-background",
+      "settings": {
+        "BannerD": "shopify://shop_images/BabyCot_070_1356_copy_1_1.png",
+        "BannerM": "shopify://shop_images/BabyCot_070_1356_copy_1_1.png",
+        "compact": true,
+        "intro": ""
+      }
+    },
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f": {
+      "type": "collection-grid-with-button",
+      "blocks": {
+        "1a886574-7038-49c8-b157-67988b69421c": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Kensington-Luxury-Nursery-Collection_ab4bf65e-827d-4f57-9ddb-32e953c41a9f.png",
+            "title": "",
+            "link": "shopify://collections/kensington",
+            "text": "Shop the Kensington Collection"
+          }
+        },
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/collection_cards_5_png.png",
+            "title": "",
+            "link": "shopify://collections/athens",
+            "text": "Shop the Athens Collection"
+          }
+        },
+        "55876bcb-9724-4914-b0b7-692a465759ba": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Tribeca-Luxury-Nursery-Furniture.png",
+            "title": "",
+            "link": "shopify://collections/tribeca",
+            "text": "Shop the Tribeca Collection"
+          }
+        },
+        "2fd98608-cb72-418a-92e8-244e3f9052bb": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Chelsea-Luxury-Nursery-Collection.png",
+            "title": "",
+            "link": "shopify://collections/chelsea",
+            "text": "Shop the Chelsea Collection"
+          }
+        },
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/Balmoral-Luxury-Nursery-Furniture.png",
+            "title": "",
+            "link": "shopify://collections/balmoral",
+            "text": "Shop the Balmoral Collection"
+          }
+        },
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/collection_cards_6_png.png",
+            "title": "",
+            "link": "shopify://collections/cadogan",
+            "text": "Shop the Cadogan Collection"
+          }
+        },
+        "heading_AFNT4A": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/RegencyLuxuryNurseryFurnitureSet1.png",
+            "title": "",
+            "link": "shopify://collections/regency",
+            "text": "Shop The Regency Collection"
+          }
+        },
+        "heading_PyqwLV": {
+          "type": "heading",
+          "settings": {
+            "image": "shopify://shop_images/notte-fatata-the-baby-cot-shop.png",
+            "title": "",
+            "link": "shopify://collections/notte-fatata",
+            "text": "Shop Notte Fatata"
+          }
+        }
+      },
+      "block_order": [
+        "1a886574-7038-49c8-b157-67988b69421c",
+        "9439c7cc-0fd4-49e8-b3e7-ff20f73b0f11",
+        "55876bcb-9724-4914-b0b7-692a465759ba",
+        "2fd98608-cb72-418a-92e8-244e3f9052bb",
+        "aee6ea68-0f26-4bc5-94ea-1410a7bcfef7",
+        "bbc735b2-bd34-4caf-b8b1-9af10c4f0676",
+        "heading_AFNT4A",
+        "heading_PyqwLV"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b": {
+      "type": "product-carousel",
+      "settings": {
+        "title": "SIMILAR PRODUCTS",
+        "showmore": true,
+        "collection": "bcs-cot-beds",
+        "products_to_show": 25,
+        "image_ratio": "square",
+        "image_shape": "default"
+      }
+    },
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031": {
+      "type": "homepage-video",
+      "settings": {
+        "header": "Note From Toks",
+        "body": "Our furniture collections—Chelsea, Tribeca, Balmoral, Kensington, Regency, Athens, and Notte Fatata—are thoughtfully crafted for the discerning parent who values both beauty and durability. Each piece is made from solid hardwood, ensuring longevity and timeless appeal, while non-toxic, sustainable paints protect your family’s health and the environment. These collections, which have a long history of craftsmanship, not only adhere to the highest standards of style but also to EU safety regulations, giving you peace of mind. Designed to enhance your child’s room with elegance, these pieces are the perfect blend of luxury, safety, and lasting quality.",
+        "embed": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/cZ_jHl8Brns?si=_kUqSFcQ6820_aZt\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+        "button": false,
+        "title": "Call now",
+        "button-link": "/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e395afcc-4979-405e-a737-86734d4b94a3",
+    "f400477a-0b97-4f76-9cde-98c95ce12a5f",
+    "362478b3-c584-4d4d-b2af-38d135f1fd1b",
+    "591d7526-05f3-4e5b-8bab-bca8bbe36031"
+  ]
+}

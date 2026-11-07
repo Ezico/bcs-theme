@@ -1,0 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "link_list_4Mg79i": {
+          "type": "link_list",
+          "settings": {
+            "heading": "COMPANY",
+            "menu": "company"
+          }
+        },
+        "link_list_Qpmk6R": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Resources",
+            "menu": "resources"
+          }
+        },
+        "link_list_dwH996": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Legal & Policies",
+            "menu": "legal"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_4Mg79i",
+        "link_list_Qpmk6R",
+        "link_list_dwH996"
+      ],
+      "settings": {
+        "openingTime": "<p><strong>Chelsea Boutique<\/strong><br\/>408 King's Road, Chelsea, London, <\/p><p>SW10 0LJ<\/p><p><strong><br\/>Opening Hours<\/strong><\/p><p>Mon-Sat: 10am to 6pm<br\/>Sun: Closed<br\/>⁠<a href=\"tel:+4420 3371 7530\" title=\"tel:+4420 3371 7530\"><br\/><\/a><\/p><p><\/p>",
+        "openingHarrold": "<p><strong>Harrods <\/strong><br\/>4th Floor<br\/>Brompton Road, <\/p><p>SW1X 7XL<\/p><p><\/p><p><strong><br\/>Opening Hours<\/strong><br\/>Mon-Sat: 10am to 9pm <\/p><p>Sun: 11:30am to 6pm<\/p><p><\/p>",
+        "msq_heading": "Stay connected",
+        "color_scheme": "background-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": false,
+        "margin_top": 36,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

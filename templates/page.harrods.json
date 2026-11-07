@@ -1,0 +1,325 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "bcs-hero",
+      "settings": {
+        "image": "shopify://shop_images/Harrods.jpg",
+        "overlay": 60,
+        "height_desktop": 560,
+        "height_mobile": 480,
+        "align": "left",
+        "eyebrow": "Harrods, Knightsbridge",
+        "heading": "Where Timeless Nursery Design Meets Iconic British Luxury",
+        "text": "<p>Step inside Harrods and discover a world of serene elegance for your little one.</p>",
+        "button_label": "Get directions",
+        "button_link": "https://maps.app.goo.gl/4ERZ5m7mrPSdx2g47?g_st=ic",
+        "button_bg": "#7a4a44",
+        "button_text": "#ffffff",
+        "button_2_label": "Book a consultation",
+        "button_2_link": "https://www.thebabycotshop.com/products/virtual-interior-design"
+      }
+    },
+    "visit": {
+      "type": "bcs-ways-to-work",
+      "blocks": {
+        "b1": {
+          "type": "option",
+          "settings": {
+            "label": "At Harrods",
+            "title": "Fourth Floor",
+            "text": "87–135 Brompton Road\nKnightsbridge, London SW1X 7XL",
+            "link_label": "Get directions",
+            "link": "https://www.google.com/maps/search/?api=1&query=Harrods+87-135+Brompton+Road+London+SW1X+7XL"
+          }
+        },
+        "b2": {
+          "type": "option",
+          "settings": {
+            "label": "Harrods opening hours",
+            "title": "Open daily",
+            "text": "Mon–Sat: 10am–9pm\nSun: 11:30am–6pm",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "option",
+          "settings": {
+            "label": "Our Chelsea boutique",
+            "title": "408 King's Road",
+            "text": "Chelsea, London SW10 0LJ\nMon–Sat: 10am–6pm\nSun: Closed",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "option",
+          "settings": {
+            "label": "Speak to us",
+            "title": "+44 2033 717530",
+            "text": "Our team can help you plan your visit or arrange a private appointment.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "Visit us"
+      }
+    },
+    "directions": {
+      "type": "bcs-directions",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Arrive at Harrods",
+            "text": "Harrods is located on Brompton Road in Knightsbridge. The nearest Underground station is Knightsbridge, on the Piccadilly line."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Make Your Way to the Fourth Floor",
+            "text": "Take the lifts or escalators to the Fourth Floor."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Look for Nursery Furniture & Prams",
+            "text": "Use the map to locate the Nursery Furniture & Prams section and look for The Baby Cot Shop marker. If you need directions, a member of the Harrods team will be happy to help."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "map": "shopify://shop_images/Harrods_Floor_4_Nursery_Map.png",
+        "map_position": "left",
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "Finding us",
+        "heading": "Find us on the Fourth Floor",
+        "address": "The Baby Cot Shop, Fourth Floor\nHarrods, 87–135 Brompton Road, Knightsbridge, London, SW1X 7XL",
+        "text": "<p>Planning a visit? You’ll find The Baby Cot Shop in the <strong>Nursery Furniture & Prams</strong> section on the Fourth Floor of Harrods. Use the map to locate our marked position and find your way to our concession.</p>",
+        "button_label": "Open in Google Maps",
+        "button_link": "https://maps.app.goo.gl/4ERZ5m7mrPSdx2g47?g_st=ic",
+        "button_2_label": "",
+        "button_2_link": ""
+      }
+    },
+    "gallery": {
+      "type": "bcs-gallery",
+      "blocks": {
+        "b1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/bcs_showroom_square.png",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/BCS_products_at_harrods.webp",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/BCS_at_harrods.webp",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/BCS_at_harrods_wide_view.webp",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "b5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Harrods.jpg",
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "bg_color": "#f1ece7",
+        "text_color": "#5f4843",
+        "eyebrow": "Inside the boutique",
+        "heading": "What to look out for when you arrive",
+        "text": ""
+      }
+    },
+    "find": {
+      "type": "bcs-design-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Harrods.jpg",
+            "bg_color": "#d9c8c0",
+            "title": "Signature Collections",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/baby-threads-bunny-cream-gift-set-682179.webp",
+            "bg_color": "#c4a69f",
+            "title": "Thoughtful Baby Gifts",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/nursery-interior-designer-london.png",
+            "bg_color": "#c3d0c6",
+            "title": "A Private Experience",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Savio_Firmino.png",
+            "bg_color": "#d8e9e1",
+            "title": "Luxury Nursery Room Design",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "bg_color": "#f1ece7",
+        "text_color": "#5f4843",
+        "eyebrow": "What you'll find at Harrods"
+      }
+    },
+    "buying": {
+      "type": "bcs-ways-to-work",
+      "blocks": {
+        "b1": {
+          "type": "option",
+          "settings": {
+            "label": "01",
+            "title": "Browse in the boutique",
+            "text": "See, touch, and compare our collections in person, with our team on hand to answer questions.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "option",
+          "settings": {
+            "label": "02",
+            "title": "Order with our team",
+            "text": "Cot beds, changing units, nursery seating, and decor are each made to order. Our team will guide you through fabrics and finishes.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "option",
+          "settings": {
+            "label": "03",
+            "title": "Delivery & aftercare",
+            "text": "Delivery timings, assembly, and other details will be confirmed. Our aftercare promise to you remains.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "eyebrow": "How buying at Harrods works"
+      }
+    },
+    "book": {
+      "type": "bcs-cta-banner",
+      "settings": {
+        "bg_color": "#f1ece8",
+        "text_color": "#5f4843",
+        "eyebrow": "Private appointments",
+        "heading": "Book a Private Consultation",
+        "text": "<p>During your consultation, we’ll answer any questions you have. We'll also take the time to understand your ideas, personal style, practical requirements, and aspirations for your room, and then provide expert guidance tailored to your needs.</p>",
+        "button_label": "Book a consultation",
+        "button_link": "https://www.thebabycotshop.com/products/virtual-interior-design",
+        "button_bg": "#7a4a44",
+        "button_text": "#ffffff",
+        "button_2_label": "",
+        "button_2_link": ""
+      }
+    },
+    "contact": {
+      "type": "bcs-contact-strip",
+      "settings": {
+        "bg_color": "#faf6f2",
+        "text_color": "#5f4843",
+        "address": "Fourth Floor, Harrods, 87–135 Brompton Road, Knightsbridge, London SW1X 7XL",
+        "phone": "+44 2033 717530",
+        "email": "design@thebabycotshop.com"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "visit",
+    "directions",
+    "gallery",
+    "find",
+    "buying",
+    "book",
+    "contact"
+  ]
+}
