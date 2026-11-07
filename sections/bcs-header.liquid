@@ -181,7 +181,10 @@
     --c-solid-text: {{ section.settings.color_solid_text }};
     --c-solid-border: {% if section.settings.show_border %}{{ section.settings.color_solid_border }}{% else %}transparent{% endif %};
     --c-clear-text: {{ section.settings.color_clear_text }};
-    --c-clear-border: {% if section.settings.show_border %}{{ section.settings.color_clear_text | color_modify: 'alpha', 0.35 }}{% else %}transparent{% endif %};
+    --c-clear-border: {% if section.settings.show_border %}{{ section.settings.color_clear_text | color_modify: 'alpha', 0.22 }}{% else %}transparent{% endif %};
+    {%- assign shade_alpha = section.settings.clear_shade | divided_by: 100.0 %}
+    --c-clear-shade: {{ section.settings.color_clear_shade | color_modify: 'alpha', shade_alpha }};
+    --c-clear-shade-end: {{ section.settings.color_clear_shade | color_modify: 'alpha', 0 }};
     --c-badge-bg: {{ section.settings.color_badge_bg }};
     --c-badge-text: {{ section.settings.color_badge_text }};
     --c-mega-bg: {{ section.settings.color_mega_bg }};
@@ -301,11 +304,13 @@
     transition: background-color .35s ease, color .35s ease, border-color .35s ease;
   }
   .bcs-header.is-overlay { position: absolute; top: 0; left: 0; right: 0; }
+  /* Over the hero: soft dark shade fading down + text shadow so white text stays readable (prototype). */
   .bcs-header.is-transparent {
-    background: transparent;
+    background: linear-gradient(var(--c-clear-shade, rgba(28,24,22,.5)), var(--c-clear-shade-end, rgba(28,24,22,0)));
     color: var(--c-clear-text, #fff);
-    border-bottom-color: var(--c-clear-border, rgba(255,255,255,.35));
+    border-bottom-color: var(--c-clear-border, rgba(255,255,255,.22));
   }
+  .bcs-header.is-transparent .bcs-header__bar { text-shadow: rgba(0, 0, 0, .35) 0 1px 14px; }
   .bcs-header a { color: inherit; text-decoration: none; }
 
   .bcs-header__bar {
@@ -345,12 +350,12 @@
   .bcs-burger { display: grid; }
 
   .bcs-cart-count {
-    position: absolute; right: 1px; bottom: 5px;
-    min-width: 14px; height: 14px; padding-inline: 3px;
+    position: absolute; right: 0; bottom: 4px;
+    min-width: 14px; height: 14px; padding-inline: 0;
     display: grid; place-items: center;
     border-radius: 999px;
-    background: var(--c-badge-bg, #F7EDEA); color: var(--c-badge-text, #7A5B50);
-    font-size: 9px; font-weight: 600; line-height: 1;
+    background: var(--c-badge-bg, #F7EDEA); color: var(--c-badge-text, #3B3838);
+    font-size: 8px; font-weight: 600; line-height: 1; text-shadow: none;
   }
   .bcs-header.hide-zero .bcs-cart-count[data-count="0"] { display: none; }
 
@@ -367,14 +372,18 @@
     .bcs-header__right .bcs-icon:first-child { margin-left: 0; }
 
     .bcs-nav { display: flex; align-items: center; gap: var(--nav-gap, 24px); }
+    /* Measured from the prototype's .desktop-nav: 10px, .04em, links 15px tall, the mega button 40px tall. */
+    .bcs-nav { min-height: 40px; }
     .bcs-nav__item { display: flex; align-items: center; }
     .bcs-nav__link {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 8px 0; border: 0; background: transparent; cursor: pointer;
-      color: inherit; font: inherit; font-size: var(--nav-fs, 13px);
-      font-weight: 300; letter-spacing: .03em; line-height: 1.2;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0; border: 0; background: transparent; cursor: pointer;
+      color: inherit; font: inherit; font-size: var(--nav-fs, 10px);
+      font-weight: 300; letter-spacing: .04em; line-height: 1.5;
     }
-    .bcs-nav__link.is-upper { text-transform: uppercase; font-weight: 600; letter-spacing: .06em; font-size: calc(var(--nav-fs, 13px) - 1px); }
+    .bcs-nav__link--mega { min-height: 40px; }
+    .bcs-nav__link.is-upper { text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
+    @media (hover: hover) { .bcs-nav a.bcs-nav__link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; } }
     .bcs-nav__link.is-underlined .bcs-nav__label { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
     .bcs-nav__link:hover { opacity: .7; }
     .bcs-nav__plus {
@@ -409,26 +418,27 @@
     .bcs-mega.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
     .bcs-mega__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; align-items: start; }
     .bcs-mega__heading {
-      margin: 0 0 31px;
+      margin: 0 0 20px;
       font-size: 10px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
       color: var(--c-mega-heading, #666);
     }
     .bcs-mega__list { list-style: none; margin: 0; padding: 0; }
     .bcs-mega__list--cols { columns: 2; column-gap: 10px; }
     .bcs-mega__list li { break-inside: avoid; margin: 0 0 12px; line-height: 20px; }
-    .bcs-mega__list a { font-size: 13px; font-weight: 300; color: var(--c-mega-link, #666); transition: color .2s ease, opacity .2s ease; }
-    .bcs-mega__list a:hover { opacity: .6; }
+    .bcs-mega__list a { font-size: 13px; font-weight: 300; color: var(--c-mega-link, #666); transition: color .2s ease; }
+    .bcs-mega__list a:hover { color: #7A5B50; }
 
-    .bcs-mega__card { display: block; overflow: hidden; border-radius: 10px; background: var(--c-card-bg, #F1EDE8); color: var(--c-mega-link, #666); }
-    .bcs-mega__card-media { display: block; aspect-ratio: 296 / 161; overflow: hidden; }
+    /* Featured card: 240px image with the title strip laid over its bottom edge (prototype .mega-feature). */
+    .bcs-mega__card { position: relative; display: block; height: 240px; overflow: hidden; border-radius: 10px; background: var(--c-card-bg, #F3EFEA); color: var(--c-solid-text, #3B3838); }
+    .bcs-mega__card-media { position: absolute; inset: 0; display: block; overflow: hidden; }
     .bcs-mega__card-media img, .bcs-mega__card-media svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
     .bcs-mega__card:hover .bcs-mega__card-media img { transform: scale(1.04); }
-    .bcs-mega__card-body { display: block; padding: 18px 15px 20px; }
+    .bcs-mega__card-body { position: absolute; left: 0; right: 0; bottom: 0; display: block; padding: 15px; background: var(--c-card-bg, #F3EFEA); }
     .bcs-mega__card-title {
       display: block; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-      font-size: 24px; font-weight: 400; line-height: 1.2; color: var(--c-solid-text, #3B3838);
+      font-size: 22px; font-weight: 300; line-height: 1.5; color: var(--c-solid-text, #3B3838);
     }
-    .bcs-mega__card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-solid-text, #3B3838); }
+    .bcs-mega__card-cta { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 9px; letter-spacing: .15em; color: var(--c-solid-text, #3B3838); }
   }
 
   /* ---------- Search panel ---------- */
@@ -459,21 +469,24 @@
     transition: transform .4s cubic-bezier(.22,.61,.36,1), visibility 0s linear .4s;
   }
   .bcs-drawer.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.22,.61,.36,1), visibility 0s; }
+  /* Measured from the prototype's mobile "Explore" panel (.drawer-heading / .mobile-nav). */
   .bcs-drawer__head {
     flex: none; display: flex; align-items: center; justify-content: space-between;
-    height: 60px; padding: 0 14px 0 21px;
+    min-height: 76px; box-sizing: border-box; padding: 0 12px 0 20px;
     border-bottom: 1px solid var(--c-drawer-line, #817C79);
   }
   .bcs-drawer__title { font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 26px; font-weight: 300; }
-  .bcs-drawer__body { flex: 1; overflow-y: auto; padding: 22px 30px 40px; -webkit-overflow-scrolling: touch; }
-  .bcs-drawer__link { display: block; padding: 11px 0; font-size: 16px; font-weight: 300; color: inherit; text-decoration: none; }
-  .bcs-drawer__group { margin: 0; }
+  .bcs-drawer__body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 22px; padding: 25px 30px 40px;
+  }
+  .bcs-drawer__link { display: block; padding: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: inherit; text-decoration: none; }
+  .bcs-drawer__group { display: contents; }
 
-  .bcs-acc { border-bottom: 1px solid var(--c-drawer-line, #817C79); padding: 8px 0 14px; }
-  .bcs-acc + .bcs-acc { padding-top: 14px; }
+  .bcs-acc { border-bottom: 1px solid var(--c-drawer-line, #817C79); padding: 0 0 20px; }
   .bcs-acc > summary {
     display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer;
-    padding: 8px 0; font-size: 16px; font-weight: 300;
+    padding: 0; font-size: 15px; font-weight: 300; line-height: 1.5;
   }
   .bcs-acc > summary::-webkit-details-marker { display: none; }
   .bcs-acc > summary::before {
@@ -482,10 +495,9 @@
     transition: transform .25s ease;
   }
   .bcs-acc[open] > summary::before { transform: rotate(90deg); }
-  .bcs-acc__list { list-style: none; margin: 0; padding: 4px 0 0 15px; }
-  .bcs-acc__list a { display: block; padding: 8px 0; font-size: 14px; font-weight: 300; color: inherit; text-decoration: none; }
-  .bcs-drawer__group > .bcs-drawer__link + .bcs-acc { margin-top: 4px; }
-  .bcs-drawer__foot { margin-top: 34px; font-size: 13px; font-weight: 300; line-height: 1.6; opacity: .9; }
+  .bcs-acc__list { list-style: none; margin: 0; padding: 0 0 0 15px; }
+  .bcs-acc__list a { display: block; margin-top: 17px; padding: 0; font-size: 13px; font-weight: 300; line-height: 1.5; color: inherit; text-decoration: none; }
+  .bcs-drawer__foot { margin-top: 20px; font-size: 12px; font-weight: 300; line-height: 1.7; }
 
   @media screen and (min-width: 990px) {
     .bcs-drawer { display: none; }
@@ -509,9 +521,37 @@
         this.scrolled = false;
         this.ticking = false;
 
+        // Desktop with a mouse: open on hover (prototype), close shortly after the pointer leaves the header.
+        // A click then keeps it open (no toggle-off right after hover); touch / keyboard click toggles.
+        this.canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
         this.triggers.forEach((t) =>
-          t.addEventListener('click', (e) => { e.stopPropagation(); this.toggleMega(t.dataset.megaTrigger); })
+          t.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = t.dataset.megaTrigger;
+            if (this.canHover.matches && e.detail > 0) this.openMega(id); else this.toggleMega(id);
+          })
         );
+        this.triggers.forEach((t) => {
+          const item = t.closest('.bcs-nav__item') || t;
+          item.addEventListener('mouseenter', () => {
+            if (!this.canHover.matches) return;
+            clearTimeout(this.leaveTimer);
+            this.openMega(t.dataset.megaTrigger);
+          });
+        });
+        this.querySelectorAll('.bcs-nav__item').forEach((item) => {
+          if (item.querySelector('[data-mega-trigger]')) return;
+          item.addEventListener('mouseenter', () => {
+            if (!this.canHover.matches) return;
+            this.closeMega();
+            this.update();
+          });
+        });
+        this.addEventListener('mouseenter', () => clearTimeout(this.leaveTimer));
+        this.addEventListener('mouseleave', () => {
+          if (!this.canHover.matches || !this.querySelector('.bcs-mega.is-open')) return;
+          this.leaveTimer = setTimeout(() => { this.closeMega(); this.update(); }, 200);
+        });
         this.querySelectorAll('[data-search-toggle]').forEach((b) =>
           b.addEventListener('click', (e) => { e.stopPropagation(); this.toggleSearch(); })
         );
@@ -664,7 +704,7 @@
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 200, "step": 2, "unit": "px", "default": 104 },
 
     { "type": "header", "content": "Navigation (desktop)" },
-    { "type": "range", "id": "nav_font_size", "label": "Font size", "min": 11, "max": 16, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "nav_font_size", "label": "Font size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 10, "info": "Prototype: 10px." },
     { "type": "range", "id": "nav_gap", "label": "Space between links", "min": 12, "max": 56, "step": 2, "unit": "px", "default": 24 },
 
     { "type": "header", "content": "Icons" },
@@ -683,17 +723,19 @@
 
     { "type": "header", "content": "Colours: header" },
     { "type": "color", "id": "color_clear_text", "label": "Text and icons over the hero", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_clear_shade", "label": "Shade behind the header over the hero", "default": "#1C1816" },
+    { "type": "range", "id": "clear_shade", "label": "Shade strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50, "info": "Fades from this strength at the top to clear at the bottom of the header." },
     { "type": "color", "id": "color_solid_bg", "label": "Solid background", "default": "#FFFFFF" },
     { "type": "color", "id": "color_solid_text", "label": "Solid text and icons", "default": "#3B3838" },
     { "type": "color", "id": "color_solid_border", "label": "Solid bottom line", "default": "#817C79" },
     { "type": "color", "id": "color_badge_bg", "label": "Bag count background", "default": "#F7EDEA" },
-    { "type": "color", "id": "color_badge_text", "label": "Bag count text", "default": "#7A5B50" },
+    { "type": "color", "id": "color_badge_text", "label": "Bag count text", "default": "#3B3838" },
 
     { "type": "header", "content": "Colours: mega menu" },
     { "type": "color", "id": "color_mega_bg", "label": "Panel background", "default": "#FFFFFF" },
     { "type": "color", "id": "color_mega_heading", "label": "Column headings", "default": "#666666" },
     { "type": "color", "id": "color_mega_link", "label": "Links", "default": "#666666" },
-    { "type": "color", "id": "color_card_bg", "label": "Featured card background", "default": "#F1EDE8" },
+    { "type": "color", "id": "color_card_bg", "label": "Featured card background", "default": "#F3EFEA" },
 
     { "type": "header", "content": "Colours: mobile menu" },
     { "type": "color", "id": "color_drawer_bg", "label": "Background", "default": "#FFFFFF" },

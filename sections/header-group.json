@@ -39,12 +39,15 @@
         "color_background": "#f7edea",
         "color_text": "#7a5b50",
         "color_border": "",
-        "font_size": 11,
-        "font_size_mobile": 10,
-        "letter_spacing": 12,
+        "font_size": 8,
+        "font_size_mobile": 7,
+        "letter_spacing": 15,
         "text_case": "uppercase",
         "font_weight": "400",
+        "layout": "inline",
+        "separator": "·",
         "height": 32,
+        "height_mobile": 28,
         "alignment": "center",
         "hide_on_mobile": false,
         "autoplay": true,
@@ -86,7 +89,7 @@
             "label": "Collections",
             "url": "/pages/collections",
             "uppercase": false,
-            "visibility": "all"
+            "visibility": "desktop"
           }
         },
         "nav-interior": {
@@ -134,7 +137,7 @@
         "invert_logo": true,
         "logo_width_desktop": 150,
         "logo_width_mobile": 104,
-        "nav_font_size": 13,
+        "nav_font_size": 10,
         "nav_gap": 24,
         "show_search": true,
         "search_placeholder": "Search the collection",
@@ -147,15 +150,17 @@
         "drawer_title": "Explore",
         "drawer_footer": "A beautiful beginning starts here.\nChelsea, London",
         "color_clear_text": "#ffffff",
+        "color_clear_shade": "#1c1816",
+        "clear_shade": 50,
         "color_solid_bg": "#ffffff",
         "color_solid_text": "#3b3838",
         "color_solid_border": "#817c79",
         "color_badge_bg": "#f7edea",
-        "color_badge_text": "#7a5b50",
+        "color_badge_text": "#3b3838",
         "color_mega_bg": "#ffffff",
         "color_mega_heading": "#666666",
         "color_mega_link": "#666666",
-        "color_card_bg": "#f1ede8",
+        "color_card_bg": "#f3efea",
         "color_drawer_bg": "#ffffff",
         "color_drawer_text": "#3b3838",
         "color_drawer_line": "#817c79"
@@ -183,8 +188,8 @@
         "color_bg": "#ffffff",
         "color_text": "#3b3838",
         "color_line": "#817c79",
-        "color_image_bg": "#ffffff",
-        "color_overlay": "#201c1a",
+        "color_image_bg": "#f3efea",
+        "color_overlay": "#3b3838",
         "overlay_opacity": 45
       }
     }

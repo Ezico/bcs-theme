@@ -367,6 +367,9 @@ img { height: auto; }
 .bcs-icon-btn:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
 .bcs-icon-btn[disabled] { opacity: .4; cursor: not-allowed; }
 
+/* Dawn's base.css has "button span { color: white }"; keep text inside our buttons the button's colour. */
+button[class*="bcs-"] span { color: inherit; }
+
 .bcs-btn--full { width: 100%; }
 .bcs-btn .bcs-arrow { width: 16px; height: 16px; flex: none; margin-left: 10px; }
 

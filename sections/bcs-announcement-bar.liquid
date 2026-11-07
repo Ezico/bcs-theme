@@ -7,8 +7,12 @@
 
 {%- liquid
   assign count = section.blocks.size
+  assign inline = false
+  if section.settings.layout == 'inline'
+    assign inline = true
+  endif
   assign multiple = false
-  if count > 1
+  if count > 1 and inline == false
     assign multiple = true
   endif
   assign dismiss_key = 'bcs-announce-dismissed'
@@ -22,8 +26,10 @@
       --ann-text: {{ section.settings.color_text }};
       {%- if section.settings.color_border != blank and section.settings.color_border.alpha > 0 %}
       --ann-border: {{ section.settings.color_border }};
+      --ann-bw: 1px;
       {%- endif %}
       --ann-height: {{ section.settings.height }}px;
+      --ann-height-m: {{ section.settings.height_mobile }}px;
       --ann-fs: {{ section.settings.font_size_mobile }}px;
       --ann-ls: {{ section.settings.letter_spacing | times: 0.01 }}em;
       --ann-fw: {{ section.settings.font_weight }};
@@ -48,6 +54,7 @@
     data-key="{{ dismiss_key }}"
     data-version="{{ section.settings.dismiss_version | escape }}"
     {% if multiple %}data-multiple{% endif %}
+    {% if inline %}data-inline{% endif %}
     {% if section.settings.show_close %}data-closable{% endif %}
   >
     <div class="bcs-announce__inner">
@@ -57,6 +64,23 @@
         </button>
       {%- endif -%}
 
+      {%- if inline -%}
+        {%- comment -%} All messages on one line, joined by the separator (prototype style). Mobile shows the first only. {%- endcomment -%}
+        <p class="bcs-announce__inline">
+          {%- for block in section.blocks -%}
+            <span class="bcs-announce__item{% unless forloop.first %} bcs-announce__item--more{% endunless %}" {{ block.shopify_attributes }}>
+              {%- unless forloop.first %}{{ section.settings.separator | escape }} {% endunless -%}
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="bcs-announce__link">{{ block.settings.text | escape }}
+                  {%- if block.settings.link_label != blank %} <span class="bcs-announce__cta">{{ block.settings.link_label | escape }}</span>{% endif -%}
+                </a>
+              {%- else -%}
+                {{ block.settings.text | escape }}
+              {%- endif -%}
+            </span>
+          {%- endfor -%}
+        </p>
+      {%- else -%}
       <div class="bcs-announce__track" {% if multiple %}aria-live="off"{% endif %}>
         {%- for block in section.blocks -%}
           <div
@@ -76,6 +100,7 @@
           </div>
         {%- endfor -%}
       </div>
+      {%- endif -%}
 
       {%- if multiple and section.settings.show_arrows -%}
         <button type="button" class="bcs-announce__btn bcs-announce__btn--next" data-next aria-label="Next announcement">
@@ -112,7 +137,7 @@
   .bcs-announce {
     background: var(--ann-bg, #F7EDEA);
     color: var(--ann-text, #7A5B50);
-    border-bottom: 1px solid var(--ann-border, transparent);
+    border-bottom: var(--ann-bw, 0px) solid var(--ann-border, transparent);
     font-family: var(--bcs-font-body, "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif);
     font-size: var(--ann-fs, 11px);
     font-weight: var(--ann-fw, 400);
@@ -186,6 +211,19 @@
 
   @media screen and (min-width: 990px) {
     .bcs-announce__inner { padding-inline: 64px; }
+  }
+
+  /* One-line layout (prototype): "Message one · Message two", 15px side padding. */
+  .bcs-announce .bcs-announce__inline {
+    flex: 1; margin: 0; padding-block: 4px; text-align: var(--ann-align, center);
+    text-transform: uppercase; color: inherit;
+  }
+  .bcs-announce[data-case="none"] .bcs-announce__inline { text-transform: none; }
+  .bcs-announce .bcs-announce__inline .bcs-announce__link { color: inherit; text-decoration: none; }
+  .bcs-announce[data-inline] .bcs-announce__inner { padding-inline: 15px; }
+  @media screen and (max-width: 767px) {
+    .bcs-announce .bcs-announce__item--more { display: none; }
+    .bcs-announce[data-inline] .bcs-announce__inner { min-height: var(--ann-height-m, var(--ann-height, 32px)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .bcs-announce__slide, .bcs-announce__slide.is-active { transition: none; }
@@ -272,8 +310,8 @@
     { "type": "color", "id": "color_border", "label": "Bottom border (clear the colour for none)" },
 
     { "type": "header", "content": "Typography" },
-    { "type": "range", "id": "font_size", "label": "Font size (desktop)", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
-    { "type": "range", "id": "font_size_mobile", "label": "Font size (mobile)", "min": 8, "max": 14, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "font_size", "label": "Font size (desktop)", "min": 7, "max": 16, "step": 1, "unit": "px", "default": 8, "info": "Prototype: 8px." },
+    { "type": "range", "id": "font_size_mobile", "label": "Font size (mobile)", "min": 6, "max": 14, "step": 1, "unit": "px", "default": 7, "info": "Prototype: 6.8px." },
     { "type": "range", "id": "letter_spacing", "label": "Letter spacing", "min": 0, "max": 30, "step": 1, "default": 12, "info": "12 = 0.12em" },
     {
       "type": "select", "id": "text_case", "label": "Text case", "default": "uppercase",
@@ -292,7 +330,16 @@
     },
 
     { "type": "header", "content": "Layout" },
+    {
+      "type": "select", "id": "layout", "label": "Show messages", "default": "inline",
+      "options": [
+        { "value": "inline", "label": "All on one line (mobile shows the first)" },
+        { "value": "rotate", "label": "One at a time (slider)" }
+      ]
+    },
+    { "type": "text", "id": "separator", "label": "Separator (one line layout)", "default": "·" },
     { "type": "range", "id": "height", "label": "Minimum height", "min": 24, "max": 64, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "height_mobile", "label": "Minimum height (mobile, one line layout)", "min": 24, "max": 64, "step": 2, "unit": "px", "default": 28 },
     {
       "type": "select", "id": "alignment", "label": "Text alignment", "default": "center",
       "options": [

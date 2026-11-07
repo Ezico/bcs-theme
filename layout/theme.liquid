@@ -703,6 +703,8 @@
       src="https://cdn.jsdelivr.net/npm/toastify-js"
     ></script> {% endcomment %}
     {%- if settings.predictive_search_enabled -%}
+      {%- comment -%} predictive-search.js extends SearchForm, which only the old Dawn header used to load. {%- endcomment -%}
+      <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
       <script
         src="{{ 'predictive-search.js' | asset_url }}"
         defer="defer"
