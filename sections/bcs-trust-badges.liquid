@@ -1,78 +1,156 @@
-{%- comment -%} "Luxury & safety": trust badges. sections/bcs-trust-badges.liquid {%- endcomment -%}
+{%- comment -%}
+  "Luxury & safety": split editorial panel + row of badges, measured from the prototype's
+  .editorial.green.reverse and .usp-row.
+  sections/bcs-trust-badges.liquid
+  - Top: half colour panel (eyebrow, heading, text, dark pill button) + half image (660px high on desktop).
+    Image side is editable. Stacks image-first under 768px.
+  - Bottom: badges (icon + small caps label) with thin dividers; 4 across -> 2 x 2 under 768px.
+{%- endcomment -%}
 {%- style -%}
   #bcs-trust-{{ section.id }} {
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
-    background: {{ section.settings.color_bg | default: '#FFFFFF' }};
-    --cols: {{ section.settings.columns }};
+    --panel-bg: {{ section.settings.color_panel }};
+    --panel-text: {{ section.settings.color_text }};
+    --row-bg: {{ section.settings.color_row }};
+    --row-line: {{ section.settings.color_divider }};
+    --img-h: {{ section.settings.image_height }}px;
+    --badges: {{ section.blocks.size | at_least: 1 }};
   }
 {%- endstyle -%}
-<section id="bcs-trust-{{ section.id }}" class="bcs-trust">
-  <div class="bcs-container">
-    <div class="bcs-section-head bcs-section-head--center">
-      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
-      {%- if section.settings.text != blank -%}<p class="bcs-body bcs-trust__intro">{{ section.settings.text | escape }}</p>{%- endif -%}
+<section id="bcs-trust-{{ section.id }}" class="bcs-trust{% if section.settings.image_side == 'left' %} bcs-trust--image-left{% endif %}">
+  <div class="bcs-trust__split">
+    <div class="bcs-trust__media">
+      {%- if section.settings.image != blank -%}
+        {% render 'bcs-image', image: section.settings.image, sizes: '(min-width: 768px) 50vw, 100vw', widths: '600,900,1200,1600,2000', class: 'bcs-trust__img' %}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-trust__img bcs-trust__placeholder' }}
+      {%- endif -%}
     </div>
-    <ul class="bcs-trust__grid" role="list">
+    <div class="bcs-trust__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-trust__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-trust__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bcs-trust__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="bcs-btn bcs-btn--dark bcs-trust__btn" href="{{ section.settings.button_url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="bcs-trust__row" role="list">
       {%- for block in section.blocks -%}
         <li class="bcs-trust__item" {{ block.shopify_attributes }}>
-          <div class="bcs-trust__icon">
-            {%- if block.settings.icon_image != blank -%}
-              {% render 'bcs-image', image: block.settings.icon_image, sizes: '64px', widths: '64,128,192' %}
-            {%- else -%}
+          {%- if block.settings.icon_image != blank -%}
+            {% render 'bcs-image', image: block.settings.icon_image, sizes: '29px', widths: '58,87', class: 'bcs-trust__icon' %}
+          {%- else -%}
+            <svg class="bcs-trust__icon" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               {%- case block.settings.icon -%}
-                {%- when 'shield' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-                {%- when 'leaf' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
-                {%- when 'hand' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 013 0v5m0-6.5a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v7c0 4-2.5 7-6.5 7S5 17 5 14v-2a1.5 1.5 0 013 0"/></svg>
-                {%- when 'truck' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
-                {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+                {%- when 'sparkle' -%}<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+                {%- when 'leaf' -%}<path d="M4 20C0 3 12 2 21 3c0 10-4 19-17 17Zm0 0L17 7"/>
+                {%- when 'truck' -%}<path d="M2 5h13v13H2V5Zm13 5h4l3 4v4h-7M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
+                {%- when 'heart' -%}<path d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13Z"/>
+                {%- else -%}<path d="m4 18 8-14 8 14H4Zm8-14v18M4 18l8 4 8-4"/>
               {%- endcase -%}
-            {%- endif -%}
-          </div>
-          <h3 class="bcs-trust__title">{{ block.settings.title | escape }}</h3>
-          {%- if block.settings.text != blank -%}<p class="bcs-small bcs-trust__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            </svg>
+          {%- endif -%}
+          <span class="bcs-eyebrow bcs-trust__label">{{ block.settings.title | escape }}</span>
         </li>
       {%- endfor -%}
     </ul>
-  </div>
+  {%- endif -%}
 </section>
 
 {% stylesheet %}
-  .bcs-trust__intro { max-width: 40em; margin: 16px auto 0; }
-  .bcs-trust__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 40px 32px; list-style: none; margin: 0; padding: 0; text-align: center; }
-  @media (max-width: 989px) { .bcs-trust__grid { grid-template-columns: repeat(2, 1fr); } }
-  .bcs-trust__icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 18px; color: var(--bcs-slate, #666); }
-  .bcs-trust__icon svg, .bcs-trust__icon img { width: 100%; height: 100%; object-fit: contain; }
-  .bcs-trust__title { margin: 0 0 8px; font-size: var(--bcs-btn-fs, 14px); font-weight: 400; letter-spacing: var(--bcs-btn-ls, .15em); text-transform: uppercase; line-height: 1.4; color: var(--bcs-slate, #666); }
-  .bcs-trust__text { margin: 0 auto; max-width: 20em; }
+  .bcs-trust .bcs-trust__split {
+    display: grid; grid-template-columns: 1fr 1fr; max-width: 1728px; margin: 0 auto;
+    background: var(--panel-bg, #DFEFEA); color: var(--panel-text, #4C665A);
+  }
+  .bcs-trust .bcs-trust__media { grid-area: 1 / 2; position: relative; height: var(--img-h, 660px); overflow: hidden; background: #E7E2DB; }
+  .bcs-trust.bcs-trust--image-left .bcs-trust__media { grid-area: 1 / 1; }
+  .bcs-trust .bcs-trust__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bcs-trust .bcs-trust__copy {
+    grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    padding: 70px clamp(35px, 7vw, 110px); min-width: 0;
+  }
+  .bcs-trust.bcs-trust--image-left .bcs-trust__copy { grid-area: 1 / 2; }
+  .bcs-trust .bcs-trust__eyebrow { margin: 0 0 25px; color: inherit; }
+  .bcs-trust .bcs-trust__heading { margin: 0; color: inherit; line-height: 1.12; }
+  .bcs-trust .bcs-trust__text { max-width: 430px; margin: 25px 0; font-size: 13px; line-height: 1.95; }
+
+  .bcs-trust .bcs-trust__row {
+    display: grid; grid-template-columns: repeat(var(--badges, 4), 1fr);
+    max-width: 1728px; margin: 0 auto; padding: 38px var(--bcs-gutter, 60px); list-style: none;
+    background: var(--row-bg, #F3F8F5); color: var(--panel-text, #4C665A); box-sizing: border-box;
+  }
+  .bcs-trust .bcs-trust__item {
+    display: flex; align-items: center; justify-content: center; gap: 20px; padding: 15px;
+    border-right: 1px solid var(--row-line, #C0CDC3);
+  }
+  .bcs-trust .bcs-trust__item:last-child { border-right: 0; }
+  .bcs-trust .bcs-trust__icon { display: block; flex: none; width: 29px; height: 29px; object-fit: contain; }
+  .bcs-trust .bcs-trust__label { margin: 0; color: inherit; font-size: 9px; letter-spacing: .12em; }
+
+  @media (max-width: 1279px) {
+    .bcs-trust .bcs-trust__media { height: calc(var(--img-h, 660px) * .879); }
+    .bcs-trust .bcs-trust__copy { padding: 50px 45px; }
+    .bcs-trust .bcs-trust__item { flex-direction: column; text-align: center; gap: 15px; }
+  }
+  @media (max-width: 1023px) {
+    .bcs-trust .bcs-trust__media { height: calc(var(--img-h, 660px) * .788); }
+    .bcs-trust .bcs-trust__copy { padding: 40px 30px; }
+    .bcs-trust .bcs-trust__heading { font-size: 38px; }
+    .bcs-trust .bcs-trust__text { font-size: 12px; }
+  }
+  @media (max-width: 767px) {
+    .bcs-trust .bcs-trust__split { grid-template-columns: 1fr; }
+    .bcs-trust .bcs-trust__media, .bcs-trust.bcs-trust--image-left .bcs-trust__media { grid-area: auto; height: auto; aspect-ratio: 4 / 4.5; }
+    .bcs-trust .bcs-trust__img { object-position: center 35%; }
+    .bcs-trust .bcs-trust__copy, .bcs-trust.bcs-trust--image-left .bcs-trust__copy { grid-area: auto; padding: 48px 28px; }
+    .bcs-trust .bcs-trust__heading { font-size: 39px; }
+    .bcs-trust .bcs-trust__eyebrow { font-size: 9px; margin-bottom: 20px; }
+    .bcs-trust .bcs-trust__text { font-size: 13px; margin: 23px 0; }
+    .bcs-trust .bcs-trust__btn { max-width: 100%; white-space: normal; text-align: center; }
+    .bcs-trust .bcs-trust__row { grid-template-columns: repeat(2, 1fr); padding: 15px 20px; }
+    .bcs-trust .bcs-trust__item { padding: 24px 10px; border-bottom: 1px solid var(--row-line, #C0CDC3); }
+    .bcs-trust .bcs-trust__item:nth-child(2n) { border-right: 0; }
+    .bcs-trust .bcs-trust__item:nth-last-child(-n + 2):nth-child(odd), .bcs-trust .bcs-trust__item:last-child { border-bottom: 0; }
+    .bcs-trust .bcs-trust__label { font-size: 8px; letter-spacing: .08em; }
+  }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "BCS Trust badges",
+  "name": "BCS Luxury & safety",
   "tag": "div",
+  "class": "bcs-trust-section",
+  "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small heading" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Luxury & safety" },
-    { "type": "textarea", "id": "text", "label": "Intro text", "default": "Beautiful design never compromises on safety. Every piece is made to the highest standards." },
-    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
-    { "type": "color", "id": "color_bg", "label": "Background", "default": "#FFFFFF" }
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape or square, at least 1440px wide." },
+    { "type": "select", "id": "image_side", "label": "Image side (desktop)", "default": "right", "options": [ { "value": "right", "label": "Right" }, { "value": "left", "label": "Left" } ] },
+    { "type": "range", "id": "image_height", "label": "Height (desktop)", "min": 400, "max": 900, "step": 10, "unit": "px", "default": 660 },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Luxury & safety" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Beautiful, and made\nto be lived with", "info": "Press Enter for a line break." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Little hands, sleepy mornings, stories before bed. Our nursery pieces are made for real family life, with carefully chosen, high-quality materials, non-toxic finishes and artisan details to treasure." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Discover the difference ↗", "info": "Clear to hide." },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "color_panel", "label": "Panel background", "default": "#DFEFEA" },
+    { "type": "color", "id": "color_text", "label": "Text and icons", "default": "#4C665A" },
+    { "type": "color", "id": "color_row", "label": "Badge row background", "default": "#F3F8F5" },
+    { "type": "color", "id": "color_divider", "label": "Badge dividers", "default": "#C0CDC3" }
   ],
   "blocks": [
     { "type": "badge", "name": "Badge", "settings": [
-      { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
-        { "value": "shield", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }, { "value": "hand", "label": "Hand" }, { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" } ] },
-      { "type": "image_picker", "id": "icon_image", "label": "Or upload your own icon", "info": "Replaces the icon above." },
-      { "type": "text", "id": "title", "label": "Title", "default": "Safety tested" },
-      { "type": "textarea", "id": "text", "label": "Text" } ] }
+      { "type": "select", "id": "icon", "label": "Icon", "default": "pyramid", "options": [
+        { "value": "pyramid", "label": "Handcrafted" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" },
+        { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" } ] },
+      { "type": "image_picker", "id": "icon_image", "label": "Or upload your own icon", "info": "Replaces the icon above. Square, shown at 29px." },
+      { "type": "text", "id": "title", "label": "Label", "default": "Handcrafted in Britain" } ] }
   ],
-  "presets": [{ "name": "BCS Trust badges", "blocks": [
-    { "type": "badge", "settings": { "icon": "shield", "title": "Safety tested", "text": "Tested to UK and EU safety standards." } },
-    { "type": "badge", "settings": { "icon": "leaf", "title": "Responsibly made", "text": "Sustainably sourced, non-toxic finishes." } },
-    { "type": "badge", "settings": { "icon": "hand", "title": "Handcrafted", "text": "Made with care by skilled craftspeople." } },
-    { "type": "badge", "settings": { "icon": "truck", "title": "Delivered with care", "text": "White-glove delivery and set-up." } }
+  "presets": [{ "name": "BCS Luxury & safety", "blocks": [
+    { "type": "badge", "settings": { "icon": "pyramid", "title": "Handcrafted in Britain" } },
+    { "type": "badge", "settings": { "icon": "sparkle", "title": "Personalised finishes" } },
+    { "type": "badge", "settings": { "icon": "leaf", "title": "Non-toxic materials" } },
+    { "type": "badge", "settings": { "icon": "truck", "title": "White-glove delivery" } }
   ] }]
 }
 {% endschema %}

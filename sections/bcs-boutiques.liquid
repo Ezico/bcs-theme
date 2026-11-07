@@ -1,69 +1,93 @@
-{%- comment -%} Chelsea boutique / Harrods corner cards. sections/bcs-boutiques.liquid {%- endcomment -%}
+{%- comment -%}
+  "Visit our Chelsea boutique", measured from the prototype's .visit.
+  sections/bcs-boutiques.liquid
+  - Image (460px high, 10px corners) left, copy right (1.2fr / 1fr, 70px gap), light warm background.
+  - Copy: eyebrow, heading, intro, address + hours, outline pill button, then a note under a thin rule
+    ("Now at Harrods").
+  - Stacks under 768px.
+{%- endcomment -%}
 {%- style -%}
   #bcs-boutiques-{{ section.id }} {
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --img-h: {{ section.settings.image_height }}px;
     {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
   }
 {%- endstyle -%}
-<section id="bcs-boutiques-{{ section.id }}" class="bcs-boutiques">
-  <div class="bcs-container">
-    <div class="bcs-section-head bcs-section-head--center">
-      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+<section id="bcs-boutiques-{{ section.id }}" class="bcs-visit bcs-section-pad">
+  <div class="bcs-container bcs-visit__grid">
+    <div class="bcs-visit__media">
+      {%- if section.settings.image != blank -%}
+        {% render 'bcs-image', image: section.settings.image, sizes: '(min-width: 768px) 55vw, 100vw', widths: '600,900,1200,1600', class: 'bcs-visit__img' %}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-visit__img bcs-visit__placeholder' }}
+      {%- endif -%}
     </div>
-    <div class="bcs-boutiques__grid">
-      {%- for block in section.blocks -%}
-        <article class="bcs-boutiques__card" {{ block.shopify_attributes }}>
-          <div class="bcs-media bcs-boutiques__media">
-            {%- if block.settings.image != blank -%}{% render 'bcs-image', image: block.settings.image, sizes: '(min-width: 750px) 50vw, 100vw', widths: '600,900,1200,1600' %}
-            {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-boutiques__placeholder' }}{%- endif -%}
-          </div>
-          <div class="bcs-boutiques__body">
-            {%- if block.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
-            <h3 class="bcs-h3">{{ block.settings.title | escape }}</h3>
-            {%- if block.settings.text != blank -%}<div class="bcs-small bcs-boutiques__text">{{ block.settings.text }}</div>{%- endif -%}
-            {%- if block.settings.button_label != blank -%}<a class="bcs-btn bcs-btn--secondary" href="{{ block.settings.button_url | default: '#' }}">{{ block.settings.button_label | escape }}</a>{%- endif -%}
-          </div>
-        </article>
-      {%- endfor -%}
+    <div class="bcs-visit__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-visit__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-visit__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bcs-visit__text">{{ section.settings.text | escape | newline_to_br }}</p>{%- endif -%}
+      {%- if section.settings.address != blank -%}<p class="bcs-visit__text">{{ section.settings.address | escape | newline_to_br }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="bcs-btn bcs-btn--outline-dark bcs-visit__btn" href="{{ section.settings.button_url | default: '#' }}"{% if section.settings.button_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.note_eyebrow != blank or section.settings.note_text != blank -%}
+        <div class="bcs-visit__note">
+          {%- if section.settings.note_eyebrow != blank -%}<p class="bcs-eyebrow bcs-visit__eyebrow">{{ section.settings.note_eyebrow | escape }}</p>{%- endif -%}
+          {%- if section.settings.note_text != blank -%}<p class="bcs-visit__small">{{ section.settings.note_text | escape | newline_to_br }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </section>
 
 {% stylesheet %}
-  .bcs-boutiques__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 32px); }
-  @media (max-width: 749px) { .bcs-boutiques__grid { grid-template-columns: 1fr; } }
-  .bcs-boutiques__media { aspect-ratio: 3 / 2; }
-  .bcs-boutiques__media img, .bcs-boutiques__placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .bcs-boutiques__body { padding: 28px 0 0; text-align: center; }
-  .bcs-boutiques__body .bcs-eyebrow { margin-bottom: 10px; }
-  .bcs-boutiques__text { margin: 12px auto 24px; max-width: 28em; }
-  .bcs-boutiques__text p { margin: 0 0 6px; }
+  .bcs-visit .bcs-visit__grid { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 70px; max-width: 1728px; }
+  .bcs-visit .bcs-visit__media { position: relative; height: var(--img-h, 460px); overflow: hidden; border-radius: 10px; background: #E7E2DB; }
+  .bcs-visit .bcs-visit__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bcs-visit .bcs-visit__copy { min-width: 0; }
+  .bcs-visit .bcs-visit__eyebrow { margin: 0; }
+  .bcs-visit .bcs-visit__heading { margin: 20px 0; }
+  .bcs-visit .bcs-visit__text { margin: 18px 0; font-size: 13px; line-height: 1.85; }
+  .bcs-visit .bcs-visit__btn { margin-top: 8px; }
+  .bcs-visit .bcs-visit__note { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--bcs-line, #817C79); }
+  .bcs-visit .bcs-visit__small { margin: 18px 0; font-size: 12px; line-height: 1.85; }
+  @media (max-width: 1279px) { .bcs-visit .bcs-visit__grid { gap: 45px; } }
+  @media (max-width: 1023px) {
+    .bcs-visit .bcs-visit__grid { gap: 35px; }
+    .bcs-visit .bcs-visit__media { height: calc(var(--img-h, 460px) * .87); }
+    .bcs-visit .bcs-visit__heading { font-size: 36px; }
+  }
+  @media (max-width: 767px) {
+    .bcs-visit .bcs-visit__grid { grid-template-columns: 1fr; gap: 30px; }
+    .bcs-visit .bcs-visit__media { height: auto; aspect-ratio: 1.3 / 1; }
+    .bcs-visit .bcs-visit__copy { padding: 0 5px; }
+    .bcs-visit .bcs-visit__heading { font-size: 38px; }
+  }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "BCS Boutiques",
+  "name": "BCS Boutique",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Visit us" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Two London showrooms" },
-    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
-    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." }
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape, about 1400 × 940." },
+    { "type": "range", "id": "image_height", "label": "Image height (desktop)", "min": 300, "max": 700, "step": 10, "unit": "px", "default": 460 },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A warm welcome awaits" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Visit our Chelsea boutique" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Come and feel the fabrics, explore the finishes and imagine their little world with us." },
+    { "type": "textarea", "id": "address", "label": "Address and opening hours", "default": "408 King’s Road, Chelsea, London SW10 0LJ\nMonday–Saturday, 10am–6pm", "info": "Press Enter for a new line." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get directions ↗", "info": "Clear to hide." },
+    { "type": "url", "id": "button_url", "label": "Button link", "info": "e.g. a Google Maps link to the boutique." },
+    { "type": "checkbox", "id": "button_new_tab", "label": "Open the link in a new tab", "default": true },
+    { "type": "header", "content": "Note under the line" },
+    { "type": "text", "id": "note_eyebrow", "label": "Small heading", "default": "Now at Harrods", "info": "Clear both fields to hide the note." },
+    { "type": "textarea", "id": "note_text", "label": "Text", "default": "Fourth Floor, Brompton Road, Knightsbridge.\nA little piece of our world, in an iconic London home." },
+    { "type": "header", "content": "Spacing and colour" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#FAF9F7" }
   ],
-  "blocks": [
-    { "type": "boutique", "name": "Boutique", "settings": [
-      { "type": "image_picker", "id": "image", "label": "Image" },
-      { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Chelsea" },
-      { "type": "text", "id": "title", "label": "Title", "default": "The Chelsea Boutique" },
-      { "type": "richtext", "id": "text", "label": "Address and opening hours", "default": "<p>Address and opening hours</p>" },
-      { "type": "text", "id": "button_label", "label": "Button label", "default": "Visit the boutique" },
-      { "type": "url", "id": "button_url", "label": "Button link" } ] }
-  ],
-  "presets": [{ "name": "BCS Boutiques", "blocks": [
-    { "type": "boutique", "settings": { "eyebrow": "Chelsea", "title": "The Chelsea Boutique", "button_label": "Visit the boutique" } },
-    { "type": "boutique", "settings": { "eyebrow": "Harrods", "title": "Harrods, 4th floor", "button_label": "Visit Harrods corner" } }
-  ] }]
+  "presets": [{ "name": "BCS Boutique" }]
 }
 {% endschema %}

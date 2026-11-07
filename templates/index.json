@@ -164,11 +164,19 @@
         "collection": "luxury-baby-cots",
         "limit": 8,
         "per_view": 4,
-        "hover_image": true,
         "link_label": "View all pieces",
         "link_url": "",
-        "padding_top": 80,
-        "padding_bottom": 80,
+        "show_arrows": true,
+        "show_bar": true,
+        "color_bar": "#c0b6a8",
+        "hover_image": true,
+        "show_price": false,
+        "show_wishlist": true,
+        "show_quick_add": true,
+        "add_label": "Add to bag",
+        "options_label": "Choose options",
+        "padding_top": 90,
+        "padding_bottom": 90,
         "color_bg": ""
       }
     },
@@ -190,6 +198,140 @@
         "color_text": "#7a5b50",
         "color_eyebrow": "#7a5b50"
       }
+    },
+    "bcs_collection_grid_Fv7Kq2": {
+      "type": "bcs-collection-grid",
+      "blocks": {
+        "collection_Bal1mo": { "type": "collection", "settings": { "title": "Balmoral", "link": "" } },
+        "collection_Che1se": { "type": "collection", "settings": { "title": "Chelsea", "link": "" } },
+        "collection_Ken1si": { "type": "collection", "settings": { "title": "Kensington", "link": "" } },
+        "collection_Tri1be": { "type": "collection", "settings": { "title": "Tribeca", "link": "" } }
+      },
+      "block_order": ["collection_Bal1mo", "collection_Che1se", "collection_Ken1si", "collection_Tri1be"],
+      "name": "BCS Collection grid",
+      "settings": {
+        "eyebrow": "Timeless by nature",
+        "heading": "Find your forever collection",
+        "link_label": "Explore the collections",
+        "link_url": "",
+        "small_label": "The collection",
+        "cta": "Discover",
+        "columns": 4,
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "color_text": "#ffffff",
+        "color_bg": ""
+      }
+    },
+    "bcs_trust_badges_Lx9Saf": {
+      "type": "bcs-trust-badges",
+      "blocks": {
+        "badge_Hand01": { "type": "badge", "settings": { "icon": "pyramid", "title": "Handcrafted in Britain" } },
+        "badge_Pers02": { "type": "badge", "settings": { "icon": "sparkle", "title": "Personalised finishes" } },
+        "badge_Leaf03": { "type": "badge", "settings": { "icon": "leaf", "title": "Non-toxic materials" } },
+        "badge_Deli04": { "type": "badge", "settings": { "icon": "truck", "title": "White-glove delivery" } }
+      },
+      "block_order": ["badge_Hand01", "badge_Pers02", "badge_Leaf03", "badge_Deli04"],
+      "name": "BCS Luxury & safety",
+      "settings": {
+        "image": "shopify://shop_images/nursery-sage-cot.jpg",
+        "image_side": "right",
+        "image_height": 660,
+        "eyebrow": "Luxury & safety",
+        "heading": "Beautiful, and made\nto be lived with",
+        "text": "Little hands, sleepy mornings, stories before bed. Our nursery pieces are made for real family life, with carefully chosen, high-quality materials, non-toxic finishes and artisan details to treasure.",
+        "button_label": "Discover the difference ↗",
+        "button_url": "",
+        "color_panel": "#dfefea",
+        "color_text": "#4c665a",
+        "color_row": "#f3f8f5",
+        "color_divider": "#c0cdc3"
+      }
+    },
+    "bcs_product_grid_Nw3Chp": {
+      "type": "bcs-product-grid",
+      "name": "BCS Product grid",
+      "settings": {
+        "eyebrow": "Something lovely has arrived",
+        "heading": "New chapters, new favourites",
+        "collection": "",
+        "limit": 4,
+        "columns": 4,
+        "link_label": "Discover new arrivals",
+        "link_url": "",
+        "hover_image": true,
+        "show_price": false,
+        "show_wishlist": true,
+        "show_quick_add": true,
+        "add_label": "Add to bag",
+        "options_label": "Choose options",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "color_bg": ""
+      }
+    },
+    "bcs_boutiques_Vs8Chl": {
+      "type": "bcs-boutiques",
+      "name": "BCS Boutique",
+      "settings": {
+        "image_height": 460,
+        "eyebrow": "A warm welcome awaits",
+        "heading": "Visit our Chelsea boutique",
+        "text": "Come and feel the fabrics, explore the finishes and imagine their little world with us.",
+        "address": "408 King’s Road, Chelsea, London SW10 0LJ\nMonday–Saturday, 10am–6pm",
+        "button_label": "Get directions ↗",
+        "button_url": "https://www.google.com/maps/search/?api=1&query=The+Baby+Cot+Shop+Chelsea+London",
+        "button_new_tab": true,
+        "note_eyebrow": "Now at Harrods",
+        "note_text": "Fourth Floor, Brompton Road, Knightsbridge.\nA little piece of our world, in an iconic London home.",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "color_bg": "#faf9f7"
+      }
+    },
+    "bcs_press_strip_Pr5Elv": {
+      "type": "bcs-press-strip",
+      "blocks": {
+        "logo_Elle01": { "type": "logo", "settings": { "name": "Elle", "sub": "Decoration", "link": "" } },
+        "logo_Tatl02": { "type": "logo", "settings": { "name": "Tatler", "sub": "", "link": "" } },
+        "logo_Vogu03": { "type": "logo", "settings": { "name": "Vogue", "sub": "Living", "link": "" } },
+        "logo_Harr04": { "type": "logo", "settings": { "name": "Harrods", "sub": "", "link": "" } }
+      },
+      "block_order": ["logo_Elle01", "logo_Tatl02", "logo_Vogu03", "logo_Harr04"],
+      "name": "BCS Press strip",
+      "settings": {
+        "heading": "As featured in",
+        "color_names": "#666666",
+        "logo_height": 40,
+        "padding_top": 60,
+        "padding_bottom": 65,
+        "color_bg": ""
+      }
+    },
+    "bcs_instagram_Ig6Glm": {
+      "type": "bcs-instagram",
+      "blocks": {
+        "post_Ig0001": { "type": "post", "settings": { "link": "" } },
+        "post_Ig0002": { "type": "post", "settings": { "image": "shopify://shop_images/mother-and-baby.jpg", "link": "" } },
+        "post_Ig0003": { "type": "post", "settings": { "link": "" } },
+        "post_Ig0004": { "type": "post", "settings": { "link": "" } },
+        "post_Ig0005": { "type": "post", "settings": { "image": "shopify://shop_images/nursery-sage-cot.jpg", "link": "" } },
+        "post_Ig0006": { "type": "post", "settings": { "link": "" } }
+      },
+      "block_order": ["post_Ig0001", "post_Ig0002", "post_Ig0003", "post_Ig0004", "post_Ig0005", "post_Ig0006"],
+      "name": "BCS Instagram grid",
+      "settings": {
+        "eyebrow": "Little glimpses of our world",
+        "heading": "@thebabycotshop",
+        "handle": "thebabycotshop",
+        "profile_url": "",
+        "link_label": "Follow along ↗",
+        "tile_label": "Explore The Baby Cot Shop on Instagram",
+        "columns": 6,
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "color_bg": ""
+      }
     }
   },
   "order": [
@@ -197,6 +339,12 @@
     "bcs_statement_Xq4TqU",
     "bcs_category_tiles_XG3hc3",
     "bcs_product_carousel_FAKMYg",
-    "bcs_banner_M8Wjrx"
+    "bcs_banner_M8Wjrx",
+    "bcs_collection_grid_Fv7Kq2",
+    "bcs_trust_badges_Lx9Saf",
+    "bcs_product_grid_Nw3Chp",
+    "bcs_boutiques_Vs8Chl",
+    "bcs_press_strip_Pr5Elv",
+    "bcs_instagram_Ig6Glm"
   ]
 }
