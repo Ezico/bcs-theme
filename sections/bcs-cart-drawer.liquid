@@ -16,6 +16,8 @@
 
 {%- assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 -%}
 {%- style -%}
+  /* Above the sticky header (z 50). Dawn gives header-group sections z-index 4, so this needs the ID. */
+  #shopify-section-{{ section.id }} { position: relative; z-index: 200; }
   #bcs-cart-{{ section.id }} {
     --cart-w: {{ section.settings.width }}px;
     --cart-bg: {{ section.settings.color_bg }};
@@ -83,8 +85,9 @@
   }
   bcs-cart-drawer.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
 
-  .bcs-cart__overlay {
-    position: absolute; inset: 0;
+  /* Two classes so Dawn's "div:empty { display: none }" can't hide the overlay. */
+  .bcs-cart .bcs-cart__overlay {
+    display: block; position: absolute; inset: 0;
     background: var(--cart-overlay, rgba(32,28,26,.45));
     opacity: 0; transition: opacity .4s ease;
   }
@@ -97,7 +100,7 @@
     background: var(--cart-bg, #fff);
     overflow-y: auto; overscroll-behavior: contain;
     transform: translateX(100%);
-    transition: transform .45s cubic-bezier(.22,.61,.36,1);
+    transition: transform .35s ease;
     -webkit-overflow-scrolling: touch;
   }
   .bcs-cart.is-open .bcs-cart__panel { transform: none; }
@@ -109,9 +112,10 @@
     background: var(--cart-bg, #fff);
     border-bottom: 1px solid var(--cart-line, #817C79);
   }
-  .bcs-cart__title {
+  /* Headings set every typographic property so site-wide h2/h3 rules (e.g. contact.css) can't change them. */
+  .bcs-cart .bcs-cart__title {
     margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-    font-size: 29px; font-weight: 300; line-height: 1.1; color: inherit;
+    font-size: 29px; font-weight: 300; line-height: 1.1; color: inherit; text-transform: none; letter-spacing: normal;
   }
   .bcs-cart__close {
     display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
@@ -119,9 +123,10 @@
   }
   .bcs-cart__close:hover { opacity: .6; }
 
-  .bcs-cart__main { flex: none; padding: 28px 30px 0; }
-  .bcs-cart__foot { flex: none; padding: 0 30px 40px; }
-  .bcs-cart.is-empty .bcs-cart__main { flex: 1; display: grid; align-content: center; padding-bottom: 60px; }
+  /* Measured from the prototype's .drawer-content / .bag-item / .bag-total */
+  .bcs-cart__main { flex: none; padding: 25px 30px 0; }
+  .bcs-cart__foot { flex: none; padding: 0 30px 25px; }
+  .bcs-cart.is-empty .bcs-cart__main { padding-bottom: 25px; }
   .bcs-cart.is-empty .bcs-cart__foot { display: none; }
 
   .bcs-cart.has-sticky-foot .bcs-cart__panel { overflow: hidden; }
@@ -134,34 +139,34 @@
   }
   .bcs-cart__message[hidden] { display: none; }
 
-  .bcs-cart__tone { margin: 0 0 14px; font-size: 12px; font-weight: 300; }
+  .bcs-cart__tone { margin: 0; font-size: 12px; font-weight: 300; line-height: 1.7; }
 
   /* ---------- Lines ---------- */
   .bcs-cart__lines { list-style: none; margin: 0; padding: 0; }
   .bcs-cart-line {
     display: grid; grid-template-columns: 110px 1fr; gap: 20px;
-    padding: 20px 0 30px; border-bottom: 1px solid var(--cart-line, #817C79);
+    padding: 26px 0; border-bottom: 1px solid var(--cart-line, #817C79);
     transition: opacity .25s ease;
   }
-  .bcs-cart-line__media { display: block; aspect-ratio: 4 / 5; background: var(--cart-img-bg, #fff); overflow: hidden; }
-  .bcs-cart-line__media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .bcs-cart-line__info { min-width: 0; padding-top: 2px; }
+  .bcs-cart-line__media { display: block; width: 110px; height: 140px; border-radius: 5px; background: var(--cart-img-bg, #F3EFEA); overflow: hidden; }
+  .bcs-cart-line__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bcs-cart-line__info { min-width: 0; }
   .bcs-cart-line__name {
     display: block; color: inherit; text-decoration: none;
-    font-size: 10px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5;
+    font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; line-height: 1.6;
   }
-  .bcs-cart-line__meta { margin: 4px 0 0; font-size: 12px; font-weight: 300; opacity: .8; line-height: 1.5; }
+  .bcs-cart-line__meta { margin: 6px 0 0; font-size: 10px; font-weight: 300; line-height: 1.6; }
   .bcs-cart-line__price {
-    margin-top: 14px;
+    margin: 8px 0;
     font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-    font-size: 21px; font-weight: 300; line-height: 1.2;
+    font-size: 21px; font-weight: 300; line-height: 1.5;
   }
   .bcs-cart-line__price s { font-size: 16px; opacity: .55; margin-right: 6px; }
-  .bcs-cart-line__actions { display: flex; align-items: center; gap: 18px; margin-top: 16px; flex-wrap: wrap; }
+  .bcs-cart-line__actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
   .bcs-qty {
-    display: inline-flex; align-items: center; height: 40px;
-    border: 1px solid currentColor; border-radius: 999px; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: space-between; width: 120px; height: 42px; box-sizing: border-box;
+    border: 1px solid var(--cart-line, #817C79); border-radius: 999px; overflow: hidden;
   }
   .bcs-qty__btn {
     display: grid; place-items: center; width: 40px; height: 100%; padding: 0;
@@ -170,8 +175,8 @@
   .bcs-qty__btn:hover { opacity: .55; }
   .bcs-qty__btn:disabled { opacity: .3; cursor: default; }
   .bcs-qty__input {
-    width: 40px; height: 100%; padding: 0; border: 0; background: transparent;
-    color: inherit; text-align: center; font: inherit; font-size: 13px; font-weight: 400;
+    width: 30px; height: 100%; padding: 0; border: 0; background: transparent;
+    color: inherit; text-align: center; font: inherit; font-size: 11px; font-weight: 300;
     -moz-appearance: textfield; appearance: textfield;
   }
   .bcs-qty__input::-webkit-outer-spin-button, .bcs-qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -185,37 +190,41 @@
   .bcs-cart.is-busy .bcs-cart-line { opacity: .55; pointer-events: none; }
 
   /* ---------- Footer ---------- */
-  .bcs-cart__subtotal { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 50px; }
+  .bcs-cart__subtotal { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 35px; }
   .bcs-cart.has-sticky-foot .bcs-cart__subtotal { margin-top: 0; }
   .bcs-cart__subtotal-label { font-size: 12px; font-weight: 300; }
   .bcs-cart__subtotal-value {
     font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-    font-size: 26px; font-weight: 300; line-height: 1.1;
+    font-size: 28px; font-weight: 300; letter-spacing: .05em; line-height: 1.5;
   }
-  .bcs-cart__note { margin: 22px 0 0; font-size: 12px; font-weight: 300; line-height: 1.6; }
-  .bcs-cart__actions { display: grid; gap: 12px; margin-top: 24px; }
+  .bcs-cart__note { margin: 15px 0 25px; font-size: 12px; font-weight: 300; line-height: 1.7; }
+  .bcs-cart__actions { display: grid; gap: 12px; }
   .bcs-cart__actions form { margin: 0; }
 
-  .bcs-cart__actions .bcs-btn { width: 100%; }
-  .bcs-cart__actions .bcs-btn svg, .bcs-cart__empty .bcs-btn svg { width: 16px; height: 16px; flex: none; margin-left: 10px; }
+  .bcs-cart .bcs-cart__actions .bcs-btn { width: 100%; letter-spacing: .06em; }
+  .bcs-cart .bcs-cart__actions .bcs-btn svg { width: 16px; height: 16px; flex: none; margin-left: 0; }
 
   /* ---------- Empty ---------- */
-  .bcs-cart__empty { text-align: center; padding-inline: 10px; }
-  .bcs-cart__empty-icon { width: 36px; height: 36px; margin: 0 auto 28px; display: block; }
-  .bcs-cart__empty-title {
-    margin: 0 auto 22px; max-width: 12em;
-    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-    font-size: 36px; font-weight: 300; line-height: 1.1;
+  .bcs-cart__empty { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 70px 0; text-align: center; }
+  .bcs-cart__empty-icon { width: 38px; height: 38px; display: block; }
+  .bcs-cart .bcs-cart__empty-title {
+    margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 36px; font-weight: 300; line-height: 1.07; color: inherit; text-transform: none; letter-spacing: normal;
   }
-  .bcs-cart__empty-text { margin: 0 0 32px; font-size: 13px; font-weight: 300; }
+  .bcs-cart__empty-text { margin: 0; max-width: 480px; font-size: 13px; font-weight: 300; }
+  .bcs-cart .bcs-cart__empty .bcs-btn { letter-spacing: .06em; }
 
-  @media screen and (max-width: 749px) {
-    .bcs-cart__head { padding-inline: 20px 12px; min-height: 72px; }
-    .bcs-cart__main { padding-inline: 20px; }
-    .bcs-cart__foot { padding-inline: 20px; }
+  @media screen and (max-width: 767px) {
+    .bcs-cart__head { padding: 18px 12px 18px 20px; min-height: 0; }
+    .bcs-cart .bcs-cart__title { font-size: 26px; }
+    .bcs-cart__main { padding: 24px 20px 0; }
+    .bcs-cart__foot { padding-inline: 20px; padding-bottom: 24px; }
     .bcs-cart__message { padding-inline: 20px; }
-    .bcs-cart-line { grid-template-columns: 92px 1fr; gap: 16px; }
-    .bcs-cart__empty-title { font-size: 30px; }
+    .bcs-cart-line { grid-template-columns: 95px 1fr; gap: 15px; }
+    .bcs-cart-line__media { width: 95px; height: 125px; }
+    .bcs-cart-line__name { font-size: 9px; }
+    .bcs-cart .bcs-cart__empty-title { font-size: 33px; }
+    .bcs-cart__empty-text { font-size: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .bcs-cart__overlay, .bcs-cart__panel, .bcs-cart-line { transition: none; }
@@ -251,7 +260,8 @@
      Forms posting to /cart/add are intercepted automatically (add data-no-ajax to opt out).
      ========================================================================== */
   (function () {
-    if (window.updateCart) return;
+    // Only skip if this API is already installed (it has .add). Older theme scripts used the same global name.
+    if (window.updateCart && window.updateCart.add) return;
 
     const root = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
     const PATHS = { get: 'cart.js', add: 'cart/add.js', change: 'cart/change.js', update: 'cart/update.js', clear: 'cart/clear.js' };
@@ -414,6 +424,14 @@
 
     window.addEventListener('pageshow', (e) => { if (e.persisted) updateCart(); });
 
+    // Keep the bag fresh without polling: re-read /cart.js once when the visitor comes back to the tab
+    // (the cart may have changed in another tab), at most once every 15 seconds.
+    let lastSync = Date.now();
+    document.addEventListener('cart:updated', () => { lastSync = Date.now(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSync > 15000) updateCart().catch(() => {});
+    });
+
     /* ---------- Drawer element ---------- */
     class BcsCartDrawer extends HTMLElement {
       connectedCallback() {
@@ -498,15 +516,15 @@
         const focusId = active && this.contains(active) ? active.getAttribute('data-focus-id') : null;
 
         this.classList.toggle('is-empty', empty);
-        const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M16 7l5 5-5 5"/></svg>';
+        const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg>';
 
         if (empty) {
           this.mainEl.innerHTML =
             '<div class="bcs-cart__empty">' +
-              '<svg class="bcs-cart__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.1 11.5H6.1L5 8.5z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>' +
+              '<svg class="bcs-cart__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7Zm4 0V5a4 4 0 0 1 8 0v2"/></svg>' +
               '<h3 class="bcs-cart__empty-title">' + esc(L.emptyHeading) + '</h3>' +
               '<p class="bcs-cart__empty-text">' + esc(L.emptyText) + '</p>' +
-              '<a class="bcs-btn" href="' + esc(this.cfg.emptyUrl) + '">' + esc(L.emptyButton) + '</a>' +
+              '<a class="bcs-btn bcs-btn--dark" href="' + esc(this.cfg.emptyUrl) + '">' + esc(L.emptyButton) + '</a>' +
             '</div>';
           this.footEl.innerHTML = '';
           return;
@@ -534,9 +552,9 @@
                 '<div class="bcs-cart-line__price">' + price + '</div>' +
                 '<div class="bcs-cart-line__actions">' +
                   '<div class="bcs-qty">' +
-                    '<button type="button" class="bcs-qty__btn" data-qty="minus" data-focus-id="minus-' + k + '" aria-label="Decrease quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>' +
+                    '<button type="button" class="bcs-qty__btn" data-qty="minus" data-focus-id="minus-' + k + '" aria-label="Decrease quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/></svg></button>' +
                     '<input class="bcs-qty__input" type="number" inputmode="numeric" min="0" value="' + item.quantity + '" data-focus-id="input-' + k + '" aria-label="Quantity of ' + t + '">' +
-                    '<button type="button" class="bcs-qty__btn" data-qty="plus" data-focus-id="plus-' + k + '" aria-label="Increase quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' +
+                    '<button type="button" class="bcs-qty__btn" data-qty="plus" data-focus-id="plus-' + k + '" aria-label="Increase quantity of ' + t + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>' +
                   '</div>' +
                   (this.cfg.showRemove ? '<button type="button" class="bcs-cart-line__remove" data-qty="remove" data-focus-id="remove-' + k + '">' + esc(L.remove) + '</button>' : '') +
                 '</div>' +
@@ -552,8 +570,8 @@
           '<div class="bcs-cart__subtotal"><span class="bcs-cart__subtotal-label">' + esc(L.subtotal) + '</span><span class="bcs-cart__subtotal-value" data-cart-total>' + money(cart.total_price, cart) + '</span></div>' +
           (L.note ? '<p class="bcs-cart__note">' + esc(L.note) + '</p>' : '') +
           '<div class="bcs-cart__actions">' +
-            '<form action="' + esc(this.cfg.cartUrl) + '" method="post"><button type="submit" name="checkout" class="bcs-btn">' + esc(L.checkout) + ' ' + arrow + '</button></form>' +
-            '<button type="button" class="bcs-btn bcs-btn--secondary" data-cart-close>' + esc(L.continue) + '</button>' +
+            '<form action="' + esc(this.cfg.cartUrl) + '" method="post"><button type="submit" name="checkout" class="bcs-btn bcs-btn--dark">' + esc(L.checkout) + ' ' + arrow + '</button></form>' +
+            '<button type="button" class="bcs-btn bcs-btn--outline-dark" data-cart-close>' + esc(L.continue) + '</button>' +
           '</div>';
 
         if (focusId) {
@@ -599,8 +617,8 @@
     { "type": "color", "id": "color_bg", "label": "Background", "default": "#FFFFFF" },
     { "type": "color", "id": "color_text", "label": "Text", "default": "#3B3838" },
     { "type": "color", "id": "color_line", "label": "Dividers", "default": "#817C79" },
-    { "type": "color", "id": "color_image_bg", "label": "Product image background", "default": "#FFFFFF" },
-    { "type": "color", "id": "color_overlay", "label": "Page overlay", "default": "#201C1A" },
+    { "type": "color", "id": "color_image_bg", "label": "Product image background", "default": "#F3EFEA" },
+    { "type": "color", "id": "color_overlay", "label": "Page overlay", "default": "#3B3838" },
     { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 }
   ],
   "presets": [{ "name": "BCS Cart drawer" }]

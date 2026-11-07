@@ -25,7 +25,7 @@ function bts_add_to_cart(title, id, img, val, url, desc) {
         .getElementById(title)
         .classList.remove("product_add_tocartreset");
       openModalCart(title, id, img, val, desc);
-      updateCart();
+      if (window.updateCart) window.updateCart();
       return response.json();
     })
     .catch((error) => {
@@ -33,25 +33,9 @@ function bts_add_to_cart(title, id, img, val, url, desc) {
     });
 }
 
-window.updateCart = function () {
-  fetch("/?view=cart")
-    .then((response) => {
-      return response.text();
-    })
-    .then((html) => {
-      document.getElementById("miniCart").innerHTML = html;
-      const newCount = document.getElementById("miniCount").innerText;
-      document.getElementById("headerCount").innerText = newCount;
-    });
-};
-
-updateCart();
-function updateEsec() {
-  // console.log("Hello");
-  updateCart();
-  window.setTimeout(updateEsec, 5000);
-}
-updateEsec();
+// The cart is kept up to date by the cart drawer (sections/bcs-cart-drawer.liquid), which owns the
+// global window.updateCart(): it refreshes after every add/change and when the tab regains focus.
+// The old version here re-fetched "/?view=cart" every 5 seconds and replaced the drawer's API; removed.
 
 // function to open modal
 function openModalCart(title, id, val, img, desc) {
@@ -242,10 +226,10 @@ var desktopform = document.querySelector("#profileUpdateForm");
 //   updateUser(customer_data, id);
 // });
 
-window.onload = function () {
+window.addEventListener("load", function () {
   var mform = document.querySelector("#mprofileUpdateForm");
-  mform.onsubmit = msubmitted.bind(form);
-};
+  if (mform) mform.onsubmit = msubmitted.bind(mform);
+});
 
 function updateInput(ish, id) {
   $(`#${id}`).attr("value", ish);
@@ -342,7 +326,7 @@ function openCity(evt, cityName) {
   evt.currentTarget.className += " active";
 }
 
-document.getElementById("address-1").click();
+if (document.getElementById("address-1")) document.getElementById("address-1").click();
 
 // mobile customer address tab
 function mopenCity(evt, cityName) {
@@ -366,7 +350,7 @@ function mopenCity(evt, cityName) {
   evt.currentTarget.className += "mactive";
 }
 
-document.getElementById("maddress-1").click();
+if (document.getElementById("maddress-1")) document.getElementById("maddress-1").click();
 // enable sticky nav
 // When the user scrolls the page, execute myFunction
 // window.onscroll = function () {
