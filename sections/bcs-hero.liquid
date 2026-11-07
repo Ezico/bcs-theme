@@ -150,42 +150,44 @@
     bcs-hero.bcs-hero { height: var(--h-m, 640px); }
   }
 
-  .bcs-hero__slides { position: absolute; inset: 0; }
-  .bcs-hero__slide {
+  /* Layout and type rules start with bcs-hero.bcs-hero: bcs-global.css loads after section CSS,
+     so equal-specificity global rules (.bcs-h1, .bcs-eyebrow, .bcs-body) would otherwise win. */
+  bcs-hero.bcs-hero > .bcs-hero__slides { position: absolute; inset: 0; }
+  bcs-hero.bcs-hero .bcs-hero__slide {
     position: absolute; inset: 0;
     opacity: 0; visibility: hidden;
     transition: opacity var(--fade, 1000ms) ease, visibility 0s linear var(--fade, 1000ms);
   }
-  .bcs-hero__slide.is-active {
+  bcs-hero.bcs-hero .bcs-hero__slide.is-active {
     opacity: 1; visibility: visible; z-index: 1;
     transition: opacity var(--fade, 1000ms) ease, visibility 0s;
   }
 
-  .bcs-hero__media { position: absolute; inset: 0; overflow: hidden; }
-  .bcs-hero__media picture { display: block; width: 100%; height: 100%; }
-  .bcs-hero__media img, .bcs-hero__placeholder {
+  bcs-hero.bcs-hero .bcs-hero__media { position: absolute; inset: 0; overflow: hidden; }
+  bcs-hero.bcs-hero .bcs-hero__media picture { display: block; width: 100%; height: 100%; }
+  bcs-hero.bcs-hero .bcs-hero__media img, bcs-hero.bcs-hero .bcs-hero__placeholder {
     display: block; width: 100%; height: 100%; object-fit: cover; background: #b9a58f;
   }
-  .bcs-hero__media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); pointer-events: none; }
+  bcs-hero.bcs-hero .bcs-hero__media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); pointer-events: none; }
   .bcs-hero.has-zoom .bcs-hero__slide.is-active .bcs-hero__media img { animation: bcs-hero-zoom var(--zoom-s, 9s) ease-out forwards; }
   @keyframes bcs-hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 
   /* ---------- Copy ---------- */
-  .bcs-hero__content {
+  bcs-hero.bcs-hero .bcs-hero__content {
     position: relative; z-index: 2;
     display: flex; flex-direction: column; align-items: center;
     height: 100%; box-sizing: border-box;
     padding: calc(var(--bcs-header-overlap, var(--bcs-header-h, 104px)) + 25px) var(--bcs-gutter, clamp(20px, 4.2vw, 64px)) 0;
     text-align: center;
   }
-  .bcs-hero__eyebrow { margin: 0 0 12px; color: inherit; }
-  .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; }
-  .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 14px; line-height: 1.5; font-weight: 400; }
+  bcs-hero.bcs-hero .bcs-hero__eyebrow { margin: 0 0 12px; color: inherit; }
+  bcs-hero.bcs-hero .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; }
+  bcs-hero.bcs-hero .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 14px; line-height: 1.5; font-weight: 400; }
   .bcs-hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .bcs-hero__lbl-m { display: none; }
 
   /* ---------- Bottom row (measured from the prototype) ---------- */
-  .bcs-hero__bar {
+  bcs-hero.bcs-hero > .bcs-hero__bar {
     position: absolute; z-index: 3; left: 0; right: 0; bottom: 30px; height: 40px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding-inline: var(--bcs-gutter, clamp(20px, 4.2vw, 64px));
@@ -215,20 +217,20 @@
   .bcs-hero__dot:focus-visible, .bcs-hero__pause:focus-visible, .bcs-hero__scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
   @media screen and (max-width: 749px) {
-    .bcs-hero__eyebrow { margin-bottom: 10px; }
-    .bcs-hero__heading { max-width: 11em; }
+    bcs-hero.bcs-hero .bcs-hero__eyebrow { margin-bottom: 10px; }
+    bcs-hero.bcs-hero .bcs-hero__heading { max-width: 11em; }
     .bcs-hero__buttons { flex-wrap: nowrap; gap: 10px; }
     .bcs-hero .bcs-btn--light, .bcs-hero .bcs-btn--outline-light { padding: 13px 18px; font-size: 12px; gap: 8px; }
     .bcs-hero__lbl-d { display: none; }
     .bcs-hero__lbl-m { display: inline; }
-    .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
+    bcs-hero.bcs-hero > .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
     .bcs-hero__tagline { max-width: 155px; }
     .bcs-hero__controls, .bcs-hero__dots { gap: 4px; }
     .bcs-hero__scroll--desktop { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bcs-hero__slide, .bcs-hero__slide.is-active { transition: none; }
+    bcs-hero.bcs-hero .bcs-hero__slide, bcs-hero.bcs-hero .bcs-hero__slide.is-active { transition: none; }
     .bcs-hero.has-zoom .bcs-hero__slide.is-active .bcs-hero__media img { animation: none; }
   }
 {% endstylesheet %}
