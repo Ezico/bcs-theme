@@ -1,0 +1,258 @@
+{%- comment -%}
+  The Baby Cot Shop footer, measured from the prototype's <footer> (1440px and 390px).
+  sections/bcs-footer.liquid  (used in sections/footer-group.json)
+  - Top: monogram, eyebrow + heading + text, newsletter (Shopify customer form, tagged "newsletter").
+  - Columns (blocks): "Links" blocks use a Shopify menu, or placeholder links until menus are wired;
+    a "Contact" block holds address, phone, Instagram and social icons. Each block has a relative width.
+  - Bottom row: copyright ([year] and [shop] are replaced), middle text, payment text.
+  - 4 columns -> 2 columns under 768px; the newsletter stacks under 768px.
+{%- endcomment -%}
+{%- liquid
+  assign year = 'now' | date: '%Y'
+  capture cols
+    for block in section.blocks
+      assign w = block.settings.width | divided_by: 10.0
+      echo w | append: 'fr '
+    endfor
+  endcapture
+-%}
+{%- style -%}
+  #bcs-footer-{{ section.id }} {
+    --f-bg: {{ section.settings.color_bg }};
+    --f-text: {{ section.settings.color_text }};
+    --f-line: {{ section.settings.color_line }};
+    --f-hover: {{ section.settings.color_hover }};
+    --f-cols: {{ cols | strip | default: '1fr 1fr 1fr 1fr' }};
+    --f-pt: {{ section.settings.padding_top }}px;
+    --f-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div id="bcs-footer-{{ section.id }}" class="bcs-footer">
+  {%- if section.settings.show_newsletter -%}
+    <div class="bcs-footer__top">
+      <div class="bcs-footer__mono">
+        {%- if section.settings.monogram != blank -%}
+          {% render 'bcs-image', image: section.settings.monogram, sizes: '65px', widths: '130,195', class: 'bcs-footer__mono-img' %}
+        {%- endif -%}
+      </div>
+      <div class="bcs-footer__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-footer__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="bcs-footer__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="bcs-footer__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      {%- assign news_id = 'bcs-footer-news-' | append: section.id -%}
+      {%- form 'customer', id: news_id, class: 'bcs-footer__news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="bcs-footer__news-msg" role="status">{{ section.settings.success_text | escape }}</p>
+        {%- else -%}
+          <label class="bcs-footer__sr" for="bcs-footer-email-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
+          <input class="bcs-footer__input" id="bcs-footer-email-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email"
+            placeholder="{{ section.settings.placeholder | escape }}"{% if form.errors %} aria-invalid="true" aria-describedby="bcs-footer-err-{{ section.id }}"{% endif %}>
+          <button type="submit" class="bcs-btn bcs-btn--dark bcs-footer__submit">{{ section.settings.button_label | escape }}</button>
+          {%- if form.errors -%}
+            <p class="bcs-footer__news-msg bcs-footer__news-msg--error" id="bcs-footer-err-{{ section.id }}" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="bcs-footer__cols">
+      {%- for block in section.blocks -%}
+        <div class="bcs-footer__col" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}<h3 class="bcs-footer__col-title">{{ block.settings.heading | escape }}</h3>{%- endif -%}
+          {%- case block.type -%}
+            {%- when 'links' -%}
+              {%- assign menu = linklists[block.settings.menu] -%}
+              {%- if menu != blank and menu.links.size > 0 -%}
+                {%- for link in menu.links -%}
+                  <a class="bcs-footer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign dummy = block.settings.placeholder_links | newline_to_br | split: '<br />' -%}
+                {%- for item in dummy -%}
+                  {%- assign label = item | strip -%}
+                  {%- if label != blank -%}<a class="bcs-footer__link" href="#">{{ label | escape }}</a>{%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- when 'contact' -%}
+              {%- if block.settings.address != blank -%}<p class="bcs-footer__address">{{ block.settings.address | escape | newline_to_br }}</p>{%- endif -%}
+              {%- if block.settings.phone != blank -%}<a class="bcs-footer__link" href="tel:{{ block.settings.phone | remove: ' ' | remove: '(0)' }}">{{ block.settings.phone | escape }}</a>{%- endif -%}
+              {%- if block.settings.email != blank -%}<a class="bcs-footer__link" href="mailto:{{ block.settings.email }}">{{ block.settings.email | escape }}</a>{%- endif -%}
+              {%- if block.settings.instagram_label != blank -%}<a class="bcs-footer__link" href="{{ block.settings.instagram_url | default: '#' }}" target="_blank" rel="noopener">{{ block.settings.instagram_label | escape }}</a>{%- endif -%}
+              {%- if block.settings.instagram_url != blank or block.settings.pinterest_url != blank or block.settings.facebook_url != blank -%}
+                <div class="bcs-footer__socials">
+                  {%- if block.settings.instagram_url != blank -%}
+                    <a class="bcs-footer__social" href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0M18 5v1"/></svg></a>
+                  {%- endif -%}
+                  {%- if block.settings.pinterest_url != blank -%}
+                    <a class="bcs-footer__social" href="{{ block.settings.pinterest_url }}" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 22 13 7M9 15c-7-4-3-13 4-13 12 0 10 19 1 16l-3-2"/></svg></a>
+                  {%- endif -%}
+                  {%- if block.settings.facebook_url != blank -%}
+                    <a class="bcs-footer__social" href="{{ block.settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22V12h4l1-4h-5V6c0-2 1-3 4-3V0h-4c-4 0-6 3-6 6v2H5v4h4v10"/></svg></a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- when 'text' -%}
+              {%- if block.settings.body != blank -%}<div class="bcs-footer__rte">{{ block.settings.body }}</div>{%- endif -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="bcs-footer__bottom">
+    {%- if section.settings.copyright != blank -%}<span>{{ section.settings.copyright | replace: '[year]', year | replace: '[shop]', shop.name | escape }}</span>{%- endif -%}
+    {%- if section.settings.middle_text != blank -%}<span>{{ section.settings.middle_text | escape }}</span>{%- endif -%}
+    {%- if section.settings.payment_text != blank -%}<span>{{ section.settings.payment_text | escape }}</span>{%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-footer {
+    background: var(--f-bg, #F3EFEA); color: var(--f-text, #3B3838);
+    padding: var(--f-pt, 65px) var(--bcs-gutter, 60px) var(--f-pb, 22px);
+    font-family: var(--bcs-font-body); font-weight: 300;
+  }
+  .bcs-footer a { color: inherit; text-decoration: none; }
+
+  /* Top: monogram | intro | newsletter */
+  .bcs-footer .bcs-footer__top {
+    display: grid; grid-template-columns: 65px 1fr minmax(400px, 1.2fr); gap: 35px; align-items: center;
+    padding-bottom: 55px; border-bottom: 1px solid var(--f-line, #817C79);
+  }
+  .bcs-footer .bcs-footer__top > * { min-width: 0; }
+  .bcs-footer .bcs-footer__mono-img { display: block; width: 58px; height: 70px; object-fit: contain; }
+  .bcs-footer .bcs-footer__eyebrow { margin: 0; color: inherit; }
+  .bcs-footer .bcs-footer__heading {
+    margin: 10px 0; color: inherit; font-family: var(--bcs-font-heading); font-weight: 300;
+    font-size: 36px; line-height: 1.07; letter-spacing: normal; text-transform: none;
+  }
+  .bcs-footer .bcs-footer__text { margin: 0; font-size: 12px; line-height: 1.85; }
+  .bcs-footer .bcs-footer__news { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; min-width: 0; }
+  .bcs-footer .bcs-footer__input {
+    flex: 1 1 0; min-width: 0; box-sizing: border-box; height: 52px; padding: 0 22px;
+    border: 1px solid var(--f-line, #817C79); border-radius: 9999px; background: #fff; color: var(--f-text, #3B3838);
+    font-family: inherit; font-size: 12px; font-weight: 300;
+  }
+  .bcs-footer .bcs-footer__input::placeholder { color: var(--f-text, #3B3838); opacity: .75; }
+  .bcs-footer .bcs-footer__input:focus { outline: none; border-color: var(--f-text, #3B3838); }
+  .bcs-footer .bcs-footer__input:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+  .bcs-footer .bcs-footer__submit { flex-shrink: 0; letter-spacing: .06em; }
+  .bcs-footer .bcs-footer__news-msg { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.6; }
+  .bcs-footer .bcs-footer__news-msg--error { color: #9B3B2F; }
+  .bcs-footer .bcs-footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Columns */
+  .bcs-footer .bcs-footer__cols { display: grid; grid-template-columns: var(--f-cols); gap: 45px; padding: 50px 0; }
+  .bcs-footer .bcs-footer__col { min-width: 0; }
+  .bcs-footer .bcs-footer__col-title {
+    margin: 0 0 22px; color: inherit; font-family: var(--bcs-font-body);
+    font-size: 10px; font-weight: 400; letter-spacing: .2em; line-height: 1.5; text-transform: uppercase;
+  }
+  .bcs-footer .bcs-footer__link { display: block; width: fit-content; margin: 11px 0; font-size: 12px; line-height: 1.5; transition: color .2s ease; }
+  @media (hover: hover) { .bcs-footer .bcs-footer__link:hover, .bcs-footer .bcs-footer__social:hover { color: var(--f-hover, #7A5B50); } }
+  .bcs-footer .bcs-footer__link:focus-visible, .bcs-footer .bcs-footer__social:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+  .bcs-footer .bcs-footer__address { margin: 0; font-size: 12px; line-height: 1.9; }
+  .bcs-footer .bcs-footer__rte { font-size: 12px; line-height: 1.9; }
+  .bcs-footer .bcs-footer__rte p { margin: 0 0 8px; }
+  .bcs-footer .bcs-footer__socials { display: flex; gap: 18px; margin-top: 18px; }
+  .bcs-footer .bcs-footer__social { display: block; margin: 11px 0; transition: color .2s ease; }
+  .bcs-footer .bcs-footer__social svg { display: block; }
+
+  /* Bottom */
+  .bcs-footer .bcs-footer__bottom {
+    display: flex; justify-content: space-between; gap: 20px; padding-top: 22px;
+    border-top: 1px solid var(--f-line, #817C79); font-size: 9px; letter-spacing: .03em; line-height: 1.5;
+  }
+
+  @media (max-width: 1023px) {
+    .bcs-footer .bcs-footer__top { grid-template-columns: 65px 1fr; }
+    .bcs-footer .bcs-footer__news { grid-column: 2; }
+    .bcs-footer .bcs-footer__cols { gap: 30px; }
+  }
+  @media (max-width: 767px) {
+    .bcs-footer { padding: calc(var(--f-pt, 65px) * .69) 25px 25px; }
+    .bcs-footer .bcs-footer__top { grid-template-columns: 1fr; gap: 20px; padding-bottom: 35px; }
+    .bcs-footer .bcs-footer__mono-img { width: 45px; height: 55px; }
+    .bcs-footer .bcs-footer__heading { font-size: 34px; }
+    .bcs-footer .bcs-footer__eyebrow { font-size: 8px; }
+    .bcs-footer .bcs-footer__news { grid-column: auto; flex-direction: column; align-items: stretch; }
+    .bcs-footer .bcs-footer__input { flex: none; width: 100%; }
+    .bcs-footer .bcs-footer__submit { width: 100%; }
+    .bcs-footer .bcs-footer__cols { grid-template-columns: 1fr 1fr; gap: 35px 20px; padding: 35px 0; }
+    .bcs-footer .bcs-footer__col-title { font-size: 9px; letter-spacing: .15em; margin-bottom: 17px; }
+    .bcs-footer .bcs-footer__link, .bcs-footer .bcs-footer__address, .bcs-footer .bcs-footer__rte { font-size: 11px; }
+    .bcs-footer .bcs-footer__socials { gap: 12px; }
+    .bcs-footer .bcs-footer__bottom { flex-direction: column; gap: 12px; font-size: 8px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Footer",
+  "tag": "footer",
+  "class": "bcs-footer-section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show the newsletter row", "default": true },
+    { "type": "image_picker", "id": "monogram", "label": "Monogram", "info": "Shown at 58 × 70px." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Little letters, lovely things" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the BCS family" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Nursery inspiration, thoughtful advice and a little magic in your inbox." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Subscribe" },
+    { "type": "text", "id": "success_text", "label": "Thank-you message", "default": "Thank you. Welcome to the BCS family." },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "text", "id": "copyright", "label": "Left", "default": "© [year] The Baby Cot Shop", "info": "[year] becomes the current year, [shop] the store name." },
+    { "type": "text", "id": "middle_text", "label": "Middle", "default": "Handcrafted in Britain" },
+    { "type": "text", "id": "payment_text", "label": "Right", "default": "Visa · Mastercard · American Express · PayPal" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#F3EFEA" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#3B3838" },
+    { "type": "color", "id": "color_line", "label": "Lines", "default": "#817C79" },
+    { "type": "color", "id": "color_hover", "label": "Link hover", "default": "#7A5B50" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 65 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 22 }
+  ],
+  "blocks": [
+    {
+      "type": "links", "name": "Links",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Until a menu is chosen, the placeholder links below are shown." },
+        { "type": "textarea", "id": "placeholder_links", "label": "Placeholder links", "info": "One per line. Not clickable; replaced by the menu when one is chosen.", "default": "Cots & Cot Beds\nCribs\nMoses Baskets\nNursery Furniture" },
+        { "type": "range", "id": "width", "label": "Column width", "min": 5, "max": 20, "step": 1, "default": 10, "info": "Relative to the other columns (10 = equal)." }
+      ]
+    },
+    {
+      "type": "contact", "name": "Contact",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "We’d love to help" },
+        { "type": "textarea", "id": "address", "label": "Address", "default": "The Baby Cot Shop\nChelsea, London" },
+        { "type": "text", "id": "phone", "label": "Phone", "default": "+44 (0)20 3371 7530" },
+        { "type": "text", "id": "email", "label": "Email" },
+        { "type": "text", "id": "instagram_label", "label": "Instagram text link", "default": "@thebabycotshop" },
+        { "type": "url", "id": "instagram_url", "label": "Instagram" },
+        { "type": "url", "id": "pinterest_url", "label": "Pinterest" },
+        { "type": "url", "id": "facebook_url", "label": "Facebook" },
+        { "type": "range", "id": "width", "label": "Column width", "min": 5, "max": 20, "step": 1, "default": 13, "info": "Relative to the other columns (10 = equal)." }
+      ]
+    },
+    {
+      "type": "text", "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Opening hours" },
+        { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Mon–Sat: 10am to 6pm</p>" },
+        { "type": "range", "id": "width", "label": "Column width", "min": 5, "max": 20, "step": 1, "default": 10 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BCS Footer" }]
+}
+{% endschema %}

@@ -11,56 +11,79 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "footer": {
-      "type": "footer",
+    "bcs-footer": {
+      "type": "bcs-footer",
       "blocks": {
-        "link_list_4Mg79i": {
-          "type": "link_list",
+        "links_shop": {
+          "type": "links",
           "settings": {
-            "heading": "COMPANY",
-            "menu": "company"
+            "heading": "Shop",
+            "menu": "",
+            "placeholder_links": "Cots & Cot Beds\nCribs\nMoses Baskets\nNursery Furniture\nBedding & Canopies\nBlankets\nLighting",
+            "width": 11
           }
         },
-        "link_list_Qpmk6R": {
-          "type": "link_list",
+        "links_services": {
+          "type": "links",
           "settings": {
-            "heading": "Resources",
-            "menu": "resources"
+            "heading": "Services",
+            "menu": "",
+            "placeholder_links": "Interior Design\nPersonalisation\nGift Registry\nDelivery & Returns",
+            "width": 10
           }
         },
-        "link_list_dwH996": {
-          "type": "link_list",
+        "links_about": {
+          "type": "links",
           "settings": {
-            "heading": "Legal & Policies",
-            "menu": "legal"
+            "heading": "About",
+            "menu": "",
+            "placeholder_links": "Our Story\nChelsea Boutique\nHarrods Corner\nPress",
+            "width": 10
+          }
+        },
+        "contact_help": {
+          "type": "contact",
+          "settings": {
+            "heading": "We’d love to help",
+            "address": "The Baby Cot Shop\nChelsea, London",
+            "phone": "+44 (0)20 3371 7530",
+            "email": "",
+            "instagram_label": "@thebabycotshop",
+            "instagram_url": "https://www.instagram.com/thebabycotshop/",
+            "pinterest_url": "https://www.pinterest.com/thebabycotshop/",
+            "facebook_url": "https://www.facebook.com/thebabycotshop/",
+            "width": 13
           }
         }
       },
       "block_order": [
-        "link_list_4Mg79i",
-        "link_list_Qpmk6R",
-        "link_list_dwH996"
+        "links_shop",
+        "links_services",
+        "links_about",
+        "contact_help"
       ],
       "settings": {
-        "openingTime": "<p><strong>Chelsea Boutique<\/strong><br\/>408 King's Road, Chelsea, London, <\/p><p>SW10 0LJ<\/p><p><strong><br\/>Opening Hours<\/strong><\/p><p>Mon-Sat: 10am to 6pm<br\/>Sun: Closed<br\/>⁠<a href=\"tel:+4420 3371 7530\" title=\"tel:+4420 3371 7530\"><br\/><\/a><\/p><p><\/p>",
-        "openingHarrold": "<p><strong>Harrods <\/strong><br\/>4th Floor<br\/>Brompton Road, <\/p><p>SW1X 7XL<\/p><p><\/p><p><strong><br\/>Opening Hours<\/strong><br\/>Mon-Sat: 10am to 9pm <\/p><p>Sun: 11:30am to 6pm<\/p><p><\/p>",
-        "msq_heading": "Stay connected",
-        "color_scheme": "background-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": false,
-        "margin_top": 36,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "show_newsletter": true,
+        "monogram": "shopify://shop_images/monogram.png",
+        "eyebrow": "Little letters, lovely things",
+        "heading": "Join the BCS family",
+        "text": "Nursery inspiration, thoughtful advice and a little magic in your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Subscribe",
+        "success_text": "Thank you. Welcome to the BCS family.",
+        "copyright": "© [year] The Baby Cot Shop",
+        "middle_text": "Handcrafted in Britain",
+        "payment_text": "Visa · Mastercard · American Express · PayPal",
+        "color_bg": "#f3efea",
+        "color_text": "#3b3838",
+        "color_line": "#817c79",
+        "color_hover": "#7a5b50",
+        "padding_top": 65,
+        "padding_bottom": 22
       }
     }
   },
   "order": [
-    "footer"
+    "bcs-footer"
   ]
 }
