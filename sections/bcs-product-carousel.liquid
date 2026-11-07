@@ -7,10 +7,11 @@
     padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
     {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
     --per: {{ section.settings.per_view }};
+    --bar: {{ section.settings.color_bar }};
   }
 {%- endstyle -%}
 {%- assign products = section.settings.collection.products -%}
-<section id="bcs-carousel-{{ section.id }}" class="bcs-carousel">
+<section id="bcs-carousel-{{ section.id }}" class="bcs-carousel{% if section.settings.show_bar %} bcs-carousel--bar{% endif %}">
   <div class="bcs-container">
     <div class="bcs-section-head">
       <div>
@@ -57,6 +58,11 @@
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .bcs-carousel__track::-webkit-scrollbar { display: none; }
+  /* Thin scroll bar under the cards, measured from the prototype: native thin bar, taupe thumb, transparent track, 22px below the cards. */
+  .bcs-carousel.bcs-carousel--bar .bcs-carousel__track { scrollbar-width: thin; scrollbar-color: var(--bar, #C0B6A8) transparent; padding-bottom: 22px; }
+  .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar { display: block; height: 6px; }
+  .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar-track { background: transparent; }
+  .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar-thumb { background: var(--bar, #C0B6A8); border-radius: 6px; }
   .bcs-carousel__item { flex: 0 0 calc((100% - (var(--per, 4) - 1) * clamp(14px, 1.6vw, 24px)) / var(--per, 4)); scroll-snap-align: start; min-width: 0; }
   @media (max-width: 989px) { .bcs-carousel__item { flex-basis: calc((100% - 16px) / 2.4); } }
   @media (max-width: 749px) { .bcs-carousel__item { flex-basis: 62%; } .bcs-carousel__arrows { display: none; } .bcs-carousel__head-right { gap: 0; } }
@@ -101,6 +107,8 @@
     { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 1, "default": 8 },
     { "type": "range", "id": "per_view", "label": "Products per row (desktop)", "min": 3, "max": 5, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
+    { "type": "checkbox", "id": "show_bar", "label": "Show scroll bar under the products", "default": true },
+    { "type": "color", "id": "color_bar", "label": "Scroll bar colour", "default": "#C0B6A8" },
     { "type": "text", "id": "link_label", "label": "Link text", "default": "View all pieces", "info": "Clear to hide." },
     { "type": "url", "id": "link_url", "label": "Link", "info": "Empty = the collection." },
     { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
