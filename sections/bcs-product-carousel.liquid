@@ -1,38 +1,58 @@
 {%- comment -%}
-  Product carousel: "The Icons", "New chapters" (use twice, different collection).
+  Product carousel ("The Icons"), measured from the prototype's .product-rail.
   sections/bcs-product-carousel.liquid
+  - Head: eyebrow + heading left; strong link + round outline arrows right (arrows hidden under 768px).
+  - Track: native horizontal scroll with snap; 4 cards (desktop, editable) -> 3 under 1280px -> 72% cards under 768px.
+  - Thin taupe scroll bar under the cards (toggle + colour in the customizer).
+  - Cards: snippets/bcs-product-card.liquid.
 {%- endcomment -%}
 {%- style -%}
   #bcs-carousel-{{ section.id }} {
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
     {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
     --per: {{ section.settings.per_view }};
     --bar: {{ section.settings.color_bar }};
   }
 {%- endstyle -%}
 {%- assign products = section.settings.collection.products -%}
-<section id="bcs-carousel-{{ section.id }}" class="bcs-carousel{% if section.settings.show_bar %} bcs-carousel--bar{% endif %}">
+<section id="bcs-carousel-{{ section.id }}" class="bcs-carousel bcs-section-pad{% if section.settings.show_bar %} bcs-carousel--bar{% endif %}">
   <div class="bcs-container">
     <div class="bcs-section-head">
-      <div>
+      <div class="bcs-carousel__titles">
         {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
         {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
       </div>
-      <div class="bcs-carousel__head-right">
+      <div class="bcs-carousel__actions">
         {%- if section.settings.link_label != blank -%}
-          <a class="bcs-link" href="{{ section.settings.link_url | default: section.settings.collection.url | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
+          <a class="bcs-link bcs-link--strong" href="{{ section.settings.link_url | default: section.settings.collection.url | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
         {%- endif -%}
-        <div class="bcs-carousel__arrows">
-          <button type="button" class="bcs-carousel__arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="bcs-carousel__arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
+        {%- if section.settings.show_arrows -%}
+          <button type="button" class="bcs-icon-btn bcs-icon-btn--outline bcs-carousel__arrow" data-dir="-1" aria-label="Previous products">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="M3 12h18M15 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="bcs-icon-btn bcs-icon-btn--outline bcs-carousel__arrow" data-dir="1" aria-label="Next products">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg>
+          </button>
+        {%- endif -%}
       </div>
     </div>
     <bcs-carousel>
       <ul class="bcs-carousel__track" role="list" data-track>
         {%- if products.size > 0 -%}
           {%- for product in products limit: section.settings.limit -%}
-            <li class="bcs-carousel__item">{% render 'bcs-product-card', product: product, sizes: '(min-width: 990px) 25vw, 60vw', show_second_image: section.settings.hover_image %}</li>
+            <li class="bcs-carousel__item">
+              {%- render 'bcs-product-card',
+                product: product,
+                sizes: '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 72vw',
+                show_second_image: section.settings.hover_image,
+                show_price: section.settings.show_price,
+                show_wishlist: section.settings.show_wishlist,
+                show_quick_add: section.settings.show_quick_add,
+                add_label: section.settings.add_label,
+                options_label: section.settings.options_label
+              -%}
+            </li>
           {%- endfor -%}
         {%- else -%}
           {%- for i in (1..4) -%}<li class="bcs-carousel__item">{% render 'bcs-product-card', product: blank %}</li>{%- endfor -%}
@@ -43,30 +63,29 @@
 </section>
 
 {% stylesheet %}
-  .bcs-carousel__head-right { display: flex; align-items: center; gap: 28px; }
-  .bcs-carousel__arrows { display: flex; gap: 8px; }
-  .bcs-carousel__arrow {
-    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--bcs-slate, #666); border-radius: 2px;
-    background: var(--bcs-white, #fff); color: var(--bcs-slate, #666); cursor: pointer; transition: background-color .2s ease;
-  }
-  @media (hover: hover) { .bcs-carousel__arrow:hover { background: var(--bcs-beige, #F3EFEA); } }
-  .bcs-carousel__arrow:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
-  .bcs-carousel__arrow[disabled] { border-color: var(--bcs-taupe, #C0B6AB); color: var(--bcs-taupe, #C0B6AB); cursor: not-allowed; }
+  .bcs-carousel .bcs-carousel__titles { min-width: 0; }
+  .bcs-carousel .bcs-carousel__actions { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
   bcs-carousel { display: block; }
-  .bcs-carousel__track {
-    display: flex; gap: clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; list-style: none;
+  .bcs-carousel .bcs-carousel__track {
+    display: flex; gap: 24px; margin: 0; padding: 0; list-style: none;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
-  .bcs-carousel__track::-webkit-scrollbar { display: none; }
+  .bcs-carousel .bcs-carousel__track::-webkit-scrollbar { display: none; }
+  .bcs-carousel .bcs-carousel__item { flex: 0 0 calc((100% - (var(--per, 4) - 1) * 24px) / var(--per, 4)); scroll-snap-align: start; min-width: 0; }
+
   /* Thin scroll bar under the cards, measured from the prototype: native thin bar, taupe thumb, transparent track, 22px below the cards. */
   .bcs-carousel.bcs-carousel--bar .bcs-carousel__track { scrollbar-width: thin; scrollbar-color: var(--bar, #C0B6A8) transparent; padding-bottom: 22px; }
   .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar { display: block; height: 6px; }
   .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar-track { background: transparent; }
   .bcs-carousel.bcs-carousel--bar .bcs-carousel__track::-webkit-scrollbar-thumb { background: var(--bar, #C0B6A8); border-radius: 6px; }
-  .bcs-carousel__item { flex: 0 0 calc((100% - (var(--per, 4) - 1) * clamp(14px, 1.6vw, 24px)) / var(--per, 4)); scroll-snap-align: start; min-width: 0; }
-  @media (max-width: 989px) { .bcs-carousel__item { flex-basis: calc((100% - 16px) / 2.4); } }
-  @media (max-width: 749px) { .bcs-carousel__item { flex-basis: 62%; } .bcs-carousel__arrows { display: none; } .bcs-carousel__head-right { gap: 0; } }
-  @media (max-width: 749px) { .bcs-carousel .bcs-section-head { align-items: flex-start; flex-direction: column; } }
+
+  @media (max-width: 1279px) { .bcs-carousel .bcs-carousel__item { flex-basis: calc((100% - 48px) / 3); } }
+  @media (max-width: 767px) {
+    .bcs-carousel .bcs-carousel__actions { gap: 4px; }
+    .bcs-carousel .bcs-carousel__arrow { display: none; }
+    .bcs-carousel .bcs-carousel__track { gap: 16px; margin-right: calc(-1 * var(--bcs-gutter, 20px)); padding-right: var(--bcs-gutter, 20px); }
+    .bcs-carousel .bcs-carousel__item { flex-basis: 72%; }
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -78,19 +97,21 @@
         this.btns = Array.from(root.querySelectorAll('[data-dir]'));
         this.btns.forEach((b) => b.addEventListener('click', () => this.move(parseInt(b.dataset.dir, 10))));
         this.track.addEventListener('scroll', () => this.sync(), { passive: true });
-        window.addEventListener('resize', () => this.sync());
+        this.onResize = () => this.sync();
+        window.addEventListener('resize', this.onResize);
         this.sync();
       }
+      disconnectedCallback() { window.removeEventListener('resize', this.onResize); }
       move(d) {
         const item = this.track.querySelector('.bcs-carousel__item');
         const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
-        const step = (item ? item.getBoundingClientRect().width + gap : this.track.clientWidth) * Math.max(1, Math.floor(this.track.clientWidth / ((item ? item.getBoundingClientRect().width : this.track.clientWidth) + gap)));
+        const w = item ? item.getBoundingClientRect().width + gap : this.track.clientWidth;
+        const step = w * Math.max(1, Math.floor((this.track.clientWidth + gap) / w));
         this.track.scrollBy({ left: d * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
       sync() {
         const t = this.track, max = t.scrollWidth - t.clientWidth - 2;
-        this.btns.forEach((b) => { b.disabled = b.dataset.dir === '-1' ? t.scrollLeft <= 2 : t.scrollLeft >= max; });
-        if (max <= 0) this.btns.forEach((b) => (b.disabled = true));
+        this.btns.forEach((b) => { b.disabled = max <= 0 || (b.dataset.dir === '-1' ? t.scrollLeft <= 2 : t.scrollLeft >= max); });
       }
     });
   }
@@ -101,18 +122,26 @@
   "name": "BCS Product carousel",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Loved for a lifetime" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The Icons" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 1, "default": 8 },
     { "type": "range", "id": "per_view", "label": "Products per row (desktop)", "min": 3, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
-    { "type": "checkbox", "id": "show_bar", "label": "Show scroll bar under the products", "default": true },
-    { "type": "color", "id": "color_bar", "label": "Scroll bar colour", "default": "#C0B6A8" },
     { "type": "text", "id": "link_label", "label": "Link text", "default": "View all pieces", "info": "Clear to hide." },
     { "type": "url", "id": "link_url", "label": "Link", "info": "Empty = the collection." },
-    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
+    { "type": "checkbox", "id": "show_bar", "label": "Show scroll bar under the products", "default": true },
+    { "type": "color", "id": "color_bar", "label": "Scroll bar colour", "default": "#C0B6A8" },
+    { "type": "header", "content": "Product cards" },
+    { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": false },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist heart", "default": true },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show \"Add to bag\" on hover", "default": true },
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
+    { "type": "text", "id": "options_label", "label": "Label for products with options", "default": "Choose options", "info": "Products with options link to their page instead of adding straight to the bag." },
+    { "type": "header", "content": "Spacing and colour" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
     { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." }
   ],
   "presets": [{ "name": "BCS Product carousel" }]

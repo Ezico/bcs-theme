@@ -1,22 +1,66 @@
 {%- comment -%}
-  Product card. Params: product, sizes, show_second_image (bool), show_price (bool)
-  Name uses the guide's caps style. Placeholder card when product is blank.
+  Product card, measured from the prototype's .product-card.
+  Params:
+    product            the product (blank = placeholder card)
+    sizes              image sizes attribute
+    show_second_image  bool, fade to the 2nd image on hover
+    show_price         bool (default false; the prototype shows no price on home cards)
+    show_wishlist      bool (default true)  heart button, saved in localStorage until the real wishlist exists
+    show_quick_add     bool (default true)  "Add to bag" pill on hover, "+" button on touch screens
+    add_label          text for the pill (default "Add to bag")
+    options_label      text when the product has options (default "Choose options"); links to the product page
+  "Add to bag" is a normal form posting to /cart/add, so the cart drawer's updateCart() picks it up.
 {%- endcomment -%}
+{%- liquid
+  assign add_text = add_label | default: 'Add to bag'
+  assign options_text = options_label | default: 'Choose options'
+  assign title = product.title | default: 'Product name'
+-%}
 <div class="bcs-card">
-  <a class="bcs-card__link" href="{{ product.url | default: '#' }}">
-    <div class="bcs-media bcs-media--portrait bcs-card__media">
+  <div class="bcs-card__media">
+    <a class="bcs-card__link" href="{{ product.url | default: '#' }}" tabindex="-1" aria-hidden="true">
       {%- if product.featured_image != blank -%}
-        {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: '300,500,700,900' %}
+        {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: '300,500,700,900', class: 'bcs-card__img' %}
         {%- if show_second_image and product.images[1] != blank -%}
-          <span class="bcs-card__alt">{% render 'bcs-image', image: product.images[1], sizes: sizes, widths: '300,500,700,900' %}</span>
+          {% render 'bcs-image', image: product.images[1], sizes: sizes, widths: '300,500,700,900', class: 'bcs-card__img bcs-card__img--alt' %}
         {%- endif -%}
       {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'bcs-card__placeholder' }}
+        {{ 'product-1' | placeholder_svg_tag: 'bcs-card__img bcs-card__placeholder' }}
       {%- endif -%}
-      {%- unless product.available or product == blank -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
-    </div>
-    <p class="bcs-card__name">{{ product.title | default: 'Product name' }}</p>
-    {%- if show_price != false -%}
+    </a>
+
+    {%- if product != blank -%}
+      {%- unless product.available -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
+
+      {%- if show_wishlist != false -%}
+        <button type="button" class="bcs-icon-btn bcs-icon-btn--light bcs-card__wish" data-bcs-wish="{{ product.handle }}" aria-pressed="false" aria-label="Save {{ title | escape }} to wishlist">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13Z"/></svg>
+        </button>
+      {%- endif -%}
+
+      {%- if show_quick_add != false and product.available -%}
+        {%- if product.has_only_default_variant -%}
+          <form class="bcs-card__add-form" method="post" action="{{ routes.cart_add_url }}">
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="bcs-btn bcs-btn--dark bcs-card__add"><span>{{ add_text | escape }}</span></button>
+            <button type="submit" class="bcs-icon-btn bcs-icon-btn--dark bcs-card__add-touch" aria-label="Add {{ title | escape }} to bag">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+            </button>
+          </form>
+        {%- else -%}
+          <a class="bcs-btn bcs-btn--dark bcs-card__add" href="{{ product.url }}"><span>{{ options_text | escape }}</span></a>
+          <a class="bcs-icon-btn bcs-icon-btn--dark bcs-card__add-touch" href="{{ product.url }}" aria-label="{{ options_text | escape }}: {{ title | escape }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <div class="bcs-card__info">
+    <a class="bcs-card__name" href="{{ product.url | default: '#' }}"><span>{{ title | escape }}</span></a>
+    {%- if show_price -%}
       <p class="bcs-card__price">
         {%- if product == blank -%}£0.00
         {%- else -%}
@@ -25,25 +69,99 @@
         {%- endif -%}
       </p>
     {%- endif -%}
-  </a>
+  </div>
 </div>
 
 {% stylesheet %}
-  .bcs-card__link { display: block; color: inherit; text-decoration: none; }
-  .bcs-card__media { position: relative; background: #fff; }
-  .bcs-card__media img, .bcs-card__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .bcs-card__placeholder { background: #E7E2DB; }
-  .bcs-card__alt { position: absolute; inset: 0; opacity: 0; transition: opacity .2s ease; }
-  @media (hover: hover) { .bcs-card__link:hover .bcs-card__alt { opacity: 1; } }
-  .bcs-card__name {
-    margin: 16px 0 6px; font-size: var(--bcs-btn-fs, 14px); font-weight: 400; letter-spacing: var(--bcs-btn-ls, .15em);
-    text-transform: uppercase; line-height: 1.4; color: var(--bcs-slate, #666);
+  .bcs-card { position: relative; min-width: 0; }
+  .bcs-card .bcs-card__media {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+    border-radius: 10px; background: #F7F5F2;
   }
-  .bcs-card__price { margin: 0; font-family: var(--bcs-font-heading); font-size: 18px; line-height: 1.3; color: var(--bcs-text); }
-  .bcs-card__price s { opacity: .55; margin-right: 6px; }
-  .bcs-card__tag {
-    position: absolute; top: 12px; left: 12px; padding: 5px 10px; background: var(--bcs-white, #fff); color: var(--bcs-slate, #666);
-    font-size: 10px; letter-spacing: .15em; text-transform: uppercase; border-radius: 2px;
+  .bcs-card .bcs-card__link { position: absolute; inset: 0; display: block; }
+  .bcs-card .bcs-card__img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: opacity .7s, transform .7s;
   }
-  .bcs-card__link:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+  .bcs-card .bcs-card__placeholder { background: #E7E2DB; }
+  .bcs-card .bcs-card__img--alt { opacity: 0; }
+  .bcs-card:hover .bcs-card__img { transform: scale(1.03); }
+  .bcs-card:hover .bcs-card__img--alt, .bcs-card:focus-within .bcs-card__img--alt { opacity: 1; }
+
+  .bcs-card .bcs-card__tag {
+    position: absolute; top: 14px; left: 10px; z-index: 1; padding: 2px 9px;
+    border: 1px solid var(--bcs-text, #3B3838); background: var(--bcs-beige, #F3EFEA); color: var(--bcs-text, #3B3838);
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+  }
+  .bcs-card .bcs-card__wish { position: absolute; top: 10px; right: 10px; z-index: 1; }
+  .bcs-card .bcs-card__wish[aria-pressed="true"] svg { fill: #D0B5AA; stroke: var(--bcs-text, #3B3838); }
+
+  .bcs-card .bcs-card__add-form { margin: 0; }
+  .bcs-card .bcs-card__add {
+    position: absolute; bottom: 16px; left: 50%; z-index: 1; white-space: nowrap;
+    letter-spacing: .06em; opacity: 0; transform: translate(-50%, 8px);
+    transition: opacity .3s, transform .3s, background-color .3s, color .3s, border-color .3s;
+  }
+  .bcs-card:hover .bcs-card__add, .bcs-card:focus-within .bcs-card__add { opacity: 1; transform: translate(-50%, 0); }
+  @media (hover: hover) {
+    .bcs-card .bcs-card__add:hover { background: var(--bcs-beige, #F3EFEA); color: var(--bcs-text, #3B3838); border-color: var(--bcs-text, #3B3838); }
+  }
+  .bcs-card .bcs-card__add-touch { display: none; position: absolute; bottom: 10px; right: 10px; z-index: 1; }
+  @media (hover: none), (pointer: coarse) {
+    .bcs-card .bcs-card__add { display: none; }
+    .bcs-card .bcs-card__add-touch { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-card:hover .bcs-card__img { transform: none; }
+    .bcs-card .bcs-card__add { transform: translate(-50%, 0); }
+  }
+
+  .bcs-card .bcs-card__info { padding-top: 18px; }
+  /* Name box is 2 lines tall; a 1-line name sits vertically centred in it, as in the prototype. */
+  .bcs-card .bcs-card__name {
+    display: flex; align-items: center;
+    min-height: 36px; color: inherit; text-decoration: none;
+    font-size: 10px; font-weight: 400; letter-spacing: .18em; line-height: 1.8; text-transform: uppercase;
+  }
+  .bcs-card .bcs-card__name > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bcs-card .bcs-card__name:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+  .bcs-card .bcs-card__price { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--bcs-text, #3B3838); }
+  .bcs-card .bcs-card__price s { opacity: .55; margin-right: 6px; }
+  @media (max-width: 767px) {
+    .bcs-card .bcs-card__info { padding-top: 13px; }
+    .bcs-card .bcs-card__name { font-size: 9px; letter-spacing: .15em; min-height: 40px; }
+  }
 {% endstylesheet %}
+
+{% javascript %}
+  /* Wishlist hearts: saved in localStorage ("bcs-wishlist", list of product handles) until the real
+     wishlist is built. Fires "wishlist:change" on document with { handle, saved, list }. */
+  (function () {
+    if (window.__bcsWishlist) return;
+    window.__bcsWishlist = true;
+    var KEY = 'bcs-wishlist';
+    function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+    function write(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ } }
+    function sync(root) {
+      var list = read();
+      (root || document).querySelectorAll('[data-bcs-wish]').forEach(function (b) {
+        b.setAttribute('aria-pressed', list.indexOf(b.dataset.bcsWish) > -1 ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-bcs-wish]');
+      if (!btn) return;
+      e.preventDefault();
+      var handle = btn.dataset.bcsWish;
+      var list = read();
+      var saved = list.indexOf(handle) === -1;
+      list = saved ? list.concat(handle) : list.filter(function (h) { return h !== handle; });
+      write(list);
+      sync();
+      document.dispatchEvent(new CustomEvent('wishlist:change', { detail: { handle: handle, saved: saved, list: list } }));
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { sync(); });
+    else sync();
+    document.addEventListener('shopify:section:load', function (e) { sync(e.target); });
+  })();
+{% endjavascript %}
