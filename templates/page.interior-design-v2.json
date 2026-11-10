@@ -541,6 +541,74 @@
         "padding_bottom": 90,
         "anchor": ""
       }
+    },
+    "faq": {
+      "type": "bcs-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is the design fee separate from the cost of furniture?",
+            "answer": "<p>Yes. The £3,500 design fee covers the full design service from first conversation to installation. Furniture, fabrics, wallpaper, and contractor costs are agreed and confirmed separately.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can you work with my existing interior designer or architect?",
+            "answer": "<p>Yes. We regularly work alongside architects, interior designers, and contractors. We are experienced in working within an existing design framework, and coordinate with your wider team throughout.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you work internationally?",
+            "answer": "<p>Yes. For clients outside London, the process is conducted either remotely or on-site, based on your preference. When conducted remotely, we request floor plans and room measurements and conduct all presentations and review calls via video. When conducted on-site, our design team will travel to your location. Travel expenses are separate. International clients do not pay VAT.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does the process take from start to finish?",
+            "answer": "<p>The design phase takes approximately four weeks. Furniture production runs in parallel with contractor works, taking 8–10 weeks for the BCS Collection and 14–16 weeks for Italian handcrafted pieces. We recommend beginning the process at least five months before your expected due date. Exact lead times are confirmed at the point of order.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What if I'm not ready to commit to a full project yet?",
+            "answer": "<p>Begin with a complimentary Nursery Vision Session. It is 15–20 minutes, there is no obligation, and it will give you a clear sense of whether this is the right service for where you are.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Do bespoke terms and conditions apply?",
+            "answer": "<p>Yes. As with all made-to-order and bespoke pieces at The Baby Cot Shop, our bespoke terms and conditions apply. Full details are provided at the point of agreement.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Frequently asked questions",
+        "heading": "Good to know",
+        "single_open": true,
+        "schema_markup": true,
+        "max_width": 1080,
+        "color_line": "#817c79",
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": "faq"
+      }
     }
   },
   "order": [
@@ -552,6 +620,7 @@
     "included",
     "process",
     "projects",
-    "partners"
+    "partners",
+    "faq"
   ]
 }
