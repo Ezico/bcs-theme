@@ -1,0 +1,194 @@
+{%- comment -%}
+  Project gallery with a lightbox (Interior Design prototype "Our recent projects", .id-gallery).
+  sections/bcs-project-gallery.liquid
+  - Grid: 3 columns, rows 280px (editable), 32px / 24px gaps. Each project can be normal, tall (2 rows) or full width.
+  - 768-1023px: 2 columns, no spans. Under 768px: 1 column, 240px rows.
+  - Click a project: a lightbox (native <dialog>) with the image, prev / next and the caption; Escape,
+    the backdrop or x closes it; arrow keys move between projects.
+{%- endcomment -%}
+{%- style -%}
+  #bcs-gal-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --gal-row: {{ section.settings.row_height }}px;
+    --gal-line: {{ section.settings.color_line }};
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+  }
+{%- endstyle -%}
+<bcs-gallery id="bcs-gal-{{ section.id }}" class="bcs-gal bcs-section-pad">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container">
+    {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-gal__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-gal__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    <ul class="bcs-gal__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign img = block.settings.image
+          assign alt = img.alt | default: block.settings.caption
+        -%}
+        <li class="bcs-gal__item bcs-gal__item--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+          <button type="button" class="bcs-gal__open" data-index="{{ forloop.index0 }}"
+            {% if img != blank %}data-full="{{ img | image_url: width: 1800 }}"{% endif %}
+            data-alt="{{ alt | escape }}" data-caption="{{ block.settings.caption | escape }}"
+            aria-label="View {{ block.settings.caption | default: alt | escape }}">
+            {%- if img != blank -%}
+              {%- assign gsizes = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' -%}
+              {%- if block.settings.size == 'wide' -%}{%- assign gsizes = '100vw' -%}{%- endif -%}
+              {% render 'bcs-image', image: img, sizes: gsizes, widths: '500,800,1200,1600', class: 'bcs-gal__img', alt: alt %}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-gal__img bcs-gal__ph' }}
+            {%- endif -%}
+          </button>
+          {%- if block.settings.caption != blank -%}<p class="bcs-eyebrow bcs-gal__caption">{{ block.settings.caption | escape }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <dialog class="bcs-gal__dialog" aria-label="{{ section.settings.heading | default: 'Projects' | escape }}">
+    <div class="bcs-gal__dhead">
+      <h2 class="bcs-gal__dtitle">{{ section.settings.heading | escape }}</h2>
+      <button type="button" class="bcs-icon-btn bcs-gal__close" data-close aria-label="Close">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="bcs-gal__dbody">
+      <img class="bcs-gal__dimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div class="bcs-gal__dnav">
+        <button type="button" class="bcs-icon-btn bcs-icon-btn--outline bcs-gal__arrow" data-step="-1" aria-label="Previous project">←</button>
+        <p class="bcs-eyebrow bcs-gal__dcaption" aria-live="polite"></p>
+        <button type="button" class="bcs-icon-btn bcs-icon-btn--outline bcs-gal__arrow" data-step="1" aria-label="Next project">→</button>
+      </div>
+    </div>
+  </dialog>
+</bcs-gallery>
+
+{% stylesheet %}
+  bcs-gallery { display: block; }
+  .bcs-gal .bcs-gal__eyebrow { margin: 0; color: inherit; }
+  .bcs-gal .bcs-gal__heading { margin: 12px 0 0; color: inherit; }
+  .bcs-gal .bcs-gal__grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: var(--gal-row, 280px);
+    gap: 32px 24px; margin: 38px 0 0; padding: 0; list-style: none;
+  }
+  .bcs-gal .bcs-gal__item { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .bcs-gal .bcs-gal__item--tall { grid-row: span 2; }
+  .bcs-gal .bcs-gal__item--wide { grid-column: 1 / -1; }
+  .bcs-gal .bcs-gal__open {
+    position: relative; display: block; flex: 1 1 0%; min-height: 0; width: 100%; padding: 0; margin: 0;
+    border: 0; border-radius: 10px; overflow: hidden; background: #E7E2DB; cursor: zoom-in;
+  }
+  .bcs-gal .bcs-gal__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  @media (hover: hover) { .bcs-gal .bcs-gal__open:hover .bcs-gal__img { transform: scale(1.035); } }
+  .bcs-gal .bcs-gal__open:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+  .bcs-gal .bcs-gal__caption { margin: 0; padding-top: 14px; color: inherit; }
+
+  /* Lightbox */
+  .bcs-gal .bcs-gal__dialog {
+    width: min(1000px, calc(100% - 30px)); max-width: none; max-height: 90svh; padding: 0; overflow: hidden;
+    border: 0; border-radius: 10px; background: #fff; color: var(--bcs-text, #3B3838);
+  }
+  .bcs-gal .bcs-gal__dialog::backdrop { background: rgba(59, 56, 56, .45); }
+  .bcs-gal .bcs-gal__dhead { display: flex; align-items: center; justify-content: space-between; padding: 23px 30px; border-bottom: 1px solid var(--gal-line, #817C79); }
+  .bcs-gal .bcs-gal__dtitle { margin: 0; font-family: var(--bcs-font-heading); font-weight: 300; font-size: 29px; line-height: 1.1; letter-spacing: normal; text-transform: none; color: inherit; }
+  .bcs-gal .bcs-gal__dbody { padding: 24px; overflow-y: auto; max-height: calc(90svh - 85px); }
+  .bcs-gal .bcs-gal__dimg { display: block; width: 100%; max-height: 65svh; object-fit: contain; border-radius: 10px; }
+  .bcs-gal .bcs-gal__dnav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; text-align: center; }
+  .bcs-gal .bcs-gal__dcaption { margin: 0; color: inherit; }
+  .bcs-gal .bcs-gal__arrow { width: 40px; height: 40px; font-size: 16px; }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .bcs-gal .bcs-gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bcs-gal .bcs-gal__item--tall, .bcs-gal .bcs-gal__item--wide { grid-area: auto; }
+  }
+  @media (max-width: 767px) {
+    .bcs-gal .bcs-gal__grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: calc(var(--gal-row, 280px) * .857); gap: 24px 16px; }
+    .bcs-gal .bcs-gal__item--tall, .bcs-gal .bcs-gal__item--wide { grid-area: auto; }
+    .bcs-gal .bcs-gal__caption { font-size: 8px; letter-spacing: .1em; }
+    .bcs-gal .bcs-gal__dhead { padding: 18px 20px; }
+    .bcs-gal .bcs-gal__dtitle { font-size: 26px; }
+    .bcs-gal .bcs-gal__dbody { padding: 16px; max-height: calc(94svh - 75px); }
+    .bcs-gal .bcs-gal__dialog { max-height: 94svh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bcs-gal .bcs-gal__open:hover .bcs-gal__img { transform: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bcs-gallery')) {
+    customElements.define('bcs-gallery', class extends HTMLElement {
+      connectedCallback() {
+        this.items = Array.from(this.querySelectorAll('.bcs-gal__open'));
+        this.dialog = this.querySelector('.bcs-gal__dialog');
+        this.img = this.querySelector('.bcs-gal__dimg');
+        this.caption = this.querySelector('.bcs-gal__dcaption');
+        if (!this.dialog || !this.items.length) return;
+        this.index = 0;
+        this.items.forEach((b) => b.addEventListener('click', () => this.open(parseInt(b.dataset.index, 10))));
+        this.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => this.show(this.index + parseInt(b.dataset.step, 10))));
+        this.querySelector('[data-close]').addEventListener('click', () => this.dialog.close());
+        // Click on the dark backdrop (the dialog element itself, outside its content) closes it.
+        this.dialog.addEventListener('click', (e) => { if (e.target === this.dialog) this.dialog.close(); });
+        this.dialog.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); this.show(this.index + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); this.show(this.index - 1); }
+        });
+        this.dialog.addEventListener('close', () => {
+          document.documentElement.classList.remove('bcs-lock');
+          const b = this.items[this.index];
+          if (b) b.focus();
+        });
+      }
+      show(i) {
+        const n = this.items.length;
+        this.index = (i + n) % n;
+        const b = this.items[this.index];
+        if (b.dataset.full) { this.img.src = b.dataset.full; this.img.hidden = false; } else { this.img.hidden = true; }
+        this.img.alt = b.dataset.alt || '';
+        this.caption.textContent = b.dataset.caption || '';
+      }
+      open(i) {
+        this.show(i);
+        if (!this.dialog.open) this.dialog.showModal();
+        document.documentElement.classList.add('bcs-lock');
+      }
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Project gallery",
+  "tag": "section",
+  "class": "bcs-gal-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Selected projects" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our recent projects", "info": "Also the title of the lightbox." },
+    { "type": "range", "id": "row_height", "label": "Row height (desktop)", "min": 180, "max": 400, "step": 10, "unit": "px", "default": 280, "info": "Includes the caption. Mobile uses 86% of this." },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_line", "label": "Lightbox line", "default": "#817C79" },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Empty = brand text colour." },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Optional. Lets buttons link here with #anchor." }
+  ],
+  "blocks": [
+    { "type": "project", "name": "Project", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "Little Venice, London" },
+      { "type": "select", "id": "size", "label": "Size (desktop)", "default": "normal", "options": [
+        { "value": "normal", "label": "Normal" }, { "value": "tall", "label": "Tall (two rows)" }, { "value": "wide", "label": "Full width" } ] }
+    ] }
+  ],
+  "presets": [{ "name": "BCS Project gallery", "blocks": [
+    { "type": "project", "settings": { "caption": "Little Venice, London" } },
+    { "type": "project", "settings": { "caption": "Grosvenor Crescent Mews, London", "size": "tall" } },
+    { "type": "project", "settings": { "caption": "W2, London" } },
+    { "type": "project", "settings": { "caption": "Dulwich, London" } },
+    { "type": "project", "settings": { "caption": "Hampstead, London" } },
+    { "type": "project", "settings": { "caption": "Chelsea, London", "size": "wide" } }
+  ] }]
+}
+{% endschema %}

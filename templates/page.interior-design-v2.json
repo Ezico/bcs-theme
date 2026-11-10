@@ -419,6 +419,78 @@
         "padding_bottom": 90,
         "anchor": ""
       }
+    },
+    "projects": {
+      "type": "bcs-project-gallery",
+      "blocks": {
+        "p1": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Little-Venice-London-nursery.png",
+            "caption": "Little Venice, London",
+            "size": "normal"
+          }
+        },
+        "p2": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Grosvenor-Crescent-Mews-London.png",
+            "caption": "Grosvenor Crescent Mews, London",
+            "size": "tall"
+          }
+        },
+        "p3": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Chelsea.png",
+            "caption": "W2, London",
+            "size": "normal"
+          }
+        },
+        "p4": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/compact-nursery-room.png",
+            "caption": "Dulwich, London",
+            "size": "normal"
+          }
+        },
+        "p5": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Hampstead-London.png",
+            "caption": "Hampstead, London",
+            "size": "normal"
+          }
+        },
+        "p6": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/White_Aesthetic_Interior_Zoom_Virtual_Background.png",
+            "caption": "Chelsea, London",
+            "size": "wide"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "settings": {
+        "eyebrow": "Selected projects",
+        "heading": "Our recent projects",
+        "row_height": 280,
+        "color_line": "#817c79",
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": ""
+      }
     }
   },
   "order": [
@@ -428,6 +500,7 @@
     "signature",
     "services",
     "included",
-    "process"
+    "process",
+    "projects"
   ]
 }
