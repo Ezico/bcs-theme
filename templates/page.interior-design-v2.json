@@ -648,6 +648,24 @@
         "padding_bottom": 90,
         "anchor": "book"
       }
+    },
+    "final": {
+      "type": "bcs-cta-band",
+      "settings": {
+        "eyebrow": "Ready to begin?",
+        "heading": "The first step is a complimentary Nursery Vision Session",
+        "text": "A relaxed conversation about your nursery, your home, and how you would like to move forward.",
+        "button_1_label": "Book your Vision Session",
+        "button_1_url": "/pages/luxury-nursery-interior-design#book",
+        "button_2_label": "Shop the collection",
+        "button_2_url": "/collections/all",
+        "max_width": 960,
+        "color_bg": "#dfefea",
+        "color_text": "#3b3838",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": ""
+      }
     }
   },
   "order": [
@@ -661,6 +679,7 @@
     "projects",
     "partners",
     "faq",
-    "book"
+    "book",
+    "final"
   ]
 }

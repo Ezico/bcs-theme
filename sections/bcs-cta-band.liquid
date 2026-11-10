@@ -1,0 +1,71 @@
+{%- comment -%}
+  Full-width coloured call-to-action band (Interior Design prototype "Ready to begin?", .id-final).
+  sections/bcs-cta-band.liquid
+  - Centred eyebrow, heading, text (max 960px) and up to two pill buttons (dark + outline).
+  - Buttons stack full width under 768px.
+{%- endcomment -%}
+{%- style -%}
+  #bcs-ctab-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --ctab-max: {{ section.settings.max_width }}px;
+    background: {{ section.settings.color_bg }};
+    color: {{ section.settings.color_text }};
+  }
+{%- endstyle -%}
+<div id="bcs-ctab-{{ section.id }}" class="bcs-ctab bcs-section-pad">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container bcs-ctab__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-ctab__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-ctab__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="bcs-ctab__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+      <div class="bcs-ctab__actions">
+        {%- if section.settings.button_1_label != blank -%}
+          <a class="bcs-btn bcs-btn--dark bcs-ctab__btn" href="{{ section.settings.button_1_url | default: '#' }}">{{ section.settings.button_1_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="bcs-btn bcs-btn--outline-dark bcs-ctab__btn" href="{{ section.settings.button_2_url | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-ctab .bcs-ctab__inner { max-width: var(--ctab-max, 960px); text-align: center; }
+  .bcs-ctab .bcs-ctab__eyebrow { margin: 0; color: inherit; }
+  .bcs-ctab .bcs-ctab__heading { margin: 12px 0 24px; color: inherit; }
+  .bcs-ctab .bcs-ctab__text { margin: 0; font-size: 14px; line-height: 1.85; }
+  .bcs-ctab .bcs-ctab__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+  .bcs-ctab .bcs-ctab__btn { letter-spacing: .06em; }
+  @media (max-width: 767px) {
+    .bcs-ctab .bcs-ctab__actions { flex-direction: column; }
+    .bcs-ctab .bcs-ctab__btn { width: 100%; white-space: normal; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Call to action band",
+  "tag": "section",
+  "class": "bcs-ctab-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Ready to begin?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The first step is a complimentary Nursery Vision Session" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A relaxed conversation about your nursery, your home, and how you would like to move forward." },
+    { "type": "text", "id": "button_1_label", "label": "Dark button", "default": "Book your Vision Session", "info": "Clear to hide." },
+    { "type": "url", "id": "button_1_url", "label": "Dark button link" },
+    { "type": "text", "id": "button_2_label", "label": "Outline button", "default": "Shop the collection", "info": "Clear to hide." },
+    { "type": "url", "id": "button_2_url", "label": "Outline button link" },
+    { "type": "header", "content": "Layout and colour" },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 600, "max": 1200, "step": 10, "unit": "px", "default": 960 },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#DFEFEA" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#3B3838" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Optional. Lets buttons link here with #anchor." }
+  ],
+  "presets": [{ "name": "BCS Call to action band" }]
+}
+{% endschema %}
