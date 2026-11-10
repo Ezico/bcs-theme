@@ -318,6 +318,107 @@
         "padding_bottom": 90,
         "anchor": "included"
       }
+    },
+    "process": {
+      "type": "bcs-steps",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Nursery Vision Session",
+            "text": "We begin with a complimentary 15–20 minute conversation, held at our Chelsea boutique or remotely. This is where we understand your vision, your home, and your timeline. There is no obligation at this stage."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Scope and Proposal",
+            "text": "We issue a formal scope, timeline, and invoice. Once signed and the design fee received, your project opens and we begin work immediately."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Layout and Design Direction",
+            "text": "We review your floor plan, confirm room dimensions, and develop two layout options alongside initial mood boards, colour palette, and furniture direction. Physical fabric, paint, wood finish, and wallpaper samples are sent to you directly."
+          }
+        },
+        "step4": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Furniture Sign-Off and Production",
+            "text": "Once you approve your furniture selection and layout, we place your order into production immediately. This two-stage sign-off — furniture first, finishes second — means your furniture is already being made while we finalise your fabrics, paint colours, and wallpaper. Furniture, fabric, wallpaper, and contractor costs are agreed separately from the design fee."
+          }
+        },
+        "step5": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "3D Visuals and Final Confirmation",
+            "text": "We produce 3D visuals of your nursery using your confirmed fabrics and finishes, alongside your final quotation, lead times, and delivery details. Nothing proceeds without your written confirmation."
+          }
+        },
+        "step6": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Contractor Works",
+            "text": "Wallpaper hanging, curtain fitting, and any other works are completed on site while your furniture is in production, coordinated to finish before your furniture arrives."
+          }
+        },
+        "step7": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Delivery, Installation, and Handover",
+            "text": "Furniture delivery, contractor works, and installation are coordinated on the same day wherever possible. On completion, your Care and Maintenance Schedule is issued — a complete record of every material, finish, and fabric in your nursery."
+          }
+        },
+        "time1": {
+          "type": "timeline",
+          "settings": {
+            "text": "BCS Collection furniture — approximately 8–10 weeks from order confirmation"
+          }
+        },
+        "time2": {
+          "type": "timeline",
+          "settings": {
+            "text": "Italian handcrafted furniture — approximately 14–16 weeks from order confirmation"
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5",
+        "step6",
+        "step7",
+        "time1",
+        "time2"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From blank room to finished space",
+        "columns": 4,
+        "timelines_heading": "Production timelines",
+        "after_text": "Exact lead times are confirmed at the point of order.",
+        "note": "Already completed The Nursery Edit? Your £395 fee is credited in full against the Signature Nursery Experience design fee.",
+        "color_number": "#4c665a",
+        "color_line": "#817c79",
+        "color_timeline": "#dfefea",
+        "color_note": "#f3efea",
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": ""
+      }
     }
   },
   "order": [
@@ -326,6 +427,7 @@
     "intro",
     "signature",
     "services",
-    "included"
+    "included",
+    "process"
   ]
 }
