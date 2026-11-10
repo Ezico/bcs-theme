@@ -134,7 +134,8 @@
   .bcs-enq .bcs-enq__text { font-size: 14px; line-height: 1.85; }
   .bcs-enq .bcs-enq__text p { margin: 0; }
   .bcs-enq .bcs-enq__text p + p { margin-top: 18px; }
-  .bcs-enq .bcs-enq__alt { margin-top: 22px; font-size: 11px; text-align: left; white-space: normal; }
+  /* Three classes: the global .bcs-link.bcs-link--strong (nowrap) loads later and would win otherwise. */
+  .bcs-enq .bcs-enq__alt.bcs-link { margin-top: 22px; max-width: 100%; font-size: 11px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 
   .bcs-enq .bcs-enq__form { display: flex; flex-direction: column; gap: 22px; min-width: 0; margin: 0; scroll-margin-top: calc(var(--bcs-header-h, 104px) + 16px); }
   .bcs-enq .bcs-enq__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
