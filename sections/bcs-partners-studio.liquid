@@ -1,0 +1,143 @@
+{%- comment -%}
+  Partnership panels + wide image + studio (Interior Design prototype "Partnerships we are proud of").
+  sections/bcs-partners-studio.liquid
+  - Panels (blocks): coloured, rounded, title, text, link. 2 columns -> 1 under 768px.
+  - Wide image (1536:708, 10px corners), optional.
+  - Studio: image (1.3:1) beside eyebrow, title, address, hours, phone and an outline button. Optional.
+{%- endcomment -%}
+{%- style -%}
+  #bcs-pstudio-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+  }
+{%- endstyle -%}
+<div id="bcs-pstudio-{{ section.id }}" class="bcs-pstudio bcs-section-pad">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container">
+    {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-pstudio__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-pstudio__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="bcs-pstudio__panels">
+        {%- for block in section.blocks -%}
+          <article class="bcs-pstudio__panel" style="--ps-panel: {{ block.settings.color_panel }};" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}<h3 class="bcs-h3 bcs-pstudio__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="bcs-pstudio__text">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="bcs-link bcs-link--strong bcs-pstudio__link" href="{{ block.settings.link_url | default: '#' }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_wide_image -%}
+      <div class="bcs-pstudio__wide">
+        {%- if section.settings.wide_image != blank -%}
+          {% render 'bcs-image', image: section.settings.wide_image, sizes: '100vw', widths: '800,1200,1600,2200', class: 'bcs-pstudio__img' %}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-pstudio__img bcs-pstudio__ph' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_studio -%}
+      <div class="bcs-pstudio__studio">
+        <div class="bcs-pstudio__studio-media">
+          {%- if section.settings.studio_image != blank -%}
+            {% render 'bcs-image', image: section.settings.studio_image, sizes: '(min-width: 768px) 50vw, 100vw', widths: '600,900,1200,1600', class: 'bcs-pstudio__img' %}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-pstudio__img bcs-pstudio__ph' }}
+          {%- endif -%}
+        </div>
+        <div class="bcs-pstudio__studio-copy">
+          {%- if section.settings.studio_eyebrow != blank -%}<p class="bcs-eyebrow bcs-pstudio__eyebrow">{{ section.settings.studio_eyebrow | escape }}</p>{%- endif -%}
+          {%- if section.settings.studio_title != blank -%}<h3 class="bcs-h3 bcs-pstudio__studio-title">{{ section.settings.studio_title | escape }}</h3>{%- endif -%}
+          {%- if section.settings.studio_address != blank -%}<p class="bcs-pstudio__line">{{ section.settings.studio_address | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if section.settings.studio_hours != blank -%}<p class="bcs-pstudio__line">{{ section.settings.studio_hours | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if section.settings.studio_phone != blank -%}
+            <p class="bcs-pstudio__line"><a class="bcs-pstudio__tel" href="tel:{{ section.settings.studio_phone | remove: '(0)' | remove: ' ' }}">{{ section.settings.studio_phone | escape }}</a></p>
+          {%- endif -%}
+          {%- if section.settings.studio_button_label != blank -%}
+            <a class="bcs-btn bcs-btn--outline-dark bcs-pstudio__btn" href="{{ section.settings.studio_button_url | default: '#' }}"{% if section.settings.studio_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.studio_button_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-pstudio .bcs-pstudio__eyebrow { margin: 0; color: inherit; }
+  .bcs-pstudio .bcs-pstudio__heading { margin: 12px 0 0; color: inherit; }
+  .bcs-pstudio .bcs-pstudio__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+  .bcs-pstudio .bcs-pstudio__panel { min-width: 0; padding: clamp(28px, 3.2vw, 48px); border-radius: 10px; background: var(--ps-panel, #F7EDEA); }
+  .bcs-pstudio .bcs-pstudio__title { margin: 0 0 18px; color: inherit; font-size: 30px; line-height: 1.15; }
+  .bcs-pstudio .bcs-pstudio__text { font-size: 14px; line-height: 1.85; }
+  .bcs-pstudio .bcs-pstudio__text p { margin: 0; }
+  .bcs-pstudio .bcs-pstudio__text p + p { margin-top: 18px; }
+  .bcs-pstudio .bcs-pstudio__link { margin-top: 22px; text-align: left; white-space: normal; }
+  .bcs-pstudio .bcs-pstudio__wide { position: relative; margin: 50px 0; aspect-ratio: 1536 / 708; overflow: hidden; border-radius: 10px; background: #E7E2DB; }
+  .bcs-pstudio .bcs-pstudio__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bcs-pstudio .bcs-pstudio__studio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .bcs-pstudio .bcs-pstudio__studio-media { position: relative; aspect-ratio: 1.3 / 1; overflow: hidden; border-radius: 10px; background: #E7E2DB; }
+  .bcs-pstudio .bcs-pstudio__studio-copy { min-width: 0; }
+  .bcs-pstudio .bcs-pstudio__studio-title { margin: 16px 0 24px; color: inherit; font-size: 42px; line-height: 1.15; }
+  .bcs-pstudio .bcs-pstudio__line { margin: 0 0 16px; font-size: 14px; line-height: 1.85; }
+  .bcs-pstudio .bcs-pstudio__tel { color: inherit; text-decoration: none; }
+  @media (hover: hover) { .bcs-pstudio .bcs-pstudio__tel:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  @media (max-width: 767px) {
+    .bcs-pstudio .bcs-pstudio__panels, .bcs-pstudio .bcs-pstudio__studio { grid-template-columns: minmax(0, 1fr); }
+    .bcs-pstudio .bcs-pstudio__panel { padding: 28px 24px; }
+    .bcs-pstudio .bcs-pstudio__studio { gap: 28px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Partners + studio",
+  "tag": "section",
+  "class": "bcs-pstudio-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Our partnerships" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Partnerships we are proud of" },
+    { "type": "header", "content": "Wide image" },
+    { "type": "checkbox", "id": "show_wide_image", "label": "Show the wide image", "default": true },
+    { "type": "image_picker", "id": "wide_image", "label": "Image", "info": "Very wide, about 1536 × 708." },
+    { "type": "header", "content": "Studio" },
+    { "type": "checkbox", "id": "show_studio", "label": "Show the studio", "default": true },
+    { "type": "image_picker", "id": "studio_image", "label": "Image", "info": "Shown at 1.3 : 1." },
+    { "type": "text", "id": "studio_eyebrow", "label": "Small heading", "default": "Our King's Road studio" },
+    { "type": "text", "id": "studio_title", "label": "Title", "default": "Chelsea Boutique" },
+    { "type": "textarea", "id": "studio_address", "label": "Address", "default": "408 King's Road, Chelsea, London SW10 0LJ" },
+    { "type": "textarea", "id": "studio_hours", "label": "Opening hours", "default": "Mon–Sat 10am–6pm · Sun closed" },
+    { "type": "text", "id": "studio_phone", "label": "Phone", "default": "+44 (0)20 3371 7530" },
+    { "type": "text", "id": "studio_button_label", "label": "Button label", "default": "Get directions ↗" },
+    { "type": "url", "id": "studio_button_url", "label": "Button link", "info": "e.g. a Google Maps link." },
+    { "type": "checkbox", "id": "studio_new_tab", "label": "Open the button link in a new tab", "default": true },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Empty = brand text colour." },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Optional. Lets buttons link here with #anchor." }
+  ],
+  "blocks": [
+    { "type": "panel", "name": "Partner panel", "settings": [
+      { "type": "color", "id": "color_panel", "label": "Panel background", "default": "#F7EDEA" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Harrods" },
+      { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A Baby Cot Shop concession inside Harrods, London.</p>" },
+      { "type": "text", "id": "link_label", "label": "Link text", "default": "Visit us at Harrods" },
+      { "type": "url", "id": "link_url", "label": "Link" },
+      { "type": "checkbox", "id": "new_tab", "label": "Open the link in a new tab", "default": true }
+    ] }
+  ],
+  "presets": [{ "name": "BCS Partners + studio", "blocks": [
+    { "type": "panel", "settings": { "title": "Harrods", "color_panel": "#F7EDEA" } },
+    { "type": "panel", "settings": { "title": "The Lindo Wing", "color_panel": "#DFEFEA", "text": "<p>Official nursery design partner to the Lindo Wing.</p>", "link_label": "Read the story" } }
+  ] }]
+}
+{% endschema %}

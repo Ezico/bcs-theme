@@ -491,6 +491,56 @@
         "padding_bottom": 90,
         "anchor": ""
       }
+    },
+    "partners": {
+      "type": "bcs-partners-studio",
+      "blocks": {
+        "harrods": {
+          "type": "panel",
+          "settings": {
+            "color_panel": "#f7edea",
+            "title": "Harrods",
+            "text": "<p>A Baby Cot Shop concession inside Harrods, London.</p><p>4th Floor, Brompton Road, SW1X 7XL · Mon–Sat 10am–9pm · Sun 11:30am–6pm</p>",
+            "link_label": "Visit us at Harrods",
+            "link_url": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods",
+            "new_tab": true
+          }
+        },
+        "lindo": {
+          "type": "panel",
+          "settings": {
+            "color_panel": "#dfefea",
+            "title": "The Lindo Wing",
+            "text": "<p>Official nursery design partner to the Lindo Wing.</p>",
+            "link_label": "Read the story",
+            "link_url": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "harrods",
+        "lindo"
+      ],
+      "settings": {
+        "eyebrow": "Our partnerships",
+        "heading": "Partnerships we are proud of",
+        "show_wide_image": true,
+        "show_studio": true,
+        "studio_eyebrow": "Our King's Road studio",
+        "studio_title": "Chelsea Boutique",
+        "studio_address": "408 King's Road, Chelsea, London SW10 0LJ",
+        "studio_hours": "Mon–Sat 10am–6pm · Sun closed",
+        "studio_phone": "+44 (0)20 3371 7530",
+        "studio_button_label": "Get directions ↗",
+        "studio_button_url": "https://www.google.com/maps/search/?api=1&query=The+Baby+Cot+Shop+Chelsea+London",
+        "studio_new_tab": true,
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": ""
+      }
     }
   },
   "order": [
@@ -501,6 +551,7 @@
     "services",
     "included",
     "process",
-    "projects"
+    "projects",
+    "partners"
   ]
 }
