@@ -28,7 +28,9 @@
           }
         }
       },
-      "block_order": ["slide_id"],
+      "block_order": [
+        "slide_id"
+      ],
       "settings": {
         "height_desktop": 580,
         "height_mobile": 540,
@@ -51,7 +53,48 @@
         "scrim_style": "top",
         "overlay_opacity": 70
       }
+    },
+    "trust": {
+      "type": "bcs-trust-strip",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "Official nursery design partner to the Lindo Wing",
+            "link": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "A concession inside Harrods",
+            "link": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "The BCS Aftercare Promise, on every project",
+            "link": "https://www.thebabycotshop.com/pages/the-bcs-aftercare-promise"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "color_bg": "#f3efea",
+        "color_text": "#3b3838",
+        "color_line": "#817c79",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
     }
   },
-  "order": ["hero"]
+  "order": [
+    "hero",
+    "trust"
+  ]
 }
