@@ -14,18 +14,41 @@
   assign a_base = section.settings.overlay_opacity | divided_by: 100.0
   assign a_mid = a_base | times: 0.55
   assign a_end = a_base | times: 1.2
+  assign stop_mid = '45%'
+  assign stop_end = '100%'
+  if section.settings.scrim_style == 'top'
+    comment
+      Interior Design prototype: strong at the top, almost clear by 78% (.72 -> .64 -> .08 at strength 72).
+    endcomment
+    assign a_mid = a_base | times: 0.89
+    assign a_end = a_base | times: 0.11
+    assign stop_end = '78%'
+  endif
   assign c_top = section.settings.color_overlay | color_modify: 'alpha', a_base
   assign c_mid = section.settings.color_overlay | color_modify: 'alpha', a_mid
   assign c_end = section.settings.color_overlay | color_modify: 'alpha', a_end
   assign slide_count = section.blocks.size
+
+  assign show_bar = false
+  if section.settings.tagline != blank or section.settings.scroll_label != blank
+    assign show_bar = true
+  endif
+  if slide_count > 1 and section.settings.show_controls
+    assign show_bar = true
+  endif
 -%}
 
 {%- style -%}
   #bcs-hero-{{ section.id }} {
+    {%- if section.settings.height_mode == 'screen' %}
+    --h-d: max({{ section.settings.height_desktop }}px, {{ section.settings.screen_desktop }}svh);
+    --h-m: max({{ section.settings.height_mobile }}px, {{ section.settings.screen_mobile }}svh);
+    {%- else %}
     --h-d: {{ section.settings.height_desktop }}px;
     --h-m: {{ section.settings.height_mobile }}px;
+    {%- endif %}
     --text: {{ section.settings.color_text }};
-    --scrim: linear-gradient(180deg, {{ c_top }} 0%, {{ c_mid }} 45%, {{ c_end }} 100%);
+    --scrim: linear-gradient(180deg, {{ c_top }} 0%, {{ c_mid }} {{ stop_mid }}, {{ c_end }} {{ stop_end }});
     --fade: {{ section.settings.fade_duration }}ms;
     --zoom-s: {{ section.settings.zoom_duration }}s;
   }
@@ -34,7 +57,7 @@
 {%- if slide_count > 0 -%}
   <bcs-hero
     id="bcs-hero-{{ section.id }}"
-    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}"
+    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}{% if section.settings.stack_buttons_mobile %} is-stacked{% endif %}"
     role="region"
     aria-roledescription="carousel"
     aria-label="{{ section.settings.aria_label | escape }}"
@@ -110,6 +133,7 @@
       {%- endfor -%}
     </div>
 
+    {%- if show_bar -%}
     <div class="bcs-hero__bar">
       <p class="bcs-hero__tagline">{{ section.settings.tagline | escape }}</p>
 
@@ -128,6 +152,7 @@
         <button type="button" class="bcs-hero__scroll{% unless section.settings.scroll_mobile %} bcs-hero__scroll--desktop{% endunless %}" data-scroll>{{ section.settings.scroll_label | escape }}</button>
       {%- endif -%}
     </div>
+    {%- endif -%}
   </bcs-hero>
 {%- else -%}
   <div class="bcs-hero bcs-hero--empty" style="min-height: 320px; display: grid; place-items: center; background: #E7E2DB; color: #3B3838; font-family: sans-serif; text-align: center; padding: 24px">
@@ -185,6 +210,8 @@
   bcs-hero.bcs-hero .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 14px; line-height: 1.5; font-weight: 400; }
   .bcs-hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .bcs-hero__lbl-m { display: none; }
+  /* No text under the heading (e.g. Interior Design): keep the prototype's 26px heading-to-buttons gap. */
+  bcs-hero.bcs-hero .bcs-hero__heading + .bcs-hero__buttons { margin-top: 12px; }
 
   /* ---------- Bottom row (measured from the prototype) ---------- */
   bcs-hero.bcs-hero > .bcs-hero__bar {
@@ -227,6 +254,11 @@
     .bcs-hero__tagline { max-width: 155px; }
     .bcs-hero__controls, .bcs-hero__dots { gap: 4px; }
     .bcs-hero__scroll--desktop { display: none; }
+    /* "Stack buttons on mobile" (Interior Design prototype): full-width pills, 44px tall, max 360px. */
+    bcs-hero.bcs-hero.is-stacked .bcs-hero__buttons { flex-direction: column; align-items: center; flex-wrap: nowrap; }
+    bcs-hero.bcs-hero.is-stacked .bcs-btn--light, bcs-hero.bcs-hero.is-stacked .bcs-btn--outline-light {
+      width: 100%; max-width: 360px; height: 44px; padding: 0 20px; font-size: 11px; justify-content: center;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -354,6 +386,12 @@
     { "type": "header", "content": "Size" },
     { "type": "range", "id": "height_desktop", "label": "Height (desktop)", "min": 420, "max": 1000, "step": 10, "unit": "px", "default": 680, "info": "Includes the area behind the header." },
     { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 420, "max": 900, "step": 10, "unit": "px", "default": 770 },
+    { "type": "select", "id": "height_mode", "label": "Height", "default": "fixed", "options": [
+      { "value": "fixed", "label": "Fixed (the heights above)" },
+      { "value": "screen", "label": "Share of the screen (heights above become the minimum)" } ] },
+    { "type": "range", "id": "screen_desktop", "label": "Share of the screen (desktop)", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 82 },
+    { "type": "range", "id": "screen_mobile", "label": "Share of the screen (mobile)", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 78 },
+    { "type": "checkbox", "id": "stack_buttons_mobile", "label": "Stack the buttons full width on mobile", "default": false },
 
     { "type": "header", "content": "Slideshow" },
     { "type": "checkbox", "id": "autoplay", "label": "Change slides automatically", "default": true },
@@ -372,6 +410,9 @@
     { "type": "header", "content": "Colours" },
     { "type": "color", "id": "color_text", "label": "Text, bars and icons", "info": "Buttons use the on-image pill variants from the global CSS.", "default": "#FFFFFF" },
     { "type": "color", "id": "color_overlay", "label": "Image overlay", "default": "#201C1A" },
+    { "type": "select", "id": "scrim_style", "label": "Overlay shape", "default": "balanced", "options": [
+      { "value": "balanced", "label": "Even, a little stronger at top and bottom" },
+      { "value": "top", "label": "Strong at the top, clear at the bottom" } ] },
     { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30, "info": "Slightly stronger at the top and bottom so the header and bottom row stay readable." }
   ],
   "blocks": [
