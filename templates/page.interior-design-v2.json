@@ -234,6 +234,90 @@
         "padding_bottom": 90,
         "anchor": "services"
       }
+    },
+    "included": {
+      "type": "bcs-checklist",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "text": "A complete nursery design concept, developed around your home, your taste, and your timeline."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "text": "Furniture selection, fabric and finish coordination, and colour palette development."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "text": "Spatial planning, layout options, and proportion guidance."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "text": "Wallpaper direction, window treatments, lighting, and finishing details."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "text": "Physical samples sent directly to you before any decisions are confirmed."
+          }
+        },
+        "i6": {
+          "type": "item",
+          "settings": {
+            "text": "3D visuals of your finished nursery before a single order is placed."
+          }
+        },
+        "i7": {
+          "type": "item",
+          "settings": {
+            "text": "Coordination with your architect, contractor, or interior designer where required."
+          }
+        },
+        "i8": {
+          "type": "item",
+          "settings": {
+            "text": "A formal Order Confirmation Summary — a complete written record of every piece, finish, and lead time agreed."
+          }
+        },
+        "i9": {
+          "type": "item",
+          "settings": {
+            "text": "A Care and Maintenance Schedule issued on installation day."
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9"
+      ],
+      "settings": {
+        "eyebrow": "What's included",
+        "heading": "A complete nursery design, developed around your home, your taste, and your timeline.",
+        "show_image": true,
+        "image_ratio": "1264 / 848",
+        "tick": "✓",
+        "color_tick": "#4c665a",
+        "color_line": "#817c79",
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": "included"
+      }
     }
   },
   "order": [
@@ -241,6 +325,7 @@
     "trust",
     "intro",
     "signature",
-    "services"
+    "services",
+    "included"
   ]
 }

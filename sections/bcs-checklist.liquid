@@ -1,0 +1,90 @@
+{%- comment -%}
+  Heading + image on one side, a ticked list on the other (Interior Design prototype "What's included").
+  sections/bcs-checklist.liquid
+  - Desktop: 2 equal columns, gap clamp(28px, 4vw, 64px), top aligned. Image 1264:848, 10px corners.
+  - Items (blocks): tick + text, 18px padding, thin line under each.
+  - Mobile (under 768px): one column, list after the image.
+{%- endcomment -%}
+{%- style -%}
+  #bcs-check-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --ck-tick: {{ section.settings.color_tick }};
+    --ck-line: {{ section.settings.color_line }};
+    --ck-ratio: {{ section.settings.image_ratio }};
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+  }
+{%- endstyle -%}
+<div id="bcs-check-{{ section.id }}" class="bcs-check bcs-section-pad">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container bcs-check__grid">
+    <div class="bcs-check__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-check__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-check__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.show_image -%}
+        <div class="bcs-check__media">
+          {%- if section.settings.image != blank -%}
+            {% render 'bcs-image', image: section.settings.image, sizes: '(min-width: 768px) 50vw, 100vw', widths: '600,900,1200,1600', class: 'bcs-check__img' %}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'bcs-check__img bcs-check__ph' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <ul class="bcs-check__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="bcs-check__item" {{ block.shopify_attributes }}>
+          <span class="bcs-check__tick" aria-hidden="true">{{ section.settings.tick | default: '✓' | escape }}</span>
+          <p class="bcs-check__text">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-check .bcs-check__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .bcs-check .bcs-check__intro { min-width: 0; }
+  .bcs-check .bcs-check__eyebrow { margin: 0; color: inherit; }
+  .bcs-check .bcs-check__heading { margin: 16px 0 0; color: inherit; }
+  .bcs-check .bcs-check__media { position: relative; margin-top: 32px; aspect-ratio: var(--ck-ratio, 1264 / 848); overflow: hidden; border-radius: 10px; background: #E7E2DB; }
+  .bcs-check .bcs-check__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bcs-check .bcs-check__list { min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .bcs-check .bcs-check__item { display: flex; align-items: baseline; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--ck-line, #817C79); }
+  .bcs-check .bcs-check__tick { flex: none; color: var(--ck-tick, #4C665A); font-size: 16px; line-height: 1; }
+  .bcs-check .bcs-check__text { margin: 0; font-size: 14px; line-height: 1.85; }
+  @media (max-width: 767px) { .bcs-check .bcs-check__grid { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Checklist",
+  "tag": "section",
+  "class": "bcs-check-section",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "What's included" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "A complete nursery design, developed around your home, your taste, and your timeline." },
+    { "type": "checkbox", "id": "show_image", "label": "Show the image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "1264 / 848", "options": [
+      { "value": "1264 / 848", "label": "Landscape (prototype)" }, { "value": "4 / 3", "label": "4 : 3" }, { "value": "1 / 1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait" } ] },
+    { "type": "text", "id": "tick", "label": "Tick character", "default": "✓" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_tick", "label": "Tick", "default": "#4C665A" },
+    { "type": "color", "id": "color_line", "label": "Lines", "default": "#817C79" },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Empty = brand text colour." },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "included", "info": "Lets buttons link here with #included." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "textarea", "id": "text", "label": "Text", "default": "A complete nursery design concept, developed around your home, your taste, and your timeline." }
+    ] }
+  ],
+  "presets": [{ "name": "BCS Checklist", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" } ] }]
+}
+{% endschema %}
