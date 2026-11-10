@@ -609,6 +609,45 @@
         "padding_bottom": 90,
         "anchor": "faq"
       }
+    },
+    "book": {
+      "type": "bcs-enquiry-form",
+      "settings": {
+        "eyebrow": "Begin your project",
+        "heading": "Tell us about your home",
+        "text": "<p>We would love to hear about your property and the rooms you would like us to design. A member of our interiors team will be in touch to discuss your project.</p>",
+        "alt_label": "Prefer to choose a time yourself? Book online ↗",
+        "alt_url": "https://calendly.com/thebabycotshop/nursery-vision-session",
+        "enquiry_tag": "Interior design enquiry",
+        "label_name": "Full name*",
+        "label_email": "Email*",
+        "label_phone": "Phone",
+        "label_due": "Due date (optional)",
+        "label_size": "Room size",
+        "room_sizes": "Not sure yet\nUnder 10 m²\n10–15 m²\n15–20 m²\nOver 20 m²",
+        "label_service": "Service of interest",
+        "services": "Vision Session\nSignature Nursery\nMulti-Room\nNursery Edit",
+        "label_message": "Message",
+        "label_consent": "I'm happy to be contacted about my enquiry",
+        "submit_label": "Request my Vision Session",
+        "msg_name": "Please enter your full name.",
+        "msg_email": "Please enter a valid email address.",
+        "msg_consent": "Please confirm that we may contact you about your enquiry.",
+        "success_image": "shopify://shop_images/monogram.png",
+        "success_title": "Thank you",
+        "success_text": "A member of our interiors team will be in touch shortly to arrange your complimentary Vision Session.",
+        "success_button_label": "Explore the collection",
+        "success_button_url": "",
+        "alt_success_label": "Book a time on Calendly ↗",
+        "color_card": "#f3efea",
+        "color_field_line": "#817c79",
+        "color_error": "#7a5b50",
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": "book"
+      }
     }
   },
   "order": [
@@ -621,6 +660,7 @@
     "process",
     "projects",
     "partners",
-    "faq"
+    "faq",
+    "book"
   ]
 }

@@ -1,0 +1,279 @@
+{%- comment -%}
+  Enquiry form card (Interior Design prototype "Tell us about your home", #book, .id-book).
+  sections/bcs-enquiry-form.liquid
+  - Uses Shopify's contact form: enquiries arrive at the store's contact email (Settings > Notifications).
+    No third-party endpoints or keys. Every field is sent as contact[...] with a readable name.
+  - Client-side checks (name, valid email, consent) with the prototype's messages; Shopify still validates.
+  - After sending, the card shows a thank-you state (first name kept in sessionStorage for the greeting).
+{%- endcomment -%}
+{%- liquid
+  assign form_id = 'bcs-enquiry-' | append: section.id
+  assign sizes = section.settings.room_sizes | newline_to_br | split: '<br />'
+  assign services = section.settings.services | newline_to_br | split: '<br />'
+-%}
+{%- style -%}
+  #bcs-enq-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --enq-card: {{ section.settings.color_card }};
+    --enq-line: {{ section.settings.color_field_line }};
+    --enq-error: {{ section.settings.color_error }};
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+  }
+{%- endstyle -%}
+<bcs-enquiry id="bcs-enq-{{ section.id }}" class="bcs-enq bcs-section-pad"
+  data-msg-name="{{ section.settings.msg_name | escape }}"
+  data-msg-email="{{ section.settings.msg_email | escape }}"
+  data-msg-consent="{{ section.settings.msg_consent | escape }}">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container">
+    <div class="bcs-enq__card">
+      <div class="bcs-enq__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-enq__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-enq__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="bcs-enq__text">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.alt_label != blank -%}
+          <a class="bcs-link bcs-link--strong bcs-enq__alt" href="{{ section.settings.alt_url | default: '#' }}" target="_blank" rel="noopener">{{ section.settings.alt_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- form 'contact', id: form_id, class: 'bcs-enq__form', novalidate: 'novalidate' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="bcs-enq__success" role="status" data-success>
+            {%- if section.settings.success_image != blank -%}
+              {% render 'bcs-image', image: section.settings.success_image, sizes: '58px', widths: '116,174', class: 'bcs-enq__mark' %}
+            {%- endif -%}
+            <h3 class="bcs-enq__success-title" tabindex="-1" data-success-title data-base="{{ section.settings.success_title | escape }}">{{ section.settings.success_title | escape }}</h3>
+            {%- if section.settings.success_text != blank -%}<p class="bcs-enq__success-text">{{ section.settings.success_text | escape }}</p>{%- endif -%}
+            {%- if section.settings.success_button_label != blank -%}
+              <a class="bcs-btn bcs-btn--outline-dark" href="{{ section.settings.success_button_url | default: routes.all_products_collection_url }}">{{ section.settings.success_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if section.settings.alt_success_label != blank -%}
+              <a class="bcs-link bcs-link--strong" href="{{ section.settings.alt_url | default: '#' }}" target="_blank" rel="noopener">{{ section.settings.alt_success_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <input type="hidden" name="contact[Enquiry]" value="{{ section.settings.enquiry_tag | escape }}">
+          {%- if form.errors -%}
+            <p class="bcs-enq__error bcs-enq__error--form" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+          <div class="bcs-enq__grid">
+            <div class="bcs-enq__field">
+              <label for="{{ form_id }}-name">{{ section.settings.label_name | escape }}</label>
+              <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required data-check="name" aria-describedby="{{ form_id }}-name-err" value="{{ form.name }}">
+              <p class="bcs-enq__error" id="{{ form_id }}-name-err" hidden></p>
+            </div>
+            <div class="bcs-enq__field">
+              <label for="{{ form_id }}-email">{{ section.settings.label_email | escape }}</label>
+              <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required data-check="email" aria-describedby="{{ form_id }}-email-err" value="{{ form.email }}">
+              <p class="bcs-enq__error" id="{{ form_id }}-email-err" hidden></p>
+            </div>
+            <div class="bcs-enq__field">
+              <label for="{{ form_id }}-phone">{{ section.settings.label_phone | escape }}</label>
+              <input id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+            </div>
+            <div class="bcs-enq__field">
+              <label for="{{ form_id }}-due">{{ section.settings.label_due | escape }}</label>
+              <input id="{{ form_id }}-due" type="date" name="contact[Due date]" autocomplete="off">
+            </div>
+          </div>
+          {%- if sizes.size > 0 and section.settings.room_sizes != blank -%}
+            <div class="bcs-enq__field">
+              <label for="{{ form_id }}-size">{{ section.settings.label_size | escape }}</label>
+              <select id="{{ form_id }}-size" name="contact[Room size]">
+                {%- for s in sizes -%}{%- assign o = s | strip -%}{%- if o != blank -%}<option>{{ o | escape }}</option>{%- endif -%}{%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          {%- if services.size > 0 and section.settings.services != blank -%}
+            <fieldset class="bcs-enq__options">
+              <legend>{{ section.settings.label_service | escape }}</legend>
+              <div class="bcs-enq__pills">
+                {%- assign first_done = false -%}
+                {%- for s in services -%}
+                  {%- assign o = s | strip -%}
+                  {%- if o != blank -%}
+                    <label class="bcs-enq__pill">
+                      <input type="radio" name="contact[Service of interest]" value="{{ o | escape }}"{% unless first_done %} checked{% endunless %}>
+                      <span>{{ o | escape }}</span>
+                    </label>
+                    {%- assign first_done = true -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+          <div class="bcs-enq__field">
+            <label for="{{ form_id }}-message">{{ section.settings.label_message | escape }}</label>
+            <textarea id="{{ form_id }}-message" name="contact[body]" rows="5">{{ form.body }}</textarea>
+          </div>
+          <div>
+            <label class="bcs-enq__consent">
+              <input type="checkbox" name="contact[Consent]" value="Yes" required data-check="consent" aria-describedby="{{ form_id }}-consent-err">
+              <span>{{ section.settings.label_consent | escape }}</span>
+            </label>
+            <p class="bcs-enq__error" id="{{ form_id }}-consent-err" hidden></p>
+          </div>
+          <button type="submit" class="bcs-btn bcs-btn--dark bcs-enq__submit">{{ section.settings.submit_label | escape }}</button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</bcs-enquiry>
+
+{% stylesheet %}
+  bcs-enquiry { display: block; }
+  .bcs-enq .bcs-enq__card {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 60px); align-items: start;
+    padding: clamp(28px, 4vw, 60px); border-radius: 10px; background: var(--enq-card, #F3EFEA);
+  }
+  .bcs-enq .bcs-enq__intro { min-width: 0; }
+  .bcs-enq .bcs-enq__eyebrow { margin: 0; color: inherit; }
+  .bcs-enq .bcs-enq__heading { margin: 18px 0 24px; color: inherit; }
+  .bcs-enq .bcs-enq__text { font-size: 14px; line-height: 1.85; }
+  .bcs-enq .bcs-enq__text p { margin: 0; }
+  .bcs-enq .bcs-enq__text p + p { margin-top: 18px; }
+  .bcs-enq .bcs-enq__alt { margin-top: 22px; font-size: 11px; text-align: left; white-space: normal; }
+
+  .bcs-enq .bcs-enq__form { display: flex; flex-direction: column; gap: 22px; min-width: 0; margin: 0; scroll-margin-top: calc(var(--bcs-header-h, 104px) + 16px); }
+  .bcs-enq .bcs-enq__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .bcs-enq .bcs-enq__field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .bcs-enq .bcs-enq__field label, .bcs-enq .bcs-enq__options legend, .bcs-enq .bcs-enq__consent { font-size: 13px; line-height: 1.6; }
+  .bcs-enq .bcs-enq__field input, .bcs-enq .bcs-enq__field select, .bcs-enq .bcs-enq__field textarea {
+    box-sizing: border-box; width: 100%; min-width: 0; height: 52px; padding: 0 18px; margin: 0;
+    border: 1px solid var(--enq-line, #817C79); border-radius: 9999px; background: #fff; color: var(--bcs-text, #3B3838);
+    font-family: inherit; font-size: 14px; font-weight: 300; line-height: inherit; box-shadow: none;
+  }
+  .bcs-enq .bcs-enq__field select { -webkit-appearance: none; appearance: none; padding-right: 44px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233B3838' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center; }
+  .bcs-enq .bcs-enq__field textarea { height: auto; padding: 16px 18px; border-radius: 10px; resize: vertical; }
+  .bcs-enq .bcs-enq__field :is(input, select, textarea):focus { outline: none; }
+  .bcs-enq .bcs-enq__field :is(input, select, textarea):focus-visible,
+  .bcs-enq .bcs-enq__pill input:focus-visible + span,
+  .bcs-enq .bcs-enq__consent input:focus-visible { outline: 2px solid var(--bcs-text, #3B3838); outline-offset: 4px; }
+  .bcs-enq [aria-invalid="true"] { border-color: var(--enq-error, #7A5B50); }
+
+  .bcs-enq .bcs-enq__options { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .bcs-enq .bcs-enq__options legend { padding: 0; }
+  .bcs-enq .bcs-enq__pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .bcs-enq .bcs-enq__pill { position: relative; cursor: pointer; }
+  .bcs-enq .bcs-enq__pill input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .bcs-enq .bcs-enq__pill span { display: block; padding: 12px 16px; border: 1px solid var(--enq-line, #817C79); border-radius: 9999px; font-size: 12px; line-height: 1.5; transition: background-color .2s, color .2s, border-color .2s; }
+  .bcs-enq .bcs-enq__pill input:checked + span { background: var(--bcs-text, #3B3838); border-color: var(--bcs-text, #3B3838); color: #fff; }
+
+  .bcs-enq .bcs-enq__consent { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .bcs-enq .bcs-enq__consent input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--bcs-text, #3B3838); }
+  .bcs-enq .bcs-enq__error { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--enq-error, #7A5B50); }
+  .bcs-enq .bcs-enq__error[hidden] { display: none; }
+  .bcs-enq .bcs-enq__error--form { margin: 0; }
+  .bcs-enq .bcs-enq__submit { width: 100%; letter-spacing: .06em; }
+
+  .bcs-enq .bcs-enq__success { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .bcs-enq .bcs-enq__mark { display: block; width: 58px; height: 70px; object-fit: contain; }
+  .bcs-enq .bcs-enq__success-title { margin: 0; font-family: var(--bcs-font-heading); font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: normal; text-transform: none; color: inherit; }
+  .bcs-enq .bcs-enq__success-title:focus { outline: none; }
+  .bcs-enq .bcs-enq__success-text { margin: 0; font-size: 14px; line-height: 1.85; }
+
+  @media (max-width: 767px) {
+    .bcs-enq .bcs-enq__card { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 20px; }
+    .bcs-enq .bcs-enq__grid { grid-template-columns: minmax(0, 1fr); }
+    .bcs-enq .bcs-enq__success .bcs-btn { width: 100%; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bcs-enquiry')) {
+    customElements.define('bcs-enquiry', class extends HTMLElement {
+      connectedCallback() {
+        this.form = this.querySelector('form');
+        const KEY = 'bcs-enquiry-name';
+        // Thank-you state after Shopify reloads the page: greet by first name, move focus to the message.
+        const title = this.querySelector('[data-success-title]');
+        if (title) {
+          let first = '';
+          try { first = (sessionStorage.getItem(KEY) || '').trim().split(/\s+/)[0] || ''; sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+          if (first) title.textContent = title.dataset.base + ', ' + first;
+          title.focus({ preventScroll: true });
+          return;
+        }
+        if (!this.form) return;
+        this.form.addEventListener('submit', (e) => {
+          if (!this.validate()) { e.preventDefault(); return; }
+          const name = this.form.querySelector('[data-check="name"]');
+          try { if (name) sessionStorage.setItem(KEY, name.value); } catch (err) { /* storage blocked */ }
+        });
+        this.form.querySelectorAll('[data-check]').forEach((el) => {
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') this.check(el); });
+        });
+      }
+      check(el) {
+        const type = el.dataset.check;
+        let ok = true;
+        if (type === 'name') ok = el.value.trim().length > 0;
+        if (type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+        if (type === 'consent') ok = el.checked;
+        const err = document.getElementById(el.getAttribute('aria-describedby'));
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (err) { err.textContent = ok ? '' : (this.dataset['msg' + type.charAt(0).toUpperCase() + type.slice(1)] || ''); err.hidden = ok; }
+        return ok;
+      }
+      validate() {
+        let first = null;
+        this.form.querySelectorAll('[data-check]').forEach((el) => { if (!this.check(el) && !first) first = el; });
+        if (first) first.focus();
+        return !first;
+      }
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Enquiry form",
+  "tag": "section",
+  "class": "bcs-enq-section",
+  "settings": [
+    { "type": "paragraph", "content": "Uses Shopify's contact form. Enquiries go to the store's contact email." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Begin your project" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tell us about your home" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We would love to hear about your property and the rooms you would like us to design. A member of our interiors team will be in touch to discuss your project.</p>" },
+    { "type": "text", "id": "alt_label", "label": "Booking link text", "default": "Prefer to choose a time yourself? Book online ↗", "info": "Clear to hide." },
+    { "type": "url", "id": "alt_url", "label": "Booking link", "info": "e.g. your Calendly page. Opens in a new tab." },
+    { "type": "text", "id": "enquiry_tag", "label": "Enquiry type (included in the email)", "default": "Interior design enquiry" },
+    { "type": "header", "content": "Fields" },
+    { "type": "text", "id": "label_name", "label": "Name label", "default": "Full name*" },
+    { "type": "text", "id": "label_email", "label": "Email label", "default": "Email*" },
+    { "type": "text", "id": "label_phone", "label": "Phone label", "default": "Phone" },
+    { "type": "text", "id": "label_due", "label": "Due date label", "default": "Due date (optional)" },
+    { "type": "text", "id": "label_size", "label": "Room size label", "default": "Room size" },
+    { "type": "textarea", "id": "room_sizes", "label": "Room size options", "default": "Not sure yet\nUnder 10 m²\n10–15 m²\n15–20 m²\nOver 20 m²", "info": "One per line. Clear to hide the field." },
+    { "type": "text", "id": "label_service", "label": "Service label", "default": "Service of interest" },
+    { "type": "textarea", "id": "services", "label": "Service options", "default": "Vision Session\nSignature Nursery\nMulti-Room\nNursery Edit", "info": "One per line; the first is selected. Clear to hide." },
+    { "type": "text", "id": "label_message", "label": "Message label", "default": "Message" },
+    { "type": "text", "id": "label_consent", "label": "Consent text", "default": "I'm happy to be contacted about my enquiry" },
+    { "type": "text", "id": "submit_label", "label": "Button", "default": "Request my Vision Session" },
+    { "type": "header", "content": "Messages" },
+    { "type": "text", "id": "msg_name", "label": "Missing name", "default": "Please enter your full name." },
+    { "type": "text", "id": "msg_email", "label": "Invalid email", "default": "Please enter a valid email address." },
+    { "type": "text", "id": "msg_consent", "label": "Missing consent", "default": "Please confirm that we may contact you about your enquiry." },
+    { "type": "header", "content": "After sending" },
+    { "type": "image_picker", "id": "success_image", "label": "Monogram" },
+    { "type": "text", "id": "success_title", "label": "Heading", "default": "Thank you", "info": "The visitor's first name is added: 'Thank you, Anna'." },
+    { "type": "textarea", "id": "success_text", "label": "Text", "default": "A member of our interiors team will be in touch shortly to arrange your complimentary Vision Session." },
+    { "type": "text", "id": "success_button_label", "label": "Button", "default": "Explore the collection" },
+    { "type": "url", "id": "success_button_url", "label": "Button link", "info": "Empty = all products." },
+    { "type": "text", "id": "alt_success_label", "label": "Booking link text", "default": "Book a time on Calendly ↗" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_card", "label": "Card background", "default": "#F3EFEA" },
+    { "type": "color", "id": "color_field_line", "label": "Field borders", "default": "#817C79" },
+    { "type": "color", "id": "color_error", "label": "Error text", "default": "#7A5B50" },
+    { "type": "color", "id": "color_bg", "label": "Section background", "info": "Empty = page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Empty = brand text colour." },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "book", "info": "Lets buttons link here with #book." }
+  ],
+  "presets": [{ "name": "BCS Enquiry form" }]
+}
+{% endschema %}
