@@ -138,11 +138,31 @@
         "color_text": "",
         "anchor": ""
       }
+    },
+    "signature": {
+      "type": "bcs-split-panel",
+      "settings": {
+        "image": "shopify://shop_images/Cadogan.png",
+        "image_side": "left",
+        "min_height": 560,
+        "eyebrow": "The Signature Nursery Experience",
+        "heading": "Your baby's nursery, designed from first conversation to final detail.",
+        "text": "<p>This is not a mood board service. It is a full design project, led by a senior designer from the first conversation through to installation day.</p><p>We have designed nurseries across London and internationally — from Grosvenor Crescent Mews to Little Venice, from Abu Dhabi to Switzerland. Every project begins the same way: with a conversation about how you want the room to feel, not what you want to put in it.</p><p>From that conversation, we handle everything.</p>",
+        "link_label": "",
+        "link_url": "",
+        "color_panel": "#f7edea",
+        "color_panel_text": "#3b3838",
+        "color_bg": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": ""
+      }
     }
   },
   "order": [
     "hero",
     "trust",
-    "intro"
+    "intro",
+    "signature"
   ]
 }
