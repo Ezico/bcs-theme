@@ -1,0 +1,101 @@
+{%- comment -%}
+  Service cards (Interior Design prototype "Our design services", .id-services).
+  sections/bcs-service-cards.liquid
+  - Head: eyebrow + heading (global .bcs-section-head).
+  - Cards (blocks): own background, eyebrow, title, text, price line pinned to the bottom, full-width button.
+  - 4 columns (editable) -> 2 under 1280px -> 1 under 768px.
+{%- endcomment -%}
+{%- style -%}
+  #bcs-svc-{{ section.id }} {
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+    --svc-cols: {{ section.settings.columns }};
+    {%- if section.settings.color_bg.alpha > 0 %} background: {{ section.settings.color_bg }};{% endif %}
+    {%- if section.settings.color_text.alpha > 0 %} color: {{ section.settings.color_text }};{% endif %}
+  }
+{%- endstyle -%}
+<div id="bcs-svc-{{ section.id }}" class="bcs-svc bcs-section-pad">
+  {%- if section.settings.anchor != blank -%}<span id="{{ section.settings.anchor | handle }}" class="bcs-anchor"></span>{%- endif -%}
+  <div class="bcs-container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="bcs-section-head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<p class="bcs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="bcs-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    <ul class="bcs-svc__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="bcs-svc__card" style="--svc-card: {{ block.settings.color_card }};" {{ block.shopify_attributes }}>
+          {%- if block.settings.eyebrow != blank -%}<p class="bcs-eyebrow bcs-svc__eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+          {%- if block.settings.title != blank -%}<h3 class="bcs-h3 bcs-svc__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="bcs-svc__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.price != blank -%}<p class="bcs-svc__price">{{ block.settings.price | escape }}</p>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a class="bcs-btn {% if block.settings.button_style == 'dark' %}bcs-btn--dark{% else %}bcs-btn--outline-dark{% endif %} bcs-svc__btn{% if block.settings.price == blank %} bcs-svc__btn--push{% endif %}"
+              href="{{ block.settings.button_url | default: '#' }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.button_label | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .bcs-svc .bcs-svc__grid { display: grid; grid-template-columns: repeat(var(--svc-cols, 4), minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .bcs-svc .bcs-svc__card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-width: 0;
+    padding: 30px 24px; border-radius: 10px; background: var(--svc-card, #F3EFEA);
+  }
+  .bcs-svc .bcs-svc__eyebrow { margin: 0; color: inherit; }
+  .bcs-svc .bcs-svc__title { margin: 0; color: inherit; font-size: 30px; line-height: 1.15; }
+  .bcs-svc .bcs-svc__text { margin: 0; font-size: 14px; line-height: 1.85; }
+  .bcs-svc .bcs-svc__price { margin: auto 0 0; font-size: 14px; line-height: 1.85; font-weight: 500; }
+  .bcs-svc .bcs-svc__btn { width: 100%; padding: 14px 16px; font-size: 11px; letter-spacing: .06em; text-align: center; white-space: normal; }
+  .bcs-svc .bcs-svc__btn--push { margin-top: auto; }
+  @media (max-width: 1279px) { .bcs-svc .bcs-svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .bcs-svc .bcs-svc__grid { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Service cards",
+  "tag": "section",
+  "class": "bcs-svc-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Our design services" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our design services" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." },
+    { "type": "color", "id": "color_text", "label": "Text", "info": "Empty = brand text colour." },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90, "info": "Desktop. Scales down on tablet and mobile." },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90 },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "services", "info": "Lets buttons link here with #services." }
+  ],
+  "blocks": [
+    {
+      "type": "card", "name": "Card",
+      "settings": [
+        { "type": "color", "id": "color_card", "label": "Card background", "default": "#F3EFEA" },
+        { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The Signature Nursery" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "price", "label": "Price line", "info": "Shown at the bottom of the card, above the button." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Find out more" },
+        { "type": "url", "id": "button_url", "label": "Button link" },
+        { "type": "select", "id": "button_style", "label": "Button style", "default": "outline", "options": [ { "value": "outline", "label": "Outline" }, { "value": "dark", "label": "Dark" } ] },
+        { "type": "checkbox", "id": "new_tab", "label": "Open the link in a new tab", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BCS Service cards", "blocks": [
+    { "type": "card", "settings": { "color_card": "#F3EFEA", "eyebrow": "Begin here", "title": "The Vision Session", "button_label": "Book your Vision Session", "button_style": "dark" } },
+    { "type": "card", "settings": { "color_card": "#EFECE6", "eyebrow": "01", "title": "The Signature Nursery" } },
+    { "type": "card", "settings": { "color_card": "#DFEFEA", "eyebrow": "02", "title": "Multi-Room & Private Residences" } },
+    { "type": "card", "settings": { "color_card": "#F7EDEA", "eyebrow": "03", "title": "The Nursery Edit®" } }
+  ] }]
+}
+{% endschema %}

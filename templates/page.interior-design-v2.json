@@ -157,12 +157,90 @@
         "padding_bottom": 90,
         "anchor": ""
       }
+    },
+    "services": {
+      "type": "bcs-service-cards",
+      "blocks": {
+        "s1": {
+          "type": "card",
+          "settings": {
+            "color_card": "#f3efea",
+            "eyebrow": "Begin here",
+            "title": "The Vision Session",
+            "text": "A complimentary conversation about the nursery you imagine, at our King's Road studio or by video call.",
+            "price": "Complimentary · 15–20 minutes",
+            "button_label": "Book your Vision Session",
+            "button_url": "/pages/luxury-nursery-interior-design#book",
+            "button_style": "dark",
+            "new_tab": false
+          }
+        },
+        "s2": {
+          "type": "card",
+          "settings": {
+            "color_card": "#efece6",
+            "eyebrow": "01",
+            "title": "The Signature Nursery",
+            "text": "Our full design service. Nursery design starts from £3,500 per room.",
+            "price": "£3,500 design fee · International clients do not pay VAT",
+            "button_label": "Find out more",
+            "button_url": "/pages/luxury-nursery-interior-design#included",
+            "button_style": "outline",
+            "new_tab": false
+          }
+        },
+        "s3": {
+          "type": "card",
+          "settings": {
+            "color_card": "#dfefea",
+            "eyebrow": "02",
+            "title": "Multi-Room & Private Residences",
+            "text": "For families creating several children's spaces within one home.",
+            "price": "By proposal",
+            "button_label": "Find out more",
+            "button_url": "https://www.thebabycotshop.com/blogs/nursery-blog/our-approach-to-multi-room-design-projects-in-private-residences",
+            "button_style": "outline",
+            "new_tab": true
+          }
+        },
+        "s4": {
+          "type": "card",
+          "settings": {
+            "color_card": "#f7edea",
+            "eyebrow": "03",
+            "title": "The Nursery Edit®",
+            "text": "Discover your style in 5–7 minutes at home. Our team guides your choice of pieces, at no additional cost.",
+            "price": "£395 · credited in full against the Signature Nursery design fee",
+            "button_label": "Find out more",
+            "button_url": "https://edit.thebabycotshop.com/",
+            "button_style": "outline",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "eyebrow": "Our design services",
+        "heading": "Our design services",
+        "columns": 4,
+        "color_bg": "",
+        "color_text": "",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "anchor": "services"
+      }
     }
   },
   "order": [
     "hero",
     "trust",
     "intro",
-    "signature"
+    "signature",
+    "services"
   ]
 }
