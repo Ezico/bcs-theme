@@ -228,6 +228,10 @@ img { height: auto; }
 .bcs-section-pad { padding-block: var(--pt, 90px) var(--pb, 90px); }
 @media (max-width: 1023px) { .bcs-section-pad { padding-block: calc(var(--pt, 90px) * .72) calc(var(--pb, 90px) * .72); } }
 @media (max-width: 767px)  { .bcs-section-pad { padding-block: calc(var(--pt, 90px) * .61) calc(var(--pb, 90px) * .61); } }
+.bcs-section-pad:has(> .bcs-anchor) { position: relative; }
+
+/* In-page anchor (#book, #services...) at the top of a section, clear of the sticky header (+16px, as the prototype). */
+.bcs-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: calc(var(--bcs-header-h, 104px) + 16px); pointer-events: none; }
 
 .bcs-grid { display: grid; gap: clamp(16px, 2vw, 32px); }
 .bcs-grid--2 { grid-template-columns: repeat(2, 1fr); }

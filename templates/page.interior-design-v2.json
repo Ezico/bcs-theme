@@ -91,10 +91,58 @@
         "padding_top": 24,
         "padding_bottom": 24
       }
+    },
+    "intro": {
+      "type": "bcs-intro",
+      "blocks": {
+        "c1": {
+          "type": "chip",
+          "settings": {
+            "label": "Nurseries",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "chip",
+          "settings": {
+            "label": "Children's Bedrooms",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "chip",
+          "settings": {
+            "label": "Playrooms",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/monogram.png",
+        "eyebrow": "Our approach",
+        "heading": "Designing for a more extraordinary childhood",
+        "text": "<p>With over 20 years of experience, we design beautiful, functional, and deeply personal spaces for babies and children. From private residences in London to international homes, we create nurseries, children's bedrooms, and playrooms for families who value exceptional design, quality, and service.</p>",
+        "link_label": "Our story",
+        "link_url": "https://www.thebabycotshop.com/pages/about-us",
+        "chips_eyebrow": "What we design",
+        "max_width": 948,
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "color_chip": "#f3efea",
+        "color_bg": "",
+        "color_text": "",
+        "anchor": ""
+      }
     }
   },
   "order": [
     "hero",
-    "trust"
+    "trust",
+    "intro"
   ]
 }
