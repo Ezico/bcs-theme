@@ -140,7 +140,12 @@
   bcs-announcement-bar { display: block; }
   bcs-announcement-bar[hidden] { display: none; }
 
-  .bcs-announce {
+  /* Element + class: bcs-global.css has an older .bcs-announce rule (11px, .12em, page-gutter padding)
+     that loads later and would otherwise override the customizer values. */
+  bcs-announcement-bar.bcs-announce {
+    display: block;
+    min-height: 0;
+    padding: 0;
     background: var(--ann-bg, #F7EDEA);
     color: var(--ann-text, #7A5B50);
     border-bottom: var(--ann-bw, 0px) solid var(--ann-border, transparent);
@@ -177,6 +182,7 @@
   }
   .bcs-announce__text {
     margin: 0;
+    font-size: inherit; letter-spacing: inherit; line-height: inherit; /* beat Dawn's p { font-size: 14px } */
     padding-block: 6px;
     color: inherit;
     text-transform: uppercase;
@@ -222,6 +228,7 @@
   /* One-line layout (prototype): "Message one · Message two", 15px side padding. */
   .bcs-announce .bcs-announce__inline {
     flex: 1; margin: 0; padding-block: 4px; text-align: var(--ann-align, center);
+    font-size: inherit; letter-spacing: inherit; line-height: inherit;
     text-transform: uppercase; color: inherit;
   }
   .bcs-announce[data-case="none"] .bcs-announce__inline { text-transform: none; }
