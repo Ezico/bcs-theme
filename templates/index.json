@@ -49,6 +49,7 @@
       "settings": {
         "height_desktop": 680,
         "height_mobile": 640,
+        "stack_buttons_mobile": true,
         "autoplay": true,
         "interval": 6,
         "fade_duration": 1000,

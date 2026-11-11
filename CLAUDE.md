@@ -23,8 +23,8 @@ Owner: Ezekiel (expert in Next.js and vanilla JS, does not know Vue).
 ## Brand
 - Colours: bg #F3EFEA, text #3B3838, blush #F7EDEA (blush text #7A5B50). Guide colours: Slate #666666, Beige #F3EFEA, Taupe #C0B6AB, Dusty Rose #BDA399, White. Editable in Theme settings > "BCS brand"; `snippets/bcs-brand-vars.liquid` writes them to :root.
 - Fonts: Cormorant Garamond (headings, weight 300), Avenir with Nunito as the loaded fallback (body). Loaded by `bcs-brand-vars`.
-- Buttons follow the brand guide: `.bcs-btn` (primary slate), `.bcs-btn--secondary`, `.bcs-link` (text link). 48px high, 2px corners, 14px caps, .15em spacing, only colours change on hover (0.2s), hover only inside `@media (hover: hover)`, focus ring 2px slate 3px away.
-- Prototype exceptions (pills): `.bcs-btn--light` and `.bcs-btn--outline-light` on images, `.bcs-btn--dark` on blush panels.
+- Buttons follow the brand guide EVERYWHERE (client decision, Nov 2026: guide, not the prototype pills): `.bcs-btn` (primary slate), `.bcs-btn--secondary`, `.bcs-link` (text link). 48px high, 2px corners, 14px caps, .15em spacing, only colours change on hover (0.2s), hover only inside `@media (hover: hover)`, NO `:active` / pressed colour change, focus ring 2px slate 3px away.
+- Older class names still work but are restyled to the guide: `.bcs-btn--dark` = primary, `.bcs-btn--outline-dark` = secondary, `.bcs-btn--light` / `.bcs-btn--outline-light` = on-image variants (white fill / white outline). Never shrink button type locally; for a long label in a narrow space add `.bcs-btn--wrap` (wraps to two lines, 48px minimum).
 
 ## Cart
 - The cart drawer (`sections/bcs-cart-drawer.liquid`, in `sections/header-group.json`) is driven by the global `window.updateCart()`; it queues requests and supports add/change/update/clear/cart/open/close, fires `cart:updated`, `cart:error`, `cart:open`, `cart:close`, and intercepts forms posting to /cart/add. Always add to cart through it.
@@ -42,4 +42,4 @@ Prototype pages that are actually built: Home, Interior Design (/interior-design
 - SECURITY: `assets/app.js` `updateUser()` fetches a Shopify Admin API key from bcs-auth.onrender.com and calls the Admin API from the browser with it in the URL, exposing it to every visitor. Needs Ezekiel's decision (rotate the key, move the account-update flow server-side or to Shopify's customer account features).
 - Wishlist not built (header has only a link field). Real menus not wired. Product page has no prototype reference.
 - Sections not yet measured against the prototype use best-guess copy, spacing and column counts.
-- Decide: guide's 2px buttons vs the prototype's pills (pills used on images and blush panels only for now).
+- Older `bcs-base` sections (`bcs-cta-banner`, `bcs-collage-cta`; Harrods page) still use their own button styles, not the guide.

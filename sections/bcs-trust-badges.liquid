@@ -30,7 +30,7 @@
       {%- if section.settings.heading != blank -%}<h2 class="bcs-h2 bcs-trust__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<p class="bcs-trust__text">{{ section.settings.text | escape }}</p>{%- endif -%}
       {%- if section.settings.button_label != blank -%}
-        <a class="bcs-btn bcs-btn--dark bcs-trust__btn" href="{{ section.settings.button_url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+        <a class="bcs-btn bcs-btn--dark bcs-btn--wrap bcs-trust__btn" href="{{ section.settings.button_url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
     </div>
   </div>
@@ -108,7 +108,7 @@
     .bcs-trust .bcs-trust__heading { font-size: 39px; }
     .bcs-trust .bcs-trust__eyebrow { font-size: 9px; margin-bottom: 20px; }
     .bcs-trust .bcs-trust__text { font-size: 13px; margin: 23px 0; }
-    .bcs-trust .bcs-trust__btn { max-width: 100%; white-space: normal; text-align: center; }
+    .bcs-trust .bcs-trust__btn { max-width: 100%; }
     .bcs-trust .bcs-trust__row { grid-template-columns: repeat(2, 1fr); padding: 15px 20px; }
     .bcs-trust .bcs-trust__item { padding: 24px 10px; border-bottom: 1px solid var(--row-line, #C0CDC3); }
     .bcs-trust .bcs-trust__item:nth-child(2n) { border-right: 0; }

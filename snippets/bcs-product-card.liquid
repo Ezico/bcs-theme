@@ -99,13 +99,10 @@
   .bcs-card .bcs-card__add-form { margin: 0; }
   .bcs-card .bcs-card__add {
     position: absolute; bottom: 16px; left: 50%; z-index: 1; white-space: nowrap;
-    letter-spacing: .06em; opacity: 0; transform: translate(-50%, 8px);
+    opacity: 0; transform: translate(-50%, 8px);
     transition: opacity .3s, transform .3s, background-color .3s, color .3s, border-color .3s;
   }
   .bcs-card:hover .bcs-card__add, .bcs-card:focus-within .bcs-card__add { opacity: 1; transform: translate(-50%, 0); }
-  @media (hover: hover) {
-    .bcs-card .bcs-card__add:hover { background: var(--bcs-beige, #F3EFEA); color: var(--bcs-text, #3B3838); border-color: var(--bcs-text, #3B3838); }
-  }
   .bcs-card .bcs-card__add-touch { display: none; position: absolute; bottom: 10px; right: 10px; z-index: 1; }
   @media (hover: none), (pointer: coarse) {
     .bcs-card .bcs-card__add { display: none; }

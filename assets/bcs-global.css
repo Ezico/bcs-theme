@@ -283,11 +283,12 @@ img { height: auto; }
 }
 .bcs-btn--secondary { background: var(--bcs-white); color: var(--bcs-slate); }
 
-/* Hover (mouse only) and pressed share one look */
+/* Hover (mouse only). No :active / pressed colour change (client, Nov 2026): the button keeps its
+   colours when clicked; only the keyboard focus ring shows. The 1px border is always there, so the
+   slate hover border causes no layout shift. */
 @media (hover: hover) {
   .bcs-btn:hover { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
 }
-.bcs-btn:active { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
 
 /* Focus: keyboard only */
 .bcs-btn:focus { outline: none; }
@@ -303,49 +304,27 @@ img { height: auto; }
 /* Busy (ajax in flight): keeps the look, just blocks clicks */
 .bcs-btn[aria-busy="true"] { pointer-events: none; }
 
-/* On-image variants (hero etc.): pill buttons as in the prototype.
-   .bcs-btn--light          white pill, slate text, hover -> transparent + white border/text
-   .bcs-btn--outline-light  transparent pill, white border + text, hover -> white fill */
-.bcs-btn--light, .bcs-btn--outline-light {
-  height: auto;
-  gap: 10px;
-  padding: 14px 30px;
-  border-radius: var(--bcs-radius-pill, 9999px);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  line-height: 17px;
-}
-.bcs-btn--light { background: var(--bcs-white); color: var(--bcs-text); border-color: var(--bcs-white); }
+/* Older class names, now restyled to the brand guide (client chose the guide over the prototype
+   pills, Nov 2026). Same 48px height, 2px corners, 14px caps, .15em, colour-only hover as .bcs-btn.
+   .bcs-btn--dark           = primary   (slate fill, white text)
+   .bcs-btn--outline-dark   = secondary (white fill, slate border + text)
+   .bcs-btn--light          on images: white fill, slate text      -> hover beige + slate border
+   .bcs-btn--outline-light  on images: clear, white border + text  -> hover white fill, slate text */
+.bcs-btn--dark { gap: 12px; }
+.bcs-btn--outline-dark { gap: 12px; background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-slate); }
+.bcs-btn--light, .bcs-btn--outline-light { gap: 10px; }
+.bcs-btn--light { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
 .bcs-btn--outline-light { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
 @media (hover: hover) {
-  .bcs-btn--light:hover { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
-  .bcs-btn--outline-light:hover { background: var(--bcs-white); color: var(--bcs-text); border-color: var(--bcs-white); }
+  .bcs-btn--light:hover { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
+  .bcs-btn--outline-light:hover { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
 }
-.bcs-btn--light:active { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
-.bcs-btn--outline-light:active { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
 .bcs-btn--light:focus-visible, .bcs-btn--outline-light:focus-visible { outline-color: var(--bcs-white); }
 .bcs-btn--light[disabled], .bcs-btn--outline-light[disabled] { opacity: .5; }
 
-/* Dark pill (prototype's "Book a consultation" on blush backgrounds) */
-.bcs-btn--dark {
-  height: auto; gap: 12px; padding: 16px 36px;
-  border-radius: var(--bcs-radius-pill, 9999px);
-  font-size: 13px; font-weight: 600; letter-spacing: .08em; line-height: 17px;
-  background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text);
-}
-@media (hover: hover) { .bcs-btn--dark:hover { background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); } }
-.bcs-btn--dark:active { background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); }
-
-/* Outline pill (prototype "Get directions"): dark border + text, hover fills dark */
-.bcs-btn--outline-dark {
-  height: auto; gap: 12px; padding: 16px 36px;
-  border-radius: var(--bcs-radius-pill, 9999px);
-  font-size: 13px; font-weight: 600; letter-spacing: .08em; line-height: 17px;
-  background: transparent; color: var(--bcs-text); border-color: var(--bcs-text);
-}
-@media (hover: hover) { .bcs-btn--outline-dark:hover { background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text); } }
-.bcs-btn--outline-dark:active { background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text); }
+/* Long label in a narrow space: wraps to two lines instead of shrinking the type.
+   Keeps the guide's type and spacing; 48px stays the minimum height. */
+.bcs-btn.bcs-btn--wrap { height: auto; min-height: var(--bcs-btn-h); padding-block: 10px; line-height: 1.35; white-space: normal; text-align: center; }
 
 /* Round icon buttons (prototype .icon-btn): wishlist heart, carousel arrows, tile arrows.
    .bcs-icon-btn--light    white circle, dark icon   (hover: beige + dark border)
