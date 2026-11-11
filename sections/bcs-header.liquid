@@ -21,10 +21,15 @@
       assign overlay = true
   endcase
 
+  comment
+    Logo: the customizer images when chosen; otherwise the official brand files shipped with the
+    theme (assets/bcs-logo-slate.png on the solid header, assets/bcs-logo-white.png over the hero).
+  endcomment
   assign has_light_logo = false
-  if section.settings.logo_light != blank
+  if section.settings.logo_light != blank or section.settings.logo == blank
     assign has_light_logo = true
   endif
+  assign logo_alt = section.settings.logo_alt | default: shop.name
 
   assign dummy_shop = 'Cots & Cot Beds,Cribs,Moses Baskets,Nursery Furniture,Bedding & Canopies,Blankets,Lighting' | split: ','
   assign dummy_collections = 'Balmoral,Cadogan,Chelsea,Kensington,Tribeca,Regency,Athens' | split: ','
@@ -222,12 +227,14 @@
     {%- comment -%} Centre: logo {%- endcomment -%}
     <a href="{{ routes.root_url }}" class="bcs-logo" aria-label="{{ shop.name | escape }} home">
       {%- if section.settings.logo != blank -%}
-        <img class="bcs-logo__img bcs-logo__img--dark" src="{{ section.settings.logo | image_url: width: 700 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" alt="{{ shop.name | escape }}" loading="eager" fetchpriority="high">
-        {%- if has_light_logo -%}
-          <img class="bcs-logo__img bcs-logo__img--light" src="{{ section.settings.logo_light | image_url: width: 700 }}" width="{{ section.settings.logo_light.width }}" height="{{ section.settings.logo_light.height }}" alt="" aria-hidden="true" loading="eager">
-        {%- endif -%}
+        <img class="bcs-logo__img bcs-logo__img--dark" src="{{ section.settings.logo | image_url: width: 700 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" alt="{{ logo_alt | escape }}" loading="eager" fetchpriority="high">
       {%- else -%}
-        <span class="bcs-logo__text">The Baby<br>Cot Shop<small>Chelsea</small></span>
+        <img class="bcs-logo__img bcs-logo__img--dark" src="{{ 'bcs-logo-slate.png' | asset_url }}" width="1138" height="503" alt="{{ logo_alt | escape }}" loading="eager" fetchpriority="high">
+      {%- endif -%}
+      {%- if section.settings.logo_light != blank -%}
+        <img class="bcs-logo__img bcs-logo__img--light" src="{{ section.settings.logo_light | image_url: width: 700 }}" width="{{ section.settings.logo_light.width }}" height="{{ section.settings.logo_light.height }}" alt="" aria-hidden="true" loading="eager">
+      {%- elsif section.settings.logo == blank -%}
+        <img class="bcs-logo__img bcs-logo__img--light" src="{{ 'bcs-logo-white.png' | asset_url }}" width="1138" height="503" alt="" aria-hidden="true" loading="eager">
       {%- endif -%}
     </a>
 
@@ -697,8 +704,10 @@
     { "type": "checkbox", "id": "show_border", "label": "Show bottom line", "default": true },
 
     { "type": "header", "content": "Logo" },
-    { "type": "image_picker", "id": "logo", "label": "Logo (dark, shown on the solid header)" },
+    { "type": "paragraph", "content": "Leave both logos empty to use the official Baby Cot Shop Chelsea logo files that ship with the theme (slate on the solid header, white over the hero)." },
+    { "type": "image_picker", "id": "logo", "label": "Logo (dark, shown on the solid header)", "info": "SVG or PNG at least 1000px wide." },
     { "type": "image_picker", "id": "logo_light", "label": "Logo (light, shown over the hero)", "info": "Optional. If empty, the dark logo is turned white automatically." },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt text", "default": "The Baby Cot Shop, Chelsea" },
     { "type": "checkbox", "id": "invert_logo", "label": "Turn dark logo white over the hero", "default": true },
     { "type": "range", "id": "logo_width_desktop", "label": "Logo width (desktop)", "min": 80, "max": 260, "step": 2, "unit": "px", "default": 150 },
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 200, "step": 2, "unit": "px", "default": 104 },
