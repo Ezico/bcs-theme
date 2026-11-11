@@ -41,6 +41,12 @@
     {%- if section.settings.hide_on_mobile -%}
       @media screen and (max-width: 749px) { #shopify-section-{{ section.id }} { display: none; } }
     {%- endif -%}
+    /* Bar height for other sections (e.g. a hero that fills the screen below the bar). First-paint
+       values from the settings; the script below replaces them with the real height as it changes. */
+    :root { --bcs-ann-h: {{ section.settings.height }}px; }
+    @media screen and (max-width: 767px) {
+      :root { --bcs-ann-h: {% if section.settings.hide_on_mobile %}0{% elsif inline %}{{ section.settings.height_mobile }}{% else %}{{ section.settings.height }}{% endif %}px; }
+    }
   {%- endstyle -%}
 
   <bcs-announcement-bar
@@ -260,10 +266,19 @@
         });
         this.addEventListener('shopify:block:deselect', () => this.start());
 
+        // Publish the bar's real height as --bcs-ann-h (0 when hidden), e.g. for a full-screen hero.
+        this.syncHeight = () => document.documentElement.style.setProperty('--bcs-ann-h', (this.hidden ? 0 : this.offsetHeight) + 'px');
+        if ('ResizeObserver' in window) { this.ro = new ResizeObserver(this.syncHeight); this.ro.observe(this); }
+        this.syncHeight();
+
         this.start();
       }
 
-      disconnectedCallback() { this.stop(); }
+      disconnectedCallback() {
+        this.stop();
+        if (this.ro) this.ro.disconnect();
+        document.documentElement.style.removeProperty('--bcs-ann-h');
+      }
 
       go(i) {
         const n = this.slides.length;
@@ -288,6 +303,7 @@
       dismiss() {
         this.hidden = true;
         this.stop();
+        if (this.syncHeight) this.syncHeight();
         try { localStorage.setItem(this.dataset.key, this.dataset.version); } catch (e) {}
         document.dispatchEvent(new CustomEvent('bcs:announcement-dismissed'));
       }

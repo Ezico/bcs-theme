@@ -39,16 +39,31 @@
             "button_2_label_mobile": "Book a consultation",
             "button_2_link": ""
           }
+        },
+        "slide_Dreams3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Beautiful beginnings",
+            "heading": "Little dreams. Lasting memories.",
+            "text": "A beautiful beginning, thoughtfully made for your little one.",
+            "button_1_label": "Shop cots",
+            "button_1_link": "",
+            "button_2_label": "Book a design consultation",
+            "button_2_label_mobile": "Book a consultation",
+            "button_2_link": ""
+          }
         }
       },
       "block_order": [
         "slide_Lp4EX4",
-        "slide_YgkYUc"
+        "slide_YgkYUc",
+        "slide_Dreams3"
       ],
       "name": "BCS Hero",
       "settings": {
         "height_desktop": 680,
         "height_mobile": 640,
+        "height_mode": "fill",
         "stack_buttons_mobile": true,
         "autoplay": true,
         "interval": 6,

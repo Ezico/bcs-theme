@@ -40,7 +40,12 @@
 
 {%- style -%}
   #bcs-hero-{{ section.id }} {
-    {%- if section.settings.height_mode == 'screen' %}
+    {%- if section.settings.height_mode == 'fill' %}
+    /* Prototype homepage: the whole screen below the announcement bar (header floats over it);
+       the px heights are the minimum. --bcs-ann-h comes from the announcement bar section. */
+    --h-d: max({{ section.settings.height_desktop }}px, calc(100svh - var(--bcs-ann-h, 0px)));
+    --h-m: max({{ section.settings.height_mobile }}px, calc(100svh - var(--bcs-ann-h, 0px)));
+    {%- elsif section.settings.height_mode == 'screen' %}
     --h-d: max({{ section.settings.height_desktop }}px, {{ section.settings.screen_desktop }}svh);
     --h-m: max({{ section.settings.height_mobile }}px, {{ section.settings.screen_mobile }}svh);
     {%- else %}
@@ -79,11 +84,11 @@
             {%- if block.settings.image != blank -%}
               <picture>
                 {%- if block.settings.image_mobile != blank -%}
-                  <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+                  <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1100 }} 1100w, {{ block.settings.image_mobile | image_url: width: 1500 }} 1500w" sizes="100vw">
                 {%- endif -%}
                 <img
                   src="{{ block.settings.image | image_url: width: 1500 }}"
-                  srcset="{{ block.settings.image | image_url: width: 750 }} 750w, {{ block.settings.image | image_url: width: 1100 }} 1100w, {{ block.settings.image | image_url: width: 1500 }} 1500w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2560 }} 2560w"
+                  srcset="{{ block.settings.image | image_url: width: 750 }} 750w, {{ block.settings.image | image_url: width: 1100 }} 1100w, {{ block.settings.image | image_url: width: 1500 }} 1500w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2560 }} 2560w, {{ block.settings.image | image_url: width: 3200 }} 3200w"
                   sizes="100vw"
                   width="{{ block.settings.image.width }}"
                   height="{{ block.settings.image.height }}"
@@ -388,7 +393,8 @@
     { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 420, "max": 900, "step": 10, "unit": "px", "default": 770 },
     { "type": "select", "id": "height_mode", "label": "Height", "default": "fixed", "options": [
       { "value": "fixed", "label": "Fixed (the heights above)" },
-      { "value": "screen", "label": "Share of the screen" } ] },
+      { "value": "screen", "label": "Share of the screen" },
+      { "value": "fill", "label": "Fill the screen below the announcement bar" } ], "info": "With 'Share' or 'Fill', the heights above become the minimum." },
     { "type": "range", "id": "screen_desktop", "label": "Share of the screen (desktop)", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 82 },
     { "type": "range", "id": "screen_mobile", "label": "Share of the screen (mobile)", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 78 },
     { "type": "checkbox", "id": "stack_buttons_mobile", "label": "Stack the buttons full width on mobile", "default": false },
@@ -420,7 +426,7 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "About 2560 × 1440. Set the focal point in the media library." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "At least 2400px wide (ideally 2560 × 1440 or larger); smaller files look soft on big screens. Set the focal point in the media library." },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Portrait, about 1100 × 1500." },
         { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The Balmoral Collection" },
         { "type": "text", "id": "heading", "label": "Heading", "default": "Heirlooms from the very first night" },
