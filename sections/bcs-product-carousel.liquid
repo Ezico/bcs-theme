@@ -40,7 +40,12 @@
     <bcs-carousel>
       <ul class="bcs-carousel__track" role="list" data-track>
         {%- if products.size > 0 -%}
-          {%- for product in products limit: section.settings.limit -%}
+          {%- comment -%} Skip sold-out products (optional) and still fill up to the limit with in-stock ones. {%- endcomment -%}
+          {%- assign shown = 0 -%}
+          {%- for product in products -%}
+            {%- if section.settings.hide_sold_out and product.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
             <li class="bcs-carousel__item">
               {%- render 'bcs-product-card',
                 product: product,
@@ -134,6 +139,7 @@
     { "type": "color", "id": "color_bar", "label": "Scroll bar colour", "default": "#C0B6A8" },
     { "type": "header", "content": "Product cards" },
     { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
+    { "type": "checkbox", "id": "hide_sold_out", "label": "Hide sold-out products", "default": true, "info": "In-stock products fill the row up to 'Products to show'." },
     { "type": "checkbox", "id": "show_price", "label": "Show price", "default": false },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist heart", "default": true },
     { "type": "checkbox", "id": "show_quick_add", "label": "Show \"Add to bag\" on hover", "default": true },
