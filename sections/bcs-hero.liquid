@@ -86,6 +86,13 @@
                 {%- if block.settings.image_mobile != blank -%}
                   <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1100 }} 1100w, {{ block.settings.image_mobile | image_url: width: 1500 }} 1500w" sizes="100vw">
                 {%- endif -%}
+                {%- if forloop.first and block.settings.image_mobile == blank -%}
+                  {%- comment -%} First slide = the LCP image: preload: true makes Shopify send it as a Link preload header. {%- endcomment -%}
+                  {%- assign hero_alt = block.settings.image.alt | default: block.settings.heading -%}
+                  {%- assign hero_fp = block.settings.image.presentation.focal_point | default: '50% 50%' -%}
+                  {%- assign hero_style = 'object-position: ' | append: hero_fp -%}
+                  {{ block.settings.image | image_url: width: 3200 | image_tag: widths: '750, 1100, 1500, 2000, 2560, 3200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', preload: true, alt: hero_alt, style: hero_style }}
+                {%- else -%}
                 <img
                   src="{{ block.settings.image | image_url: width: 1500 }}"
                   srcset="{{ block.settings.image | image_url: width: 750 }} 750w, {{ block.settings.image | image_url: width: 1100 }} 1100w, {{ block.settings.image | image_url: width: 1500 }} 1500w, {{ block.settings.image | image_url: width: 2000 }} 2000w, {{ block.settings.image | image_url: width: 2560 }} 2560w, {{ block.settings.image | image_url: width: 3200 }} 3200w"
@@ -96,6 +103,7 @@
                   {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
                   style="object-position: {{ block.settings.image.presentation.focal_point | default: '50% 50%' }}"
                 >
+                {%- endif -%}
               </picture>
             {%- else -%}
               {{ 'lifestyle-1' | placeholder_svg_tag: 'bcs-hero__placeholder' }}

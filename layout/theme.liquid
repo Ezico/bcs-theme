@@ -9,6 +9,19 @@
     {% endif %}
 
     {% include 'shop-sheriff-amp' %}
+    {%- liquid
+      comment
+        Pages rebuilt with bcs- sections (homepage, Interior Design v2) use none of the legacy libraries
+        (jQuery, CartJS, Slick, Fancybox, Font Awesome, extra Google fonts). Skipping them there removes most
+        render-blocking requests. Every other template still loads them exactly as before.
+      endcomment
+      assign bcs_lean = false
+      if template.name == 'index'
+        assign bcs_lean = true
+      elsif template.name == 'page' and template.suffix == 'interior-design-v2'
+        assign bcs_lean = true
+      endif
+    -%}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +32,7 @@
     {% if current_tags %}
       <link rel="canonical" href="{{ blog.url | prepend: shop.url }}">
     {% endif %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    {%- unless bcs_lean -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
       rel="preconnect"
@@ -58,11 +71,13 @@
       type="text/javascript"
       src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/rivets-cart.min.js"
     ></script>
+    {%- endunless -%}
     {% if request.path contains 'tagged' %}
       <meta name="robots" content="noindex,follow">
     {% endif %}
 
     {% comment %} slick sliders  {% endcomment %}
+    {%- unless bcs_lean -%}
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css"
@@ -77,11 +92,13 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     >
+    {%- endunless -%}
 
     {% if template == 'page.window-wing' %}
       <meta name="robots" content="noindex, nofollow">
     {% endif %}
 
+    {%- unless bcs_lean -%}
     <script
       type="text/javascript"
       src="//code.jquery.com/jquery-1.11.0.min.js"
@@ -113,6 +130,7 @@
       href="https://fonts.googleapis.com/css2?family=Bitter&display=swap"
       rel="stylesheet"
     >
+    {%- endunless -%}
 
     {%- if settings.favicon != blank -%}
       <link
@@ -156,12 +174,13 @@
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'app.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'sign.js' | asset_url }}"></script>
+    {%- comment -%} sign.js removed: the file is empty and was a render-blocking request. {%- endcomment -%}
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     {%- if settings.animations_reveal_on_scroll -%}
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-    {{ 'contact.js' | asset_url | script_tag }}
+    {%- comment -%} contact.js only defines click handlers, so it no longer needs to block rendering. {%- endcomment -%}
+    <script src="{{ 'contact.js' | asset_url }}" defer="defer"></script>
 
     {{ content_for_header }}
     <!-- Hard-delay Omnisend without breaking the app -->
@@ -691,12 +710,14 @@
       }, 100);
     </script>
 
+    {%- unless bcs_lean -%}
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"
       integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
+    {%- endunless -%}
 
     {% comment %} <script
       type="text/javascript"
@@ -711,11 +732,13 @@
       ></script>
     {%- endif -%}
 
+    {%- unless bcs_lean -%}
     <script type="text/javascript">
       jQuery(function() {
       CartJS.init({{ cart | json }});
       });
     </script>
+    {%- endunless -%}
 
     {% if current_tags %}
       <script>

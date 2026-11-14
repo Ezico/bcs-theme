@@ -135,13 +135,17 @@ function focusVisiblePolyfill() {
 }
 
 function pauseAllMedia() {
+  // Guarded: an element with these classes may not be a loaded iframe (no contentWindow yet), which
+  // threw "contentWindow is null" (Firefox) / "Cannot read properties of null" (Chrome).
   document.querySelectorAll(".js-youtube").forEach((video) => {
+    if (!video.contentWindow) return;
     video.contentWindow.postMessage(
       '{"event":"command","func":"' + "pauseVideo" + '","args":""}',
       "*"
     );
   });
   document.querySelectorAll(".js-vimeo").forEach((video) => {
+    if (!video.contentWindow) return;
     video.contentWindow.postMessage('{"method":"pause"}', "*");
   });
   document.querySelectorAll("video").forEach((video) => video.pause());
