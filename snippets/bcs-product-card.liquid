@@ -9,20 +9,24 @@
     show_quick_add     bool (default true)  "Add to bag" pill on hover, "+" button on touch screens
     add_label          text for the pill (default "Add to bag")
     options_label      text when the product has options (default "Choose options"); links to the product page
+    style              'shop' = collection-page card (15px corners, 22px serif price); blank = homepage card
+    loading            'eager' for the first row on a page (default lazy)
+    widths             image widths for srcset (default '300,500,700,900')
   "Add to bag" is a normal form posting to /cart/add, so the cart drawer's updateCart() picks it up.
 {%- endcomment -%}
 {%- liquid
   assign add_text = add_label | default: 'Add to bag'
   assign options_text = options_label | default: 'Choose options'
   assign title = product.title | default: 'Product name'
+  assign img_widths = widths | default: '300,500,700,900'
 -%}
-<div class="bcs-card">
+<div class="bcs-card{% if style == 'shop' %} bcs-card--shop{% endif %}">
   <div class="bcs-card__media">
     <a class="bcs-card__link" href="{{ product.url | default: '#' }}" tabindex="-1" aria-hidden="true">
       {%- if product.featured_image != blank -%}
-        {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: '300,500,700,900', class: 'bcs-card__img' %}
+        {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: img_widths, loading: loading, class: 'bcs-card__img' %}
         {%- if show_second_image and product.images[1] != blank -%}
-          {% render 'bcs-image', image: product.images[1], sizes: sizes, widths: '300,500,700,900', class: 'bcs-card__img bcs-card__img--alt' %}
+          {% render 'bcs-image', image: product.images[1], sizes: sizes, widths: img_widths, class: 'bcs-card__img bcs-card__img--alt' %}
         {%- endif -%}
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'bcs-card__img bcs-card__placeholder' }}
@@ -33,7 +37,7 @@
       {%- unless product.available -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
 
       {%- if show_wishlist != false -%}
-        <button type="button" class="bcs-icon-btn bcs-icon-btn--light bcs-card__wish" data-bcs-wish="{{ product.handle }}" aria-pressed="false" aria-label="Save {{ title | escape }} to wishlist">
+        <button type="button" class="bcs-icon-btn bcs-icon-btn--light bcs-card__wish" data-bcs-wish="{{ product.handle }}" data-bcs-wish-title="{{ title | escape }}" aria-pressed="false" aria-label="Save {{ title | escape }} to wishlist">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13Z"/></svg>
         </button>
       {%- endif -%}
@@ -128,35 +132,55 @@
     .bcs-card .bcs-card__info { padding-top: 13px; }
     .bcs-card .bcs-card__name { font-size: 9px; letter-spacing: .15em; min-height: 40px; }
   }
+
+  /* Collection-page card (prototype /shop .product-card): 15px corners, Cormorant price 22px (21px mobile). */
+  .bcs-card.bcs-card--shop .bcs-card__media { border-radius: 15px; }
+  .bcs-card.bcs-card--shop .bcs-card__price {
+    margin-top: 5px; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: 22px; font-weight: 300; line-height: 1.5; letter-spacing: .05em;
+  }
+  @media (max-width: 767px) { .bcs-card.bcs-card--shop .bcs-card__price { font-size: 21px; } }
 {% endstylesheet %}
 
 {% javascript %}
-  /* Wishlist hearts: saved in localStorage ("bcs-wishlist", list of product handles) until the real
-     wishlist is built. Fires "wishlist:change" on document with { handle, saved, list }. */
+  /* Wishlist, shared by every card, the collection page and (later) the wishlist page.
+     Saved in localStorage "bcs-wishlist" (array of product handles) until a real account wishlist exists.
+     API: window.bcsWishlist.get() -> handles, .has(handle), .toggle(handle) -> saved?, .set(handles), .sync(root)
+     Events on document: "wishlist:updated" { handle, saved, list } (new name) and "wishlist:change" (same detail, kept for older code). */
   (function () {
-    if (window.__bcsWishlist) return;
-    window.__bcsWishlist = true;
+    if (window.bcsWishlist) return;
     var KEY = 'bcs-wishlist';
-    function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+    function get() { try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
     function write(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ } }
     function sync(root) {
-      var list = read();
+      var list = get();
       (root || document).querySelectorAll('[data-bcs-wish]').forEach(function (b) {
-        b.setAttribute('aria-pressed', list.indexOf(b.dataset.bcsWish) > -1 ? 'true' : 'false');
+        var on = list.indexOf(b.dataset.bcsWish) > -1;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (b.dataset.bcsWishTitle) b.setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + b.dataset.bcsWishTitle + (on ? ' from wishlist' : ' to wishlist'));
       });
     }
+    function emit(detail) {
+      ['wishlist:updated', 'wishlist:change'].forEach(function (n) { document.dispatchEvent(new CustomEvent(n, { detail: detail })); });
+    }
+    function set(list) { write(list); sync(); emit({ handle: null, saved: null, list: list }); }
+    function toggle(handle) {
+      var list = get();
+      var saved = list.indexOf(handle) === -1;
+      list = saved ? list.concat(handle) : list.filter(function (h) { return h !== handle; });
+      write(list); sync();
+      emit({ handle: handle, saved: saved, list: list });
+      return saved;
+    }
+    window.bcsWishlist = { get: get, has: function (h) { return get().indexOf(h) > -1; }, toggle: toggle, set: set, sync: sync };
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-bcs-wish]');
       if (!btn) return;
       e.preventDefault();
-      var handle = btn.dataset.bcsWish;
-      var list = read();
-      var saved = list.indexOf(handle) === -1;
-      list = saved ? list.concat(handle) : list.filter(function (h) { return h !== handle; });
-      write(list);
-      sync();
-      document.dispatchEvent(new CustomEvent('wishlist:change', { detail: { handle: handle, saved: saved, list: list } }));
+      toggle(btn.dataset.bcsWish);
     });
+    /* Another tab changed the list */
+    window.addEventListener('storage', function (e) { if (e.key === KEY) sync(); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { sync(); });
     else sync();
     document.addEventListener('shopify:section:load', function (e) { sync(e.target); });
