@@ -1,0 +1,146 @@
+{%- comment -%}
+  Collection page banner, measured from the prototype's /shop .catalog-hero (1440 + 390).
+  sections/bcs-collection-header.liquid
+  - Full-bleed image (collection image -> section image -> theme fallback) with a left-to-right scrim.
+  - Top-left copy: breadcrumb (Home / Shop / collection), eyebrow, H1 (collection title), one-line description.
+  - 340px tall desktop, 310px mobile (editable).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign is_all = false
+  if collection.handle == 'all' or collection == blank
+    assign is_all = true
+  endif
+
+  assign title = collection.title
+  if is_all and s.all_title != blank
+    assign title = s.all_title
+  endif
+  if title == blank
+    assign title = s.all_title | default: 'All Nursery'
+  endif
+
+  assign desc = ''
+  if collection.description != blank and s.show_collection_description
+    assign desc = collection.description | strip_html | strip
+    if s.description_words > 0
+      assign desc = desc | truncatewords: s.description_words
+    endif
+  elsif is_all
+    assign desc = s.all_description
+  else
+    assign desc = s.fallback_description
+  endif
+
+  assign img = blank
+  if s.use_collection_image and collection.image != blank
+    assign img = collection.image
+  elsif s.image != blank
+    assign img = s.image
+  endif
+  assign shop_url = s.shop_url | default: routes.all_products_collection_url
+-%}
+{%- style -%}
+  #bcs-chead-{{ section.id }} {
+    --h-d: {{ s.height_desktop }}px;
+    --h-m: {{ s.height_mobile }}px;
+    --scrim: {{ s.scrim | divided_by: 100.0 }};
+    --ink: {{ s.color_text }};
+  }
+{%- endstyle -%}
+<section id="bcs-chead-{{ section.id }}" class="bcs-chead">
+  {%- if img != blank -%}
+    {%- liquid
+      assign alt = img.alt | default: title
+      assign fp = img.presentation.focal_point | default: '50% 50%'
+      assign fp_style = 'object-position: ' | append: fp
+    -%}
+    {{ img | image_url: width: 3200 | image_tag: widths: '750, 1100, 1500, 2000, 2560, 3200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'bcs-chead__img', style: fp_style }}
+  {%- else -%}
+    <img class="bcs-chead__img"
+      src="{{ 'bcs-collection-banner.jpg' | asset_img_url: '1500x' }}"
+      srcset="{{ 'bcs-collection-banner.jpg' | asset_img_url: '750x' }} 750w, {{ 'bcs-collection-banner.jpg' | asset_img_url: '1500x' }} 1500w"
+      sizes="100vw" width="1500" height="391" alt="" loading="eager" fetchpriority="high">
+  {%- endif -%}
+  <div class="bcs-chead__inner">
+    <div class="bcs-container bcs-chead__copy">
+      {%- if s.show_breadcrumb -%}
+        <nav class="bcs-chead__crumbs" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">{{ s.home_label | default: 'Home' | escape }}</a>
+          <span aria-hidden="true">/</span>
+          {%- if is_all -%}
+            <a href="{{ shop_url }}" aria-current="page">{{ s.shop_label | default: 'Shop' | escape }}</a>
+          {%- else -%}
+            <a href="{{ shop_url }}">{{ s.shop_label | default: 'Shop' | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ collection.title | escape }}</span>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+      {%- if s.eyebrow != blank -%}<p class="bcs-eyebrow bcs-chead__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="bcs-h1 bcs-chead__title">{{ title | escape }}</h1>
+      {%- if desc != blank -%}<p class="bcs-chead__desc">{{ desc | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bcs-chead.bcs-chead { position: relative; height: var(--h-d, 340px); overflow: hidden; background: var(--bcs-taupe, #C0B6AB); color: var(--ink, #fff); }
+  .bcs-chead.bcs-chead > .bcs-chead__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .bcs-chead.bcs-chead::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(28, 24, 22, var(--scrim, .66)), rgba(28, 24, 22, calc(var(--scrim, .66) - .02)) 70%, rgba(28, 24, 22, calc(var(--scrim, .66) * .45)));
+  }
+  .bcs-chead.bcs-chead > .bcs-chead__inner { position: absolute; inset: 0; z-index: 1; }
+  .bcs-chead .bcs-chead__copy { padding-top: 28px; color: inherit; }
+  .bcs-chead .bcs-chead__crumbs {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 42px;
+    font-size: 10px; font-weight: 300; line-height: 1.5;
+  }
+  .bcs-chead .bcs-chead__crumbs a, .bcs-chead .bcs-chead__crumbs span { color: inherit; text-decoration: none; }
+  @media (hover: hover) { .bcs-chead .bcs-chead__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  .bcs-chead .bcs-chead__crumbs a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .bcs-chead .bcs-chead__eyebrow { margin: 0 0 12px; font-size: 9px; color: inherit; }
+  .bcs-chead .bcs-chead__title { font-size: clamp(48px, 4.72vw, 68px); line-height: 1.07; letter-spacing: normal; color: inherit; }
+  .bcs-chead .bcs-chead__desc { max-width: 550px; margin: 20px 0 0; font-size: 13px; font-weight: 300; line-height: 1.85; color: inherit; }
+  @media (max-width: 767px) {
+    .bcs-chead.bcs-chead { height: var(--h-m, 310px); }
+    .bcs-chead .bcs-chead__copy { padding-top: 22px; }
+    .bcs-chead .bcs-chead__crumbs { gap: 9px; margin-bottom: 38px; font-size: 9px; }
+    .bcs-chead .bcs-chead__eyebrow { font-size: 7.5px; }
+    .bcs-chead .bcs-chead__title { font-size: 48px; }
+    .bcs-chead .bcs-chead__desc { max-width: 320px; margin-top: 17px; font-size: 12px; line-height: 1.8; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BCS Collection banner",
+  "tag": "div",
+  "class": "bcs-chead-section",
+  "settings": [
+    { "type": "paragraph", "content": "Heading = the collection's title. Description = the collection's description (Products > Collections), or the text below when it has none." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Thoughtfully made. Forever treasured." },
+    { "type": "text", "id": "all_title", "label": "Heading on \"All products\" (/collections/all)", "default": "All Nursery" },
+    { "type": "text", "id": "all_description", "label": "Description on \"All products\"", "default": "A little world of timeless furniture, soft layers and beautiful beginnings." },
+    { "type": "checkbox", "id": "show_collection_description", "label": "Use the collection's description", "default": true },
+    { "type": "range", "id": "description_words", "label": "Shorten description to (words)", "min": 0, "max": 60, "step": 2, "default": 24, "info": "0 = show it all." },
+    { "type": "text", "id": "fallback_description", "label": "Description when a collection has none", "default": "A little world of timeless furniture, soft layers and beautiful beginnings." },
+    { "type": "header", "content": "Breadcrumb" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "home_label", "label": "Home label", "default": "Home" },
+    { "type": "text", "id": "shop_label", "label": "Shop label", "default": "Shop" },
+    { "type": "url", "id": "shop_url", "label": "Shop link", "info": "Empty = /collections/all." },
+    { "type": "header", "content": "Image" },
+    { "type": "checkbox", "id": "use_collection_image", "label": "Use the collection's image when it has one", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Default image", "info": "Used when a collection has no image. Wide photo, 2400px+ wide. Empty = the prototype banner." },
+    { "type": "range", "id": "scrim", "label": "Image darkening", "min": 0, "max": 90, "step": 2, "unit": "%", "default": 66 },
+    { "type": "color", "id": "color_text", "label": "Text colour", "default": "#FFFFFF" },
+    { "type": "header", "content": "Height" },
+    { "type": "range", "id": "height_desktop", "label": "Height (desktop)", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 340 },
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 200, "max": 600, "step": 10, "unit": "px", "default": 310 }
+  ],
+  "presets": [{ "name": "BCS Collection banner" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}
