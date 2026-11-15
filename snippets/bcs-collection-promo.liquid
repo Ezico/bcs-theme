@@ -1,0 +1,23 @@
+{%- comment -%}
+  Promo tile inside the collection grid (prototype /shop .grid-editorial). Styles live in sections/bcs-collection-main.liquid.
+  Params: block (the section's "promo" block)
+{%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  assign url = b.link_url | default: '/pages/luxury-nursery-interior-design'
+  assign scrim = b.scrim | divided_by: 100.0
+-%}
+<li class="bcs-coll__promo" data-bcs-promo data-after-rows="{{ b.after_rows }}" {{ block.shopify_attributes }}>
+  <a class="bcs-coll__promo-link" href="{{ url }}" style="--promo-scrim: {{ scrim }}; --promo-ink: {{ b.color_text }};">
+    {%- if b.image != blank -%}
+      {% render 'bcs-image', image: b.image, sizes: '(min-width: 768px) 66vw, 100vw', widths: '500,800,1100,1500', class: 'bcs-coll__promo-img', alt: b.heading %}
+    {%- else -%}
+      <img class="bcs-coll__promo-img" src="{{ 'bcs-promo-nursery.jpg' | asset_url }}" width="720" height="1080" alt="" loading="lazy">
+    {%- endif -%}
+    <div class="bcs-coll__promo-copy">
+      {%- if b.eyebrow != blank -%}<p class="bcs-eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+      {%- if b.heading != blank -%}<h2 class="bcs-h2 bcs-coll__promo-title">{{ b.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if b.link_label != blank -%}<span class="bcs-coll__promo-cta">{{ b.link_label | escape }}</span>{%- endif -%}
+    </div>
+  </a>
+</li>

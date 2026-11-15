@@ -1,0 +1,1128 @@
+{%- comment -%}
+  Collection page body, measured from the prototype's /shop (1440 + 390). See docs/collection-inventory.md.
+  sections/bcs-collection-main.liquid
+  - Category tabs: plain links from a Shopify menu (current collection highlighted, product counts).
+  - Sticky toolbar: Filter (opens the drawer), result count, column toggles (2/3/4 desktop, 1/2 mobile), Sort.
+  - Active filter chips + "Clear all", product grid (snippets/bcs-product-card, style 'shop'), promo tile block,
+    "Discover more pieces" (loads the next page in place), empty state.
+  - Filter drawer: Shopify's own filters (Search & Discovery app), applied as you tick. Price = fixed ranges.
+  Only URL parameters Shopify understands are used: filter.*, sort_by, page. Filtering, sorting and "load more"
+  fetch this section through the Section Rendering API; without JS the links and the sort form still work.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign promo = section.blocks | where: 'type', 'promo' | first
+  assign all_url = routes.all_products_collection_url
+  assign cols_m = s.cols_mobile | plus: 0
+-%}
+{%- style -%}
+  #bcs-coll-{{ section.id }} {
+    --cols-d: {{ s.cols_desktop }};
+    --cols-m: {{ cols_m }};
+    --gap-r: {{ s.gap_row }}px;
+    --gap-c: {{ s.gap_col }}px;
+    --gap-r-m: {{ s.gap_row | times: 0.7 | round }}px;
+    --gap-c-m: {{ s.gap_col | times: 0.6 | round }}px;
+    --bar-bg: {{ s.color_bar }};
+    --check: {{ s.color_check }};
+    {%- if s.color_bg.alpha > 0 %} background: {{ s.color_bg }};{% endif %}
+  }
+{%- endstyle -%}
+{%- paginate collection.products by s.per_page -%}
+{%- liquid
+  assign total = collection.products_count
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+
+  comment
+    Count active filters (each ticked value, plus 1 for a price range).
+  endcomment
+  assign active_count = 0
+  for f in collection.filters
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: f.active_values.size
+    endif
+  endfor
+
+  comment
+    Products rendered on this page (sold-out ones skipped when that option is on).
+  endcomment
+  assign rendered = 0
+  for product in collection.products
+    if s.hide_sold_out and product.available == false
+      continue
+    endif
+    assign rendered = rendered | plus: 1
+  endfor
+
+  comment
+    Promo tile: page 1, no filters, 6+ products. With the tile, the last 2 cards of the page are held back so
+    every row is full (10 + tile = 12 slots); "Discover more" shows them with the next page.
+  endcomment
+  assign show_promo = false
+  if promo != blank and active_count == 0 and paginate.current_page == 1 and total >= 6
+    assign show_promo = true
+  endif
+  assign hold = 0
+  if show_promo and paginate.next
+    assign hold = 2
+  endif
+  assign held_from = rendered | minus: hold
+  assign shown = paginate.current_offset | plus: held_from
+  assign promo_at = 0
+  if show_promo
+    assign promo_at = promo.settings.after_rows | times: s.cols_desktop
+    if promo_at > held_from
+      assign promo_at = held_from
+    endif
+  endif
+
+  assign words = s.count_words | default: 'piece | pieces' | split: '|'
+  assign word = words.last | strip
+  if total == 1
+    assign word = words.first | strip
+  endif
+  assign count_text = total | append: ' ' | append: word
+  assign view_text = s.view_label | default: 'View' | append: ' ' | append: count_text
+
+  assign clear_url = collection.url
+  if collection.sort_by != blank
+    assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+  endif
+-%}
+<bcs-collection id="bcs-coll-{{ section.id }}" class="bcs-coll" data-section-id="{{ section.id }}" data-cols-d="{{ s.cols_desktop }}" data-cols-m="{{ cols_m }}">
+
+  {%- comment -%} Category tabs {%- endcomment -%}
+  {%- if s.show_tabs -%}
+    <nav class="bcs-coll__tabs" aria-label="Shop categories">
+      <div class="bcs-coll__wrap bcs-coll__tabs-row">
+        {%- if s.tabs_menu != blank and s.tabs_menu.links.size > 0 -%}
+          {%- for link in s.tabs_menu.links -%}
+            {%- liquid
+              assign is_on = false
+              assign cnt = nil
+              if link.url == all_url or link.type == 'catalog_link'
+                if collection.handle == 'all'
+                  assign is_on = true
+                endif
+                assign cnt = collections.all.all_products_count
+              elsif link.type == 'collection_link'
+                if link.object.id == collection.id
+                  assign is_on = true
+                endif
+                assign cnt = link.object.all_products_count
+              elsif link.current
+                assign is_on = true
+              endif
+            -%}
+            <a class="bcs-btn{% unless is_on %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ link.url }}"{% if is_on %} aria-current="page"{% endif %}>
+              {{- link.title | escape -}}
+              {%- if s.show_tab_counts and cnt != nil -%}<small>{{ cnt }}</small>{%- endif -%}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment -%} No menu chosen yet: "All" + this collection. {%- endcomment -%}
+          <a class="bcs-btn{% unless collection.handle == 'all' %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ all_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
+            All{%- if s.show_tab_counts -%}<small>{{ collections.all.all_products_count }}</small>{%- endif -%}
+          </a>
+          {%- unless collection.handle == 'all' -%}
+            <a class="bcs-btn bcs-coll__tab" href="{{ collection.url }}" aria-current="page">{{ collection.title | escape }}{%- if s.show_tab_counts -%}<small>{{ collection.all_products_count }}</small>{%- endif -%}</a>
+          {%- endunless -%}
+        {%- endif -%}
+      </div>
+    </nav>
+  {%- endif -%}
+
+  {%- comment -%} Toolbar {%- endcomment -%}
+  <div class="bcs-coll__bar{% if s.sticky_bar %} bcs-coll__bar--sticky{% endif %}">
+    <div class="bcs-coll__wrap bcs-coll__bar-row">
+      {%- if s.show_filters and collection.filters.size > 0 -%}
+        <button type="button" class="bcs-btn bcs-btn--secondary bcs-coll__filter-btn" data-bcs-open-filters aria-haspopup="dialog" aria-controls="bcs-coll-drawer-{{ section.id }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M6 12h12M9 18h6"/></svg>
+          <span>{{ s.filter_label | default: 'Filter' | escape }}</span><span data-bcs-part="fcount">{% if active_count > 0 %} ({{ active_count }}){% endif %}</span>
+        </button>
+      {%- endif -%}
+      <p class="bcs-coll__count" aria-live="polite" data-bcs-part="count">
+        {{- count_text -}}
+      </p>
+      {%- if s.show_density -%}
+        <div class="bcs-coll__density bcs-coll__density--d" role="group" aria-label="Grid columns">
+          {%- for n in (2..4) -%}
+            <button type="button" class="bcs-icon-btn bcs-coll__dens" data-bcs-density="d" data-cols="{{ n }}" aria-pressed="{% if n == s.cols_desktop %}true{% else %}false{% endif %}" aria-label="{{ n }} columns">
+              {%- for i in (1..n) -%}<i></i>{%- endfor -%}
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="bcs-coll__density bcs-coll__density--m" role="group" aria-label="Grid columns">
+          {%- for n in (1..2) -%}
+            <button type="button" class="bcs-icon-btn bcs-coll__dens" data-bcs-density="m" data-cols="{{ n }}" aria-pressed="{% if n == cols_m %}true{% else %}false{% endif %}" aria-label="{{ n }} {% if n == 1 %}column{% else %}columns{% endif %}">
+              {%- for i in (1..n) -%}<i></i>{%- endfor -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.show_sort -%}
+        <form class="bcs-coll__sort" action="{{ collection.url }}" method="get" data-bcs-sort-form>
+          {%- comment -%} Keep the active filters when sorting without JS. {%- endcomment -%}
+          {%- for f in collection.filters -%}
+            {%- if f.type == 'price_range' -%}
+              {%- if f.min_value.value != nil -%}<input type="hidden" name="{{ f.min_value.param_name }}" value="{{ f.min_value.value | divided_by: 100.0 }}">{%- endif -%}
+              {%- if f.max_value.value != nil -%}<input type="hidden" name="{{ f.max_value.param_name }}" value="{{ f.max_value.value | divided_by: 100.0 }}">{%- endif -%}
+            {%- else -%}
+              {%- for v in f.active_values -%}<input type="hidden" name="{{ v.param_name }}" value="{{ v.value | escape }}">{%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <label class="bcs-coll__sort-label" for="bcs-coll-sort-{{ section.id }}">{{ s.sort_label | default: 'Sort by' | escape }}</label>
+          <select id="bcs-coll-sort-{{ section.id }}" name="sort_by" class="bcs-coll__select">
+            {%- if s.all_sort_options -%}
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            {%- else -%}
+              {%- liquid
+                assign sort_values = 'manual,created-descending,price-ascending,price-descending,title-ascending' | split: ','
+                assign sort_labels = s.sort_labels | default: 'Featured | Newest | Price: low to high | Price: high to low | Name A–Z' | split: '|'
+              -%}
+              {%- for v in sort_values -%}
+                <option value="{{ v }}"{% if v == sort_by %} selected{% endif %}>{{ sort_labels[forloop.index0] | default: v | strip | escape }}</option>
+              {%- endfor -%}
+            {%- endif -%}
+          </select>
+          <noscript><button type="submit" class="bcs-btn bcs-btn--secondary">{{ s.sort_label | default: 'Sort' | escape }}</button></noscript>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Chips, grid, more, empty {%- endcomment -%}
+  <div class="bcs-coll__wrap bcs-coll__content">
+    <div class="bcs-coll__chips" data-bcs-part="chips">
+      {%- if active_count > 0 -%}
+        {%- for f in collection.filters -%}
+          {%- if f.type == 'price_range' -%}
+            {%- if f.min_value.value != nil or f.max_value.value != nil -%}
+              <a class="bcs-btn bcs-btn--secondary bcs-coll__chip" href="{{ f.url_to_remove }}" data-bcs-nav>
+                {%- if f.min_value.value != nil %}{{ f.min_value.value | money_without_trailing_zeros }}{% else %}{{ 0 | money_without_trailing_zeros }}{% endif %}–{% if f.max_value.value != nil %}{{ f.max_value.value | money_without_trailing_zeros }}{% else %}+{% endif -%}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                <span class="bcs-visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            {%- for v in f.active_values -%}
+              <a class="bcs-btn bcs-btn--secondary bcs-coll__chip" href="{{ v.url_to_remove }}" data-bcs-nav>
+                {{- v.label | escape -}}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                <span class="bcs-visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="bcs-link bcs-coll__clear" href="{{ clear_url }}" data-bcs-nav>{{ s.clear_label | default: 'Clear all' | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="bcs-coll__results" data-bcs-part="results">
+      {%- if rendered > 0 -%}
+        <ul class="bcs-coll__grid" role="list" data-bcs-grid>
+          {%- assign i = 0 -%}
+          {%- for product in collection.products -%}
+            {%- if s.hide_sold_out and product.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if show_promo and i == promo_at -%}
+              {%- render 'bcs-collection-promo', block: promo -%}
+            {%- endif -%}
+            {%- liquid
+              assign load = 'lazy'
+              if paginate.current_page == 1 and i < s.cols_desktop
+                assign load = 'eager'
+              endif
+            -%}
+            <li class="bcs-coll__item" data-bcs-item{% if i >= held_from %} data-bcs-held hidden{% endif %}>
+              {%- render 'bcs-product-card',
+                product: product,
+                style: 'shop',
+                loading: load,
+                sizes: '(min-width: 768px) calc((100vw - 120px) / 3), 50vw',
+                widths: '300,450,650,900,1300',
+                show_second_image: s.hover_image,
+                show_price: true,
+                show_wishlist: s.show_wishlist,
+                show_quick_add: s.show_quick_add,
+                add_label: s.add_label,
+                options_label: s.options_label
+              -%}
+            </li>
+            {%- assign i = i | plus: 1 -%}
+          {%- endfor -%}
+          {%- if show_promo and promo_at >= i -%}{%- render 'bcs-collection-promo', block: promo -%}{%- endif -%}
+        </ul>
+
+        <div class="bcs-coll__more" data-total="{{ total }}" data-template="{{ s.viewed_text | default: 'You’ve viewed [shown] of [total] pieces' | escape }}">
+          {%- liquid
+            assign pct = 100
+            if total > 0
+              assign pct = shown | times: 100.0 | divided_by: total
+            endif
+          -%}
+          <p class="bcs-coll__viewed" data-bcs-viewed>{{ s.viewed_text | default: 'You’ve viewed [shown] of [total] pieces' | replace: '[shown]', shown | replace: '[total]', total }}</p>
+          <div class="bcs-coll__progress" aria-hidden="true"><span style="width: {{ pct }}%"></span></div>
+          {%- if paginate.next -%}
+            <a class="bcs-btn bcs-btn--secondary bcs-coll__more-btn" href="{{ paginate.next.url }}" data-bcs-more>
+              {{- s.more_label | default: 'Discover more pieces' | escape -}}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if paginate.previous -%}
+            <p class="bcs-coll__prev"><a class="bcs-link" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a></p>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="bcs-coll__empty">
+          {%- if s.empty_image != blank -%}
+            {% render 'bcs-image', image: s.empty_image, sizes: '58px', widths: '116,174', class: 'bcs-coll__mono' %}
+          {%- else -%}
+            <img class="bcs-coll__mono" src="{{ 'bcs-monogram.png' | asset_url }}" width="249" height="266" alt="" loading="lazy">
+          {%- endif -%}
+          <h2 class="bcs-h2 bcs-coll__empty-title">{{ s.empty_heading | escape }}</h2>
+          {%- if active_count > 0 -%}
+            <p>{{ s.empty_text_filtered | escape }}</p>
+            <a class="bcs-btn bcs-btn--secondary" href="{{ clear_url }}" data-bcs-nav>{{ s.empty_button | escape }}</a>
+          {%- else -%}
+            <p>{{ s.empty_text | escape }}</p>
+            <a class="bcs-btn bcs-btn--secondary" href="{{ s.empty_url | default: all_url }}">{{ s.empty_button | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Filter drawer {%- endcomment -%}
+  {%- if s.show_filters and collection.filters.size > 0 -%}
+    <dialog id="bcs-coll-drawer-{{ section.id }}" class="bcs-coll__drawer" aria-labelledby="bcs-coll-drawer-title-{{ section.id }}">
+      <div class="bcs-coll__drawer-head">
+        <h2 id="bcs-coll-drawer-title-{{ section.id }}" class="bcs-coll__drawer-title">{{ s.drawer_title | default: 'Refine your collection' | escape }}</h2>
+        <button type="button" class="bcs-icon-btn bcs-coll__drawer-close" data-bcs-close aria-label="{{ 'accessibility.close' | t }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <form class="bcs-coll__filters" action="{{ collection.url }}" method="get" data-bcs-filter-form>
+        <div data-bcs-part="filters">
+          {%- for f in collection.filters -%}
+            {%- case f.type -%}
+              {%- when 'price_range' -%}
+                {%- liquid
+                  assign breaks = s.price_breaks | default: '250, 1000, 3000' | split: ','
+                  assign cur_min = f.min_value.value | default: 0
+                  assign cur_max = f.max_value.value | default: -1
+                -%}
+                <fieldset class="bcs-coll__group">
+                  <legend>{{ f.label | escape }}</legend>
+                  {%- for b in breaks -%}
+                    {%- liquid
+                      assign hi = b | strip | plus: 0
+                      if forloop.first
+                        assign lo = 0
+                      else
+                        assign prev_i = forloop.index0 | minus: 1
+                        assign lo = breaks[prev_i] | strip | plus: 0
+                      endif
+                      assign lo_c = lo | times: 100
+                      assign hi_c = hi | times: 100 | minus: 1
+                      assign on = false
+                      if cur_min == lo_c and cur_max == hi_c
+                        assign on = true
+                      endif
+                    -%}
+                    <label class="bcs-coll__check">
+                      <input type="checkbox" name="bcs-price" value="{{ lo }}:{{ hi_c | divided_by: 100.0 }}" data-bcs-price{% if on %} checked{% endif %}>
+                      <span>{% if forloop.first %}Under {{ hi_c | plus: 1 | money_without_trailing_zeros }}{% else %}{{ lo_c | money_without_trailing_zeros }}–{{ hi_c | plus: 1 | money_without_trailing_zeros }}{% endif %}</span>
+                    </label>
+                    {%- if forloop.last -%}
+                      {%- liquid
+                        assign lo_c = hi | times: 100
+                        assign on = false
+                        if cur_min == lo_c and cur_max == -1
+                          assign on = true
+                        endif
+                      -%}
+                      <label class="bcs-coll__check">
+                        <input type="checkbox" name="bcs-price" value="{{ hi }}:" data-bcs-price{% if on %} checked{% endif %}>
+                        <span>{{ lo_c | money_without_trailing_zeros }}+</span>
+                      </label>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </fieldset>
+              {%- else -%}
+                <fieldset class="bcs-coll__group">
+                  <legend>{{ f.label | escape }}</legend>
+                  {%- for v in f.values -%}
+                    {%- if f.type == 'boolean' and v.value != '1' and v.value != 'true' -%}{%- continue -%}{%- endif -%}
+                    <label class="bcs-coll__check{% if v.count == 0 and v.active == false %} is-empty{% endif %}">
+                      <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                      <span>{{ v.label | escape }}</span>
+                      {%- if s.show_filter_counts -%}<small>({{ v.count }})</small>{%- endif -%}
+                    </label>
+                  {%- endfor -%}
+                </fieldset>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        <noscript><button type="submit" class="bcs-btn bcs-btn--full">{{ 'products.facets.apply' | t }}</button></noscript>
+      </form>
+      <div class="bcs-coll__drawer-foot">
+        <button type="button" class="bcs-btn bcs-btn--full" data-bcs-close data-bcs-part="fbtn">
+          {{- view_text -}}
+        </button>
+        <a class="bcs-link" href="{{ clear_url }}" data-bcs-nav>{{ s.clear_all_label | default: 'Clear all filters' | escape }}</a>
+      </div>
+    </dialog>
+  {%- endif -%}
+</bcs-collection>
+{%- endpaginate -%}
+
+{% stylesheet %}
+  .bcs-coll.bcs-coll { display: block; }
+  .bcs-coll .bcs-coll__wrap { box-sizing: border-box; width: 100%; max-width: 1728px; margin-inline: auto; padding-inline: var(--bcs-gutter, clamp(20px, 4.2vw, 64px)); }
+
+  /* Tabs: one row, scrolls sideways, scrollbar hidden. Guide buttons (active = primary). */
+  .bcs-coll .bcs-coll__tabs { border-bottom: 1px solid var(--bcs-line, #817C79); }
+  .bcs-coll .bcs-coll__tabs-row { display: flex; gap: 12px; padding-block: 16px; overflow-x: auto; scrollbar-width: none; max-width: none; }
+  .bcs-coll .bcs-coll__tabs-row::-webkit-scrollbar { display: none; }
+  .bcs-coll .bcs-coll__tab { flex: none; gap: 10px; }
+  .bcs-coll .bcs-coll__tab small { font-size: 10px; letter-spacing: .06em; line-height: 1; }
+
+  /* Toolbar */
+  .bcs-coll .bcs-coll__bar { background: var(--bar-bg, rgba(255, 255, 255, .98)); border-bottom: 1px solid var(--bcs-line, #817C79); }
+  .bcs-coll .bcs-coll__bar--sticky { position: sticky; top: var(--bcs-header-h, 104px); z-index: 3; }
+  .bcs-coll .bcs-coll__bar-row { display: flex; align-items: center; gap: 30px; min-height: 70px; padding-block: 11px; }
+  .bcs-coll .bcs-coll__filter-btn { gap: 10px; flex: none; }
+  .bcs-coll .bcs-coll__count { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11px; font-weight: 300; line-height: 1.85; }
+  .bcs-coll .bcs-coll__density { display: flex; align-items: center; gap: 12px; padding-right: 25px; }
+  .bcs-coll .bcs-coll__density--m { display: none; }
+  .bcs-coll .bcs-coll__dens { gap: 3px; }
+  .bcs-coll .bcs-coll__dens i { display: block; width: 4px; height: 14px; background: currentColor; }
+  .bcs-coll .bcs-coll__dens[aria-pressed="true"] { background: var(--bcs-text, #3B3838); color: var(--bcs-white, #fff); }
+  .bcs-coll .bcs-coll__sort { display: flex; align-items: center; gap: 12px; margin: 0; }
+  .bcs-coll .bcs-coll__sort-label { font-size: 10px; font-weight: 300; line-height: 1.5; white-space: nowrap; }
+  .bcs-coll .bcs-coll__select {
+    height: 48px; padding: 0 40px 0 20px; margin: 0;
+    font-family: var(--bcs-font-body); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bcs-text, #3B3838);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 3.5 4-3.5' fill='none' stroke='%233B3838' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 18px center;
+    border: 1px solid var(--bcs-line, #817C79); border-radius: var(--bcs-btn-radius, 2px);
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+  }
+  .bcs-coll .bcs-coll__select:focus { outline: none; }
+  .bcs-coll .bcs-coll__select:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+
+  /* Content */
+  .bcs-coll .bcs-coll__content { padding-block: 35px 50px; }
+  .bcs-coll .bcs-coll__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 30px; }
+  .bcs-coll .bcs-coll__chips:empty { display: none; }
+  .bcs-coll .bcs-coll__chip { gap: 10px; }
+  .bcs-coll .bcs-coll__clear { margin-left: 8px; }
+  .bcs-coll .bcs-coll__results[aria-busy="true"] { opacity: .5; transition: opacity .2s; }
+
+  .bcs-coll .bcs-coll__grid {
+    display: grid; grid-template-columns: repeat(var(--cols-d, 3), minmax(0, 1fr)); gap: var(--gap-r, 40px) var(--gap-c, 25px);
+    align-items: start; margin: 0; padding: 0; list-style: none;
+  }
+  .bcs-coll .bcs-coll__item[hidden] { display: none; }
+
+  /* Promo tile */
+  .bcs-coll .bcs-coll__promo { grid-column: span 2; align-self: stretch; }
+  .bcs-coll .bcs-coll__promo-link { position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 320px; overflow: hidden; border-radius: 10px; color: var(--promo-ink, #fff); text-decoration: none; background: var(--bcs-taupe, #C0B6AB); }
+  .bcs-coll .bcs-coll__promo-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .7s; }
+  @media (hover: hover) { .bcs-coll .bcs-coll__promo-link:hover .bcs-coll__promo-img { transform: scale(1.03); } }
+  .bcs-coll .bcs-coll__promo-link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 24, 22, var(--promo-scrim, .68)) 0%, rgba(28, 24, 22, calc(var(--promo-scrim, .68) - .04)) 65%, rgba(0, 0, 0, 0) 100%); }
+  .bcs-coll .bcs-coll__promo-copy { position: relative; z-index: 1; max-width: 494px; padding: 40px; }
+  .bcs-coll .bcs-coll__promo-copy .bcs-eyebrow { margin: 0; font-size: 10px; color: inherit; }
+  .bcs-coll .bcs-coll__promo-title { margin: 12px 0 22px; font-size: 46px; line-height: 1.07; color: inherit; }
+  .bcs-coll .bcs-coll__promo-cta { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--bcs-btn-fs, 14px); font-weight: 400; letter-spacing: var(--bcs-btn-ls, .15em); text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .bcs-coll .bcs-coll__promo-link:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
+
+  /* Load more */
+  .bcs-coll .bcs-coll__more { padding: 65px 0 25px; text-align: center; }
+  .bcs-coll .bcs-coll__viewed { margin: 0; font-size: 11px; font-weight: 300; line-height: 1.85; }
+  .bcs-coll .bcs-coll__progress { width: 240px; height: 2px; margin: 18px auto 28px; overflow: hidden; border-radius: 9999px; background: var(--bcs-beige, #F3EFEA); }
+  .bcs-coll .bcs-coll__progress span { display: block; height: 100%; border-radius: inherit; background: #C0B6A8; transition: width .4s; }
+  .bcs-coll .bcs-coll__more-btn { gap: 10px; }
+  .bcs-coll .bcs-coll__prev { margin: 24px 0 0; }
+
+  /* Empty state */
+  .bcs-coll .bcs-coll__empty { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 70px 0; text-align: center; }
+  .bcs-coll .bcs-coll__mono { width: 58px; height: 70px; object-fit: contain; }
+  .bcs-coll .bcs-coll__empty-title { font-size: 36px; line-height: 1.07; }
+  .bcs-coll .bcs-coll__empty p { max-width: 480px; margin: 0; font-size: 13px; font-weight: 300; line-height: 1.85; }
+
+  /* Drawer (native <dialog>: focus trap, Esc and the backdrop come with it) */
+  .bcs-coll .bcs-coll__drawer {
+    position: fixed; inset: 0 0 0 auto; box-sizing: border-box; width: min(500px, 100vw); max-width: 100vw; height: 100%; max-height: none;
+    margin: 0; padding: 0; overflow-y: auto; border: 0; background: #fff; color: var(--bcs-text, #3B3838);
+  }
+  .bcs-coll .bcs-coll__drawer[open] { display: flex; flex-direction: column; animation: bcs-coll-in .35s cubic-bezier(.22, .61, .36, 1); }
+  .bcs-coll .bcs-coll__drawer::backdrop { background: rgba(59, 56, 56, .45); }
+  @keyframes bcs-coll-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .bcs-coll .bcs-coll__drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 23px 30px; background: #fff; border-bottom: 1px solid var(--bcs-line, #817C79); }
+  .bcs-coll .bcs-coll__drawer-title { margin: 0; font-family: var(--bcs-font-heading); font-size: 29px; font-weight: 300; line-height: 1.07; }
+  .bcs-coll .bcs-coll__filters { flex: 1 0 auto; margin: 0; padding: 30px; }
+  .bcs-coll .bcs-coll__group { margin: 0 0 28px; padding: 0 0 25px; border: 0; border-bottom: 1px solid var(--bcs-line, #817C79); min-width: 0; }
+  .bcs-coll .bcs-coll__group legend { padding: 0; margin-bottom: 20px; font-size: 11px; font-weight: 300; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
+  .bcs-coll .bcs-coll__check { display: flex; align-items: center; gap: 12px; margin: 13px 0; font-size: 12px; font-weight: 300; line-height: 1.5; cursor: pointer; }
+  .bcs-coll .bcs-coll__check input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--check, #4C665A); cursor: pointer; }
+  .bcs-coll .bcs-coll__check small { font-size: 11px; opacity: .6; }
+  .bcs-coll .bcs-coll__check.is-empty { opacity: .45; cursor: default; }
+  .bcs-coll .bcs-coll__drawer-foot { position: sticky; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 0 30px; padding: 20px 0 30px; background: #fff; border-top: 1px solid var(--bcs-line, #817C79); }
+  html.bcs-lock { overflow: hidden; }
+
+  @media (max-width: 767px) {
+    .bcs-coll .bcs-coll__grid { grid-template-columns: repeat(var(--cols-m, 2), minmax(0, 1fr)); gap: var(--gap-r-m, 28px) var(--gap-c-m, 15px); }
+    .bcs-coll .bcs-coll__promo { grid-column: 1 / -1; }
+    .bcs-coll .bcs-coll__promo-link { min-height: 330px; }
+    .bcs-coll .bcs-coll__promo-copy { padding: 30px; }
+    .bcs-coll .bcs-coll__promo-copy .bcs-eyebrow { font-size: 8px; }
+    .bcs-coll .bcs-coll__promo-title { font-size: 36px; }
+
+    .bcs-coll .bcs-coll__bar--sticky { top: var(--bcs-header-h, 76px); }
+    .bcs-coll .bcs-coll__bar-row { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+    .bcs-coll .bcs-coll__count { font-size: 9px; }
+    .bcs-coll .bcs-coll__density--d { display: none; }
+    .bcs-coll .bcs-coll__density--m { display: flex; padding-right: 0; }
+    .bcs-coll .bcs-coll__sort { flex-basis: 100%; }
+    .bcs-coll .bcs-coll__sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .bcs-coll .bcs-coll__select { padding: 0 28px 0 12px; background-position: right 10px center; }
+
+    .bcs-coll .bcs-coll__content { padding-block: 25px 35px; }
+    .bcs-coll .bcs-coll__chips { gap: 7px; margin-bottom: 22px; }
+    .bcs-coll .bcs-coll__more { padding: 45px 0 15px; }
+    .bcs-coll .bcs-coll__viewed { font-size: 10px; }
+    .bcs-coll .bcs-coll__empty-title { font-size: 33px; }
+    .bcs-coll .bcs-coll__empty p { font-size: 12px; }
+
+    .bcs-coll .bcs-coll__drawer { width: 100vw; }
+    .bcs-coll .bcs-coll__drawer-head { padding: 18px 20px; }
+    .bcs-coll .bcs-coll__drawer-title { font-size: 26px; }
+    .bcs-coll .bcs-coll__filters { padding: 24px 20px; }
+    .bcs-coll .bcs-coll__drawer-foot { margin: 0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bcs-coll .bcs-coll__drawer[open] { animation: none; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    if (customElements.get('bcs-collection')) return;
+    var STORE = 'bcs-grid-cols';
+
+    class BcsCollection extends HTMLElement {
+      connectedCallback() {
+        this.sectionId = this.dataset.sectionId;
+        this.dialog = this.querySelector('dialog');
+        this.onClick = this.onClick.bind(this);
+        this.onChange = this.onChange.bind(this);
+        this.onPop = this.onPop.bind(this);
+        this.addEventListener('click', this.onClick);
+        this.addEventListener('change', this.onChange);
+        window.addEventListener('popstate', this.onPop);
+        if (this.dialog) {
+          this.dialog.addEventListener('close', function () { document.documentElement.classList.remove('bcs-lock'); });
+          /* A click on the backdrop lands on the <dialog> itself, outside its box. */
+          this.dialog.addEventListener('click', function (e) {
+            if (e.target !== e.currentTarget) return;
+            var r = e.currentTarget.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+          });
+        }
+        this.applyDensity(this.readDensity());
+      }
+
+      disconnectedCallback() {
+        this.removeEventListener('click', this.onClick);
+        this.removeEventListener('change', this.onChange);
+        window.removeEventListener('popstate', this.onPop);
+        document.documentElement.classList.remove('bcs-lock');
+        if (this.ctrl) this.ctrl.abort();
+      }
+
+      /* ---------- columns ---------- */
+      readDensity() {
+        var d = { d: +this.dataset.colsD || 3, m: +this.dataset.colsM || 2 };
+        try { var v = JSON.parse(localStorage.getItem(STORE)); if (v && v.d) d.d = v.d; if (v && v.m) d.m = v.m; } catch (e) { /* storage blocked */ }
+        return d;
+      }
+      applyDensity(d) {
+        this.density = d;
+        this.style.setProperty('--cols-d', d.d);
+        this.style.setProperty('--cols-m', d.m);
+        this.querySelectorAll('[data-bcs-density]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(+b.dataset.cols === d[b.dataset.bcsDensity]));
+        });
+        this.placePromo();
+      }
+      /* The promo tile sits after N rows of the desktop column count. */
+      placePromo() {
+        var grid = this.querySelector('[data-bcs-grid]');
+        var promo = grid && grid.querySelector('[data-bcs-promo]');
+        if (!promo) return;
+        var items = Array.prototype.filter.call(grid.querySelectorAll('[data-bcs-item]'), function (el) { return !el.hidden; });
+        var at = (+promo.dataset.afterRows || 2) * this.density.d;
+        var before = items[at];
+        if (before) grid.insertBefore(promo, before);
+        else if (items.length) items[items.length - 1].after(promo);
+      }
+
+      /* ---------- events ---------- */
+      onClick(e) {
+        var t = e.target.closest('[data-bcs-open-filters], [data-bcs-close], [data-bcs-density], a[data-bcs-nav], a[data-bcs-more]');
+        if (!t || !this.contains(t)) return;
+        if (t.hasAttribute('data-bcs-open-filters')) {
+          if (!this.dialog) return;
+          this.dialog.showModal();
+          document.documentElement.classList.add('bcs-lock');
+        } else if (t.hasAttribute('data-bcs-close')) {
+          if (this.dialog && this.dialog.open) this.dialog.close();
+        } else if (t.hasAttribute('data-bcs-density')) {
+          var d = { d: this.density.d, m: this.density.m };
+          d[t.dataset.bcsDensity] = +t.dataset.cols;
+          try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (err) { /* storage blocked */ }
+          this.applyDensity(d);
+        } else if (t.hasAttribute('data-bcs-more')) {
+          e.preventDefault();
+          this.loadMore(t);
+        } else if (t.hasAttribute('data-bcs-nav')) {
+          e.preventDefault();
+          if (this.dialog && this.dialog.open && !this.dialog.contains(t)) this.dialog.close();
+          this.load(t.href, true);
+        }
+      }
+
+      onChange(e) {
+        var t = e.target;
+        if (t.name === 'sort_by') { this.load(this.buildUrl(), true); return; }
+        if (!t.closest('[data-bcs-filter-form]')) return;
+        /* Price ranges: one at a time (Shopify filters a single min-max range). */
+        if (t.hasAttribute('data-bcs-price') && t.checked) {
+          this.querySelectorAll('[data-bcs-price]').forEach(function (p) { if (p !== t) p.checked = false; });
+        }
+        this.load(this.buildUrl(), true);
+      }
+
+      onPop() { this.load(location.href, false); }
+
+      buildUrl() {
+        var params = new URLSearchParams();
+        var form = this.querySelector('[data-bcs-filter-form]');
+        if (form) {
+          new FormData(form).forEach(function (value, key) {
+            if (key === 'bcs-price') {
+              var parts = String(value).split(':');
+              if (parts[0] !== '' && +parts[0] > 0) params.append('filter.v.price.gte', parts[0]);
+              if (parts[1]) params.append('filter.v.price.lte', parts[1]);
+            } else if (value !== '') {
+              params.append(key, value);
+            }
+          });
+        } else {
+          /* No drawer: keep whatever filters are in the address bar. */
+          new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf('filter.') === 0) params.append(k, v); });
+        }
+        var sort = this.querySelector('select[name="sort_by"]');
+        if (sort && sort.value) params.set('sort_by', sort.value);
+        var q = params.toString();
+        return location.pathname + (q ? '?' + q : '');
+      }
+
+      fetchSection(url) {
+        if (this.ctrl) this.ctrl.abort();
+        this.ctrl = new AbortController();
+        var u = new URL(url, location.href);
+        u.searchParams.set('section_id', this.sectionId);
+        return fetch(u.toString(), { signal: this.ctrl.signal, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
+      }
+
+      /* Filter / sort / chip / clear: re-render the changing parts of this section. */
+      load(url, push) {
+        var self = this;
+        var results = this.querySelector('[data-bcs-part="results"]');
+        if (results) results.setAttribute('aria-busy', 'true');
+        return this.fetchSection(url).then(function (doc) {
+          var focusId = document.activeElement && document.activeElement.id;
+          var focusName = document.activeElement && document.activeElement.name;
+          var focusValue = document.activeElement && document.activeElement.value;
+          self.querySelectorAll('[data-bcs-part]').forEach(function (el) {
+            var src = doc.querySelector('[data-bcs-part="' + el.dataset.bcsPart + '"]');
+            if (src) el.innerHTML = src.innerHTML;
+          });
+          var fresh = doc.querySelector('select[name="sort_by"]');
+          var sort = self.querySelector('select[name="sort_by"]');
+          if (fresh && sort) sort.value = fresh.value;
+          if (push) history.pushState({ bcsCollection: true }, '', url);
+          if (self.dialog && self.dialog.open && focusName) {
+            var again = Array.prototype.find.call(self.dialog.querySelectorAll('input'), function (i) { return i.name === focusName && i.value === focusValue; });
+            if (again) again.focus();
+          } else if (focusId) {
+            var el = document.getElementById(focusId);
+            if (el) el.focus();
+          }
+          if (window.bcsWishlist) window.bcsWishlist.sync(self);
+          self.placePromo();
+        }).catch(function (err) {
+          if (err.name === 'AbortError') return;
+          location.href = url;
+        }).finally(function () {
+          var r = self.querySelector('[data-bcs-part="results"]');
+          if (r) r.removeAttribute('aria-busy');
+        });
+      }
+
+      /* "Discover more pieces": show held cards, append the next page, keep rows full. */
+      loadMore(btn) {
+        var self = this;
+        var grid = this.querySelector('[data-bcs-grid]');
+        if (!grid) { location.href = btn.href; return; }
+        btn.setAttribute('aria-busy', 'true');
+        this.fetchSection(btn.href).then(function (doc) {
+          var promo = grid.querySelector('[data-bcs-promo]');
+          grid.querySelectorAll('[data-bcs-held]').forEach(function (el) { el.hidden = false; el.removeAttribute('data-bcs-held'); });
+          var incoming = Array.prototype.slice.call(doc.querySelectorAll('[data-bcs-grid] > [data-bcs-item]'));
+          var next = doc.querySelector('[data-bcs-more]');
+          var firstNew = null;
+          incoming.forEach(function (li, i) {
+            var node = document.importNode(li, true);
+            node.hidden = false; node.removeAttribute('data-bcs-held');
+            if (promo && next && i >= incoming.length - 2) { node.hidden = true; node.setAttribute('data-bcs-held', ''); }
+            grid.appendChild(node);
+            if (!firstNew) firstNew = node;
+          });
+          if (next) { btn.href = next.href; btn.removeAttribute('aria-busy'); }
+          else {
+            grid.querySelectorAll('[data-bcs-held]').forEach(function (el) { el.hidden = false; el.removeAttribute('data-bcs-held'); });
+            var link = firstNew && firstNew.querySelector('a.bcs-card__name');
+            btn.remove();
+            if (link) link.focus();
+          }
+          self.updateViewed();
+          if (window.bcsWishlist) window.bcsWishlist.sync(grid);
+        }).catch(function (err) {
+          if (err.name !== 'AbortError') location.href = btn.href;
+        });
+      }
+
+      updateViewed() {
+        var more = this.querySelector('.bcs-coll__more');
+        var grid = this.querySelector('[data-bcs-grid]');
+        if (!more || !grid) return;
+        var total = +more.dataset.total || 0;
+        var shown = Array.prototype.filter.call(grid.querySelectorAll('[data-bcs-item]'), function (el) { return !el.hidden; }).length;
+        var text = more.querySelector('[data-bcs-viewed]');
+        if (text) text.textContent = (more.dataset.template || '').replace('[shown]', shown).replace('[total]', total);
+        var bar = more.querySelector('.bcs-coll__progress span');
+        if (bar && total) bar.style.width = Math.min(100, shown / total * 100) + '%';
+      }
+    }
+    customElements.define('bcs-collection', BcsCollection);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Collection products",
+  "tag": "section",
+  "class": "bcs-coll-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Category tabs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tabs",
+      "label": "Show category tabs",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "tabs_menu",
+      "label": "Tabs menu",
+      "info": "Create a menu (Online Store > Navigation), e.g. \"Shop categories\": All, Cots & Cot Beds, Cribs... Links to collections show their product count. Empty = \"All\" + the current collection."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_counts",
+      "label": "Show product counts",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Toolbar"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_bar",
+      "label": "Keep toolbar under the header when scrolling",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show Filter button",
+      "default": true,
+      "info": "Filters come from the Search & Discovery app (Filters). Add Availability and Price there."
+    },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Filter button",
+      "default": "Filter"
+    },
+    {
+      "type": "text",
+      "id": "count_words",
+      "label": "Result word (one | many)",
+      "default": "piece | pieces",
+      "info": "Shown as \"42 pieces\"."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_density",
+      "label": "Show column switch",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sort_label",
+      "label": "Sort label",
+      "default": "Sort by"
+    },
+    {
+      "type": "checkbox",
+      "id": "all_sort_options",
+      "label": "Use all of Shopify's sort options",
+      "default": false,
+      "info": "Off = the 5 prototype options with the labels below."
+    },
+    {
+      "type": "text",
+      "id": "sort_labels",
+      "label": "Sort labels",
+      "default": "Featured | Newest | Price: low to high | Price: high to low | Name A–Z",
+      "info": "Order: Featured, Newest, Price low-high, Price high-low, Name A-Z. Separate with |."
+    },
+    {
+      "type": "header",
+      "content": "Filter drawer"
+    },
+    {
+      "type": "text",
+      "id": "drawer_title",
+      "label": "Heading",
+      "default": "Refine your collection"
+    },
+    {
+      "type": "text",
+      "id": "price_breaks",
+      "label": "Price ranges (break points)",
+      "default": "250, 1000, 3000",
+      "info": "Comma list in pounds. 250, 1000, 3000 = Under £250, £250–£1,000, £1,000–£3,000, £3,000+. Needs the Price filter in Search & Discovery."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter_counts",
+      "label": "Show counts next to options",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "Results button",
+      "default": "View",
+      "info": "Shown as \"View 42 pieces\"."
+    },
+    {
+      "type": "text",
+      "id": "clear_all_label",
+      "label": "Clear filters link",
+      "default": "Clear all filters"
+    },
+    {
+      "type": "text",
+      "id": "clear_label",
+      "label": "Clear link next to chips",
+      "default": "Clear all"
+    },
+    {
+      "type": "color",
+      "id": "color_check",
+      "label": "Tick colour",
+      "default": "#4C665A"
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 48,
+      "step": 2,
+      "default": 12,
+      "info": "12 keeps rows full in 2, 3 and 4 columns."
+    },
+    {
+      "type": "range",
+      "id": "cols_desktop",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "cols_mobile",
+      "label": "Columns (mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "gap_row",
+      "label": "Row gap (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 40,
+      "info": "Mobile uses 70% of this."
+    },
+    {
+      "type": "range",
+      "id": "gap_col",
+      "label": "Column gap (desktop)",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 25,
+      "info": "Mobile uses 60% of this."
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Hide sold-out products",
+      "default": false,
+      "info": "Pages then show fewer cards and the count still includes them. Better: the Availability filter."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist heart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show \"Add to bag\" on hover",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to bag label",
+      "default": "Add to bag"
+    },
+    {
+      "type": "text",
+      "id": "options_label",
+      "label": "Label for products with options",
+      "default": "Choose options"
+    },
+    {
+      "type": "header",
+      "content": "Load more"
+    },
+    {
+      "type": "text",
+      "id": "viewed_text",
+      "label": "Progress text",
+      "default": "You’ve viewed [shown] of [total] pieces"
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Button",
+      "default": "Discover more pieces"
+    },
+    {
+      "type": "header",
+      "content": "Empty state"
+    },
+    {
+      "type": "image_picker",
+      "id": "empty_image",
+      "label": "Monogram",
+      "info": "Empty = BCS monogram."
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "A little more room to dream"
+    },
+    {
+      "type": "text",
+      "id": "empty_text_filtered",
+      "label": "Text when filters find nothing",
+      "default": "We couldn’t find a piece with those details. Try gently clearing your filters."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when the collection is empty",
+      "default": "New pieces are on their way. In the meantime, there’s plenty to explore."
+    },
+    {
+      "type": "text",
+      "id": "empty_button",
+      "label": "Button",
+      "default": "Explore all nursery"
+    },
+    {
+      "type": "url",
+      "id": "empty_url",
+      "label": "Button link (empty collection)",
+      "info": "Empty = /collections/all. With filters on, the button clears them."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and colour"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "info": "Empty = page background."
+    },
+    {
+      "type": "color",
+      "id": "color_bar",
+      "label": "Toolbar background",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo tile",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown in the grid on page 1 when no filters are on and there are 6+ products. Spans 2 columns."
+        },
+        {
+          "type": "range",
+          "id": "after_rows",
+          "label": "After row",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Empty = the prototype nursery photo."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Small heading",
+          "default": "A little guidance, a little magic"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Need help designing\nyour nursery?",
+          "info": "Line breaks are kept."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Let’s dream together ↗"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "range",
+          "id": "scrim",
+          "label": "Image darkening",
+          "min": 0,
+          "max": 90,
+          "step": 2,
+          "unit": "%",
+          "default": 68
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text colour",
+          "default": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BCS Collection products",
+      "blocks": [
+        {
+          "type": "promo"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  }
+}
+{% endschema %}
