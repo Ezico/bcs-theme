@@ -117,11 +117,12 @@
     margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
     font-size: 29px; font-weight: 300; line-height: 1.1; color: inherit; text-transform: none; letter-spacing: normal;
   }
+  /* Prototype ghost icon buttons (close, quantity -/+): 40px circle, 1px ring on hover, no fade. */
   .bcs-cart__close {
-    display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-    border: 0; background: transparent; color: inherit; cursor: pointer; transition: opacity .2s ease;
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0; box-sizing: border-box;
+    border: 1px solid transparent; border-radius: 9999px; background: transparent; color: inherit; cursor: pointer; transition: border-color .3s ease;
   }
-  .bcs-cart__close:hover { opacity: .6; }
+  @media (hover: hover) { .bcs-cart__close:hover { border-color: currentColor; } }
 
   /* Measured from the prototype's .drawer-content / .bag-item / .bag-total */
   .bcs-cart__main { flex: none; padding: 25px 30px 0; }
@@ -169,10 +170,10 @@
     border: 1px solid var(--cart-line, #817C79); border-radius: 999px; overflow: hidden;
   }
   .bcs-qty__btn {
-    display: grid; place-items: center; width: 40px; height: 100%; padding: 0;
-    border: 0; background: transparent; color: inherit; cursor: pointer; transition: opacity .2s ease;
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0; box-sizing: border-box;
+    border: 1px solid transparent; border-radius: 9999px; background: transparent; color: inherit; cursor: pointer; transition: border-color .3s ease;
   }
-  .bcs-qty__btn:hover { opacity: .55; }
+  @media (hover: hover) { .bcs-qty__btn:not(:disabled):hover { border-color: currentColor; } }
   .bcs-qty__btn:disabled { opacity: .3; cursor: default; }
   .bcs-qty__input {
     width: 30px; height: 100%; padding: 0; border: 0; background: transparent;
