@@ -61,21 +61,21 @@
           "type": "item",
           "settings": {
             "text": "Official nursery design partner to the Lindo Wing",
-            "link": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital"
+            "link": "/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
             "text": "A concession inside Harrods",
-            "link": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods"
+            "link": "/pages/the-baby-cot-shop-at-harrods"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
             "text": "The BCS Aftercare Promise, on every project",
-            "link": "https://www.thebabycotshop.com/pages/the-bcs-aftercare-promise"
+            "link": "/pages/the-bcs-aftercare-promise"
           }
         }
       },
@@ -128,7 +128,7 @@
         "heading": "Designing for a more extraordinary childhood",
         "text": "<p>With over 20 years of experience, we design beautiful, functional, and deeply personal spaces for babies and children. From private residences in London to international homes, we create nurseries, children's bedrooms, and playrooms for families who value exceptional design, quality, and service.</p>",
         "link_label": "Our story",
-        "link_url": "https://www.thebabycotshop.com/pages/about-us",
+        "link_url": "/pages/about-us",
         "chips_eyebrow": "What we design",
         "max_width": 948,
         "padding_top": 90,
@@ -198,7 +198,7 @@
             "text": "For families creating several children's spaces within one home.",
             "price": "By proposal",
             "button_label": "Find out more",
-            "button_url": "https://www.thebabycotshop.com/blogs/nursery-blog/our-approach-to-multi-room-design-projects-in-private-residences",
+            "button_url": "/blogs/nursery-blog/our-approach-to-multi-room-design-projects-in-private-residences",
             "button_style": "outline",
             "new_tab": true
           }
@@ -502,7 +502,7 @@
             "title": "Harrods",
             "text": "<p>A Baby Cot Shop concession inside Harrods, London.</p><p>4th Floor, Brompton Road, SW1X 7XL · Mon–Sat 10am–9pm · Sun 11:30am–6pm</p>",
             "link_label": "Visit us at Harrods",
-            "link_url": "https://www.thebabycotshop.com/pages/the-baby-cot-shop-at-harrods",
+            "link_url": "/pages/the-baby-cot-shop-at-harrods",
             "new_tab": true
           }
         },
@@ -513,7 +513,7 @@
             "title": "The Lindo Wing",
             "text": "<p>Official nursery design partner to the Lindo Wing.</p>",
             "link_label": "Read the story",
-            "link_url": "https://www.thebabycotshop.com/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital",
+            "link_url": "/blogs/events/the-baby-cot-shop-announces-partnership-with-the-lindo-wing-at-st-mary-s-hospital",
             "new_tab": true
           }
         }
