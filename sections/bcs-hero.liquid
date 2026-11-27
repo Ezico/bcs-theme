@@ -260,14 +260,15 @@
     bcs-hero.bcs-hero .bcs-hero__eyebrow { margin-bottom: 10px; }
     bcs-hero.bcs-hero .bcs-hero__heading { max-width: 11em; }
     .bcs-hero__buttons { flex-wrap: nowrap; gap: 10px; }
-    .bcs-hero .bcs-btn--light, .bcs-hero .bcs-btn--outline-light { padding: 0 18px; gap: 8px; }
+    /* Prototype at 390: 44px, 0 20px, 11px / .06em */
+    .bcs-hero .bcs-btn--light, .bcs-hero .bcs-btn--outline-light { height: 44px; padding: 0 20px; gap: 8px; font-size: 11px; }
     .bcs-hero__lbl-d { display: none; }
     .bcs-hero__lbl-m { display: inline; }
     bcs-hero.bcs-hero > .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
     .bcs-hero__tagline { max-width: 155px; }
     .bcs-hero__controls, .bcs-hero__dots { gap: 4px; }
     .bcs-hero__scroll--desktop { display: none; }
-    /* "Stack buttons on mobile" (Interior Design prototype): full-width pills, 44px tall, max 360px. */
+    /* "Stack buttons on mobile" (Interior Design prototype): full-width pills, 44px tall (above), max 360px. */
     bcs-hero.bcs-hero.is-stacked .bcs-hero__buttons { flex-direction: column; align-items: center; flex-wrap: nowrap; }
     bcs-hero.bcs-hero.is-stacked .bcs-btn--light, bcs-hero.bcs-hero.is-stacked .bcs-btn--outline-light {
       width: 100%; max-width: 360px; padding: 0 20px; justify-content: center;

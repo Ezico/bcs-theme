@@ -348,10 +348,11 @@
   .bcs-icon {
     position: relative; display: grid; place-items: center;
     width: 38px; height: 38px; padding: 0; margin: 0;
-    border: 0; background: transparent; color: inherit; cursor: pointer;
-    transition: opacity .2s ease;
+    border: 1px solid transparent; border-radius: 9999px; background: transparent; color: inherit; cursor: pointer;
+    transition: border-color .3s ease;
   }
-  .bcs-icon:hover { opacity: .65; }
+  /* Prototype ghost icon button: a 1px ring in the icon colour on hover (white on the hero, dark elsewhere). */
+  @media (hover: hover) { .bcs-icon:hover { border-color: currentColor; } }
   .bcs-icon svg { width: 20px; height: 20px; }
   .bcs-header.hide-account-mobile .bcs-icon--account { display: none; }
   .bcs-burger { display: grid; }

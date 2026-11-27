@@ -71,13 +71,14 @@
   --bcs-radius-pill:  9999px;
   --bcs-radius-s:     2px;
 
-  /* Buttons (guide spec) */
-  --bcs-btn-h:        48px;
-  --bcs-btn-px:       32px;
-  --bcs-btn-fs:       14px;
-  --bcs-btn-ls:       .15em;
-  --bcs-btn-radius:   2px;
-  --bcs-btn-t:        .2s ease;
+  /* Buttons (prototype pills, client decision 26 Nov 2026) */
+  --bcs-btn-h:        51px;
+  --bcs-btn-px:       36px;
+  --bcs-btn-fs:       13px;
+  --bcs-btn-fw:       600;
+  --bcs-btn-ls:       .06em;     /* 0.78px at 13px */
+  --bcs-btn-radius:   9999px;
+  --bcs-btn-t:        .3s ease;
   --bcs-ease:         cubic-bezier(.22, .61, .36, 1);
   --bcs-t-fast:       .2s;
   --bcs-t:            .35s;
@@ -156,27 +157,24 @@ img { height: auto; }
 .bcs-center  { text-align: center; }
 .bcs-upper   { text-transform: uppercase; letter-spacing: .12em; }
 
-/* Text link: slate caps, 1px underline. Hover: underline turns Dusty Rose.
-   Offset stays 4px in every state so nothing moves. */
+/* Text link (prototype .btn-link: "Discover", "Shop all nursery", head links):
+   13px / 600 / .06em caps, #3B3838, 1px underline 6px below. No hover change (as the prototype). */
 .bcs-link {
   font-family: var(--bcs-font-body);
   font-size: var(--bcs-btn-fs);
-  font-weight: 400;
+  font-weight: var(--bcs-btn-fw);
   letter-spacing: var(--bcs-btn-ls);
   text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--bcs-slate);
+  line-height: 17px;
+  color: var(--bcs-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--bcs-slate);
+  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
   cursor: pointer;
-  transition: text-decoration-color var(--bcs-btn-t);
 }
-@media (hover: hover) { .bcs-link:hover { text-decoration-color: var(--bcs-rose); } }
-.bcs-link:active { text-decoration-color: var(--bcs-rose); }
-.bcs-link:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
-.bcs-link[aria-disabled="true"] { color: var(--bcs-taupe); text-decoration-color: var(--bcs-taupe); pointer-events: none; }
+.bcs-link:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
+.bcs-link[aria-disabled="true"] { color: var(--bcs-taupe); pointer-events: none; }
 
 /* Prototype section-heading link ("View all pieces", "Explore the collections", "Follow along"):
    13px semi-bold dark caps, .06em, underline 6px below. */
@@ -247,89 +245,87 @@ img { height: auto; }
 .bcs-media--landscape { aspect-ratio: 3 / 2; }
 
 /* --------------------------------------------------------------------------
-   6. Buttons. Follows the brand button guide exactly:
-      48px high, 32px side padding, 2px corners, Avenir 400, 14px caps, .15em.
-      Only colour / background / border-colour change (.2s). Nothing grows,
-      slides or fades. Hover only where a real hover exists.
-      .bcs-btn                 Primary   (slate fill, white text)
-      .bcs-btn--secondary      Secondary (white fill, slate border + text)
-      .bcs-link                Text link (above)
+   6. Buttons: PROTOTYPE PILLS (client decision, 26 Nov 2026; replaces the 2px brand-guide
+      buttons of 11 Nov). Measured on the prototype with a real mouse hover.
+      .bcs-btn                  Primary: 51px pill, #3B3838 fill, white text.
+                                Hover: #F3EFEA fill, #3B3838 text + border.
+      .bcs-btn--secondary       Outline: transparent, #3B3838 text + 1px border.
+                                Hover: #3B3838 fill, white text.
+      .bcs-btn--light           Hero light: 45px, white fill, #3B3838 text. Hover as primary.
+      .bcs-btn--outline-light   Hero outline: 45px, white text + border. Hover: white fill, #3B3838 text.
+      .bcs-btn--compact         Interior card buttons: 47px, 11px type.
+      Selected (aria-current="page" / aria-pressed="true" / .is-selected) = primary look.
+      Old names keep working: .bcs-btn--dark = primary, .bcs-btn--outline-dark = outline.
+      Type: 13px / 600 / uppercase / .06em (0.78px). Colour change only, .3s.
+      Hover only where a real hover exists; no :active colour change; keyboard focus ring.
    -------------------------------------------------------------------------- */
 .bcs-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   box-sizing: border-box;
   height: var(--bcs-btn-h);
   padding: 0 var(--bcs-btn-px);
   margin: 0;
   font-family: var(--bcs-font-body);
   font-size: var(--bcs-btn-fs);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: var(--bcs-btn-fw);
+  line-height: 17px;
   letter-spacing: var(--bcs-btn-ls);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  border: 1px solid var(--bcs-slate);
+  border: 1px solid transparent;
   border-radius: var(--bcs-btn-radius);
-  background: var(--bcs-slate);
+  background: var(--bcs-text);
   color: var(--bcs-white);
   transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t);
   -webkit-appearance: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
-.bcs-btn--secondary { background: var(--bcs-white); color: var(--bcs-slate); }
+.bcs-btn--secondary, .bcs-btn--outline-dark { background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); }
+.bcs-btn--light, .bcs-btn--outline-light { height: 45px; padding: 0 30px; }
+.bcs-btn--light { background: var(--bcs-white); color: var(--bcs-text); border-color: transparent; }
+.bcs-btn--outline-light { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
+.bcs-btn.bcs-btn--compact { height: auto; min-height: 47px; padding: 14px 16px; font-size: 11px; white-space: normal; text-align: center; }
 
-/* Hover (mouse only). No :active / pressed colour change (client, Nov 2026): the button keeps its
-   colours when clicked; only the keyboard focus ring shows. The 1px border is always there, so the
-   slate hover border causes no layout shift. */
+/* Selected (category pill, active toggle): filled */
+.bcs-btn[aria-current="page"], .bcs-btn[aria-pressed="true"], .bcs-btn.is-selected { background: var(--bcs-text); color: var(--bcs-white); border-color: transparent; }
+
+/* Hover (mouse only). Order matters: the outline variants come after the primary rule. */
 @media (hover: hover) {
-  .bcs-btn:hover { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
+  .bcs-btn:hover { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); }
+  .bcs-btn--secondary:hover, .bcs-btn--outline-dark:hover { background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text); }
+  .bcs-btn--outline-light:hover { background: var(--bcs-white); color: var(--bcs-text); border-color: var(--bcs-white); }
+  .bcs-btn[aria-current="page"]:hover, .bcs-btn[aria-pressed="true"]:hover, .bcs-btn.is-selected:hover { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); }
 }
 
 /* Focus: keyboard only */
 .bcs-btn:focus { outline: none; }
-.bcs-btn:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
+.bcs-btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
+.bcs-btn--light:focus-visible, .bcs-btn--outline-light:focus-visible { outline-color: var(--bcs-white); }
 
 /* Disabled */
 .bcs-btn[disabled], .bcs-btn[aria-disabled="true"], .bcs-btn.is-disabled {
   background: var(--bcs-beige); color: var(--bcs-taupe); border-color: var(--bcs-taupe);
   cursor: not-allowed; pointer-events: none;
 }
-.bcs-btn--secondary[disabled], .bcs-btn--secondary[aria-disabled="true"], .bcs-btn--secondary.is-disabled { background: var(--bcs-white); }
+.bcs-btn--light[disabled], .bcs-btn--outline-light[disabled] { opacity: .5; }
 
 /* Busy (ajax in flight): keeps the look, just blocks clicks */
 .bcs-btn[aria-busy="true"] { pointer-events: none; }
 
-/* Older class names, now restyled to the brand guide (client chose the guide over the prototype
-   pills, Nov 2026). Same 48px height, 2px corners, 14px caps, .15em, colour-only hover as .bcs-btn.
-   .bcs-btn--dark           = primary   (slate fill, white text)
-   .bcs-btn--outline-dark   = secondary (white fill, slate border + text)
-   .bcs-btn--light          on images: white fill, slate text      -> hover beige + slate border
-   .bcs-btn--outline-light  on images: clear, white border + text  -> hover white fill, slate text */
-.bcs-btn--dark { gap: 12px; }
-.bcs-btn--outline-dark { gap: 12px; background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-slate); }
-.bcs-btn--light, .bcs-btn--outline-light { gap: 10px; }
-.bcs-btn--light { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
-.bcs-btn--outline-light { background: transparent; color: var(--bcs-white); border-color: var(--bcs-white); }
-@media (hover: hover) {
-  .bcs-btn--light:hover { background: var(--bcs-beige); color: var(--bcs-slate); border-color: var(--bcs-slate); }
-  .bcs-btn--outline-light:hover { background: var(--bcs-white); color: var(--bcs-slate); border-color: var(--bcs-white); }
-}
-.bcs-btn--light:focus-visible, .bcs-btn--outline-light:focus-visible { outline-color: var(--bcs-white); }
-.bcs-btn--light[disabled], .bcs-btn--outline-light[disabled] { opacity: .5; }
-
-/* Long label in a narrow space: wraps to two lines instead of shrinking the type.
-   Keeps the guide's type and spacing; 48px stays the minimum height. */
+/* Long label in a narrow space: wraps to two lines instead of shrinking the type (51px minimum). */
 .bcs-btn.bcs-btn--wrap { height: auto; min-height: var(--bcs-btn-h); padding-block: 10px; line-height: 1.35; white-space: normal; text-align: center; }
 
-/* Round icon buttons (prototype .icon-btn): wishlist heart, carousel arrows, tile arrows.
-   .bcs-icon-btn--light    white circle, dark icon   (hover: beige + dark border)
-   .bcs-icon-btn--dark     dark circle, white icon   (hover: beige + dark icon)
-   .bcs-icon-btn--outline  transparent, dark ring    (hover: dark fill, white icon) */
+/* Round icon buttons (prototype .icon-btn), 40px:
+   .bcs-icon-btn--light    heart: white circle, dark icon     -> hover beige + 1px dark border
+   .bcs-icon-btn--dark     "+": dark circle, white icon       -> hover beige, dark icon + border
+   .bcs-icon-btn--outline  carousel arrows: clear, dark ring  -> hover dark fill, white icon
+   (no modifier)           ghost (header icons): clear        -> hover 1px ring in the icon colour */
 .bcs-icon-btn {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   box-sizing: border-box; width: 40px; height: 40px; padding: 0; margin: 0;
@@ -343,11 +339,12 @@ img { height: auto; }
 .bcs-icon-btn--dark { background: var(--bcs-text); color: var(--bcs-white); }
 .bcs-icon-btn--outline { width: auto; height: auto; border-color: var(--bcs-text); }
 @media (hover: hover) {
+  .bcs-icon-btn:hover { border-color: currentColor; }
   .bcs-icon-btn--light:hover, .bcs-icon-btn--dark:hover { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); }
-  .bcs-icon-btn--outline:hover { background: var(--bcs-text); color: var(--bcs-white); }
+  .bcs-icon-btn--outline:hover { background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text); }
 }
 .bcs-icon-btn:focus { outline: none; }
-.bcs-icon-btn:focus-visible { outline: 2px solid var(--bcs-slate); outline-offset: 3px; }
+.bcs-icon-btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 .bcs-icon-btn[disabled] { opacity: .4; cursor: not-allowed; }
 
 /* Dawn's base.css has "button span { color: white }"; keep text inside our buttons the button's colour. */
@@ -485,19 +482,37 @@ h1, h2, h3, h4, h5, h6,
 .shopify-challenge__button,
 .customer button,
 button.shopify-payment-button__button--unbranded {
-  --color-button: 102, 102, 102;           /* slate */
+  --color-button: 59, 56, 56;              /* #3B3838, prototype primary */
   --color-button-text: 255, 255, 255;
   border-radius: var(--bcs-btn-radius);
   font-family: var(--bcs-font-body);
   font-size: var(--bcs-btn-fs);
-  font-weight: 400;
+  font-weight: var(--bcs-btn-fw);
   letter-spacing: var(--bcs-btn-ls);
   text-transform: uppercase;
   min-height: var(--bcs-btn-h);
   padding: 0 var(--bcs-btn-px);
 }
 .button::before, .button::after { border-radius: var(--bcs-btn-radius); box-shadow: none; }
-.button--secondary { --color-button: 255, 255, 255; --color-button-text: 102, 102, 102; border: 1px solid var(--bcs-slate); }
+.button--secondary { --color-button: 255, 255, 255; --color-button-text: 59, 56, 56; border: 1px solid var(--bcs-text); }
+
+/* Old product-card buttons (snippets/card-product*.liquid, old collection templates): pill system.
+   ENQUIRE = primary pill (was taupe, 10px corners); "View Product" = outline pill (was plain text). */
+button.btn-notte, button.quick_add_btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;
+  min-height: var(--bcs-btn-h); padding: 0 var(--bcs-btn-px);
+  font-family: var(--bcs-font-body); font-size: var(--bcs-btn-fs); font-weight: var(--bcs-btn-fw);
+  line-height: 17px; letter-spacing: var(--bcs-btn-ls); text-transform: uppercase;
+  border: 1px solid transparent; border-radius: var(--bcs-btn-radius); cursor: pointer;
+  transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t);
+}
+button.btn-notte { background: var(--bcs-text); color: var(--bcs-white); }
+button.quick_add_btn { margin: 10px 0 0; background: transparent; color: var(--bcs-text); border-color: var(--bcs-text); }
+@media (hover: hover) {
+  button.btn-notte:hover { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); }
+  button.quick_add_btn:hover { background: var(--bcs-text); color: var(--bcs-white); border-color: var(--bcs-text); }
+}
+button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
 .field__input, .select__select, .customer .field input, .customer select {
   font-family: var(--bcs-font-body);

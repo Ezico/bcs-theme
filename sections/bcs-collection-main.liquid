@@ -391,23 +391,24 @@
   .bcs-coll .bcs-coll__tabs-row { display: flex; gap: 12px; padding-block: 16px; overflow-x: auto; scrollbar-width: none; max-width: none; }
   .bcs-coll .bcs-coll__tabs-row::-webkit-scrollbar { display: none; }
   .bcs-coll .bcs-coll__tab { flex: none; gap: 10px; }
-  .bcs-coll .bcs-coll__tab small { font-size: 10px; letter-spacing: .06em; line-height: 1; }
+  .bcs-coll .bcs-coll__tab small { font-size: 8px; line-height: 1; }
 
   /* Toolbar */
   .bcs-coll .bcs-coll__bar { background: var(--bar-bg, rgba(255, 255, 255, .98)); border-bottom: 1px solid var(--bcs-line, #817C79); }
   .bcs-coll .bcs-coll__bar--sticky { position: sticky; top: var(--bcs-header-h, 104px); z-index: 3; }
   .bcs-coll .bcs-coll__bar-row { display: flex; align-items: center; gap: 30px; min-height: 70px; padding-block: 11px; }
-  .bcs-coll .bcs-coll__filter-btn { gap: 10px; flex: none; }
+  .bcs-coll .bcs-coll__filter-btn { gap: 10px; flex: none; height: 52px; }
   .bcs-coll .bcs-coll__count { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11px; font-weight: 300; line-height: 1.85; }
   .bcs-coll .bcs-coll__density { display: flex; align-items: center; gap: 12px; padding-right: 25px; }
   .bcs-coll .bcs-coll__density--m { display: none; }
   .bcs-coll .bcs-coll__dens { gap: 3px; }
   .bcs-coll .bcs-coll__dens i { display: block; width: 4px; height: 14px; background: currentColor; }
   .bcs-coll .bcs-coll__dens[aria-pressed="true"] { background: var(--bcs-text, #3B3838); color: var(--bcs-white, #fff); }
+  @media (hover: hover) { .bcs-coll .bcs-coll__dens[aria-pressed="true"]:hover { background: var(--bcs-beige, #F3EFEA); color: var(--bcs-text, #3B3838); border-color: var(--bcs-text, #3B3838); } }
   .bcs-coll .bcs-coll__sort { display: flex; align-items: center; gap: 12px; margin: 0; }
   .bcs-coll .bcs-coll__sort-label { font-size: 10px; font-weight: 300; line-height: 1.5; white-space: nowrap; }
   .bcs-coll .bcs-coll__select {
-    height: 48px; padding: 0 40px 0 20px; margin: 0;
+    height: 40px; padding: 0 40px 0 20px; margin: 0;
     font-family: var(--bcs-font-body); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bcs-text, #3B3838);
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 3.5 4-3.5' fill='none' stroke='%233B3838' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 18px center;
     border: 1px solid var(--bcs-line, #817C79); border-radius: var(--bcs-btn-radius, 2px);
