@@ -20,7 +20,7 @@
             "heading": "Heirlooms from the very first night",
             "text": "A beautiful beginning, thoughtfully made for your little one.",
             "button_1_label": "Shop cots",
-            "button_1_link": "",
+            "button_1_link": "shopify://collections/luxury-baby-cots",
             "button_2_label": "Book a design consultation",
             "button_2_label_mobile": "Book a consultation",
             "button_2_link": ""
@@ -34,7 +34,7 @@
             "heading": "A world of their own",
             "text": "A beautiful beginning, thoughtfully made for your little one.",
             "button_1_label": "Shop cots",
-            "button_1_link": "",
+            "button_1_link": "shopify://collections/luxury-baby-cots",
             "button_2_label": "Book a design consultation",
             "button_2_label_mobile": "Book a consultation",
             "button_2_link": ""
@@ -48,7 +48,7 @@
             "heading": "Little dreams. Lasting memories.",
             "text": "A beautiful beginning, thoughtfully made for your little one.",
             "button_1_label": "Shop cots",
-            "button_1_link": "",
+            "button_1_link": "shopify://collections/luxury-baby-cots",
             "button_2_label": "Book a design consultation",
             "button_2_label_mobile": "Book a consultation",
             "button_2_link": ""
@@ -93,7 +93,7 @@
         "eyebrow": "A very special beginning",
         "text": "Handmade, personalised nursery furniture, crafted to be treasured and passed down through generations.",
         "link_label": "Our story, your next chapter",
-        "link_url": "",
+        "link_url": "/pages/about-us",
         "max_width": 24,
         "padding_top": 96,
         "padding_bottom": 96,
@@ -210,7 +210,7 @@
         "heading": "Nurseries & children's rooms, designed with care",
         "text": "Our in-house design team creates complete, personalised nurseries from first sketch to final touch.",
         "button_label": "Book a design consultation",
-        "button_url": "",
+        "button_url": "/pages/luxury-nursery-interior-design",
         "color_bg": "#f7edea",
         "color_text": "#7a5b50",
         "color_eyebrow": "#7a5b50"

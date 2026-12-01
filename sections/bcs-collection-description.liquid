@@ -8,6 +8,16 @@
 {%- liquid
   assign s = section.settings
   assign heading = s.heading | replace: '[title]', collection.title
+  comment
+    R8: links in the description that point at the store's own domain become relative, and a stray leading
+    "%20" is removed (same rules as snippets/bcs-url.liquid).
+  endcomment
+  assign d = shop.domain | remove: 'www.'
+  assign body = collection.description | replace: 'href="%20', 'href="' | replace: 'href=" ', 'href="'
+  assign from = 'href="https://www.' | append: d
+  assign body = body | replace: from, 'href="'
+  assign from = 'href="https://' | append: d
+  assign body = body | replace: from, 'href="'
 -%}
 {%- if collection.description != blank -%}
   {%- style -%}
@@ -23,7 +33,7 @@
       {%- if s.eyebrow != blank -%}<p class="bcs-eyebrow bcs-cdesc__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
       {%- if heading != blank -%}<h2 class="bcs-h3 bcs-cdesc__title">{{ heading | escape }}</h2>{%- endif -%}
       <bcs-collection-description class="bcs-cdesc__wrap{% if s.collapsed_height > 0 %} is-collapsible{% endif %}">
-        <div class="bcs-cdesc__body" id="bcs-cdesc-body-{{ section.id }}">{{ collection.description }}</div>
+        <div class="bcs-cdesc__body" id="bcs-cdesc-body-{{ section.id }}">{{ body }}</div>
         {%- if s.collapsed_height > 0 -%}
           <button type="button" class="bcs-link bcs-cdesc__toggle" aria-expanded="false" aria-controls="bcs-cdesc-body-{{ section.id }}" data-more="{{ s.more_label | escape }}" data-less="{{ s.less_label | escape }}" hidden>{{ s.more_label | escape }}</button>
         {%- endif -%}

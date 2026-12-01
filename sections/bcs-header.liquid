@@ -74,7 +74,7 @@
 
     {%- capture col1_items -%}
       {%- if block.settings.col1_menu != blank -%}
-        {%- for link in block.settings.col1_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        {%- for link in block.settings.col1_menu.links -%}{%- capture href -%}{% render 'bcs-url', url: link.url %}{%- endcapture -%}<li><a href="{{ href }}">{{ link.title | escape }}</a></li>{%- endfor -%}
       {%- elsif block.settings.use_dummy -%}
         {%- for t in dummy_shop -%}<li><a href="#">{{ t | escape }}</a></li>{%- endfor -%}
       {%- endif -%}
@@ -82,7 +82,7 @@
 
     {%- capture col2_items -%}
       {%- if block.settings.col2_menu != blank -%}
-        {%- for link in block.settings.col2_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        {%- for link in block.settings.col2_menu.links -%}{%- capture href -%}{% render 'bcs-url', url: link.url %}{%- endcapture -%}<li><a href="{{ href }}">{{ link.title | escape }}</a></li>{%- endfor -%}
       {%- elsif block.settings.use_dummy -%}
         {%- for t in dummy_collections -%}<li><a href="#">{{ t | escape }}</a></li>{%- endfor -%}
       {%- endif -%}
@@ -250,7 +250,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c.6-4.4 3.7-6.6 7.5-6.6s6.9 2.2 7.5 6.6"/></svg>
         </a>
       {%- endif -%}
-      {%- if section.settings.show_wishlist -%}
+      {%- comment -%} R8: no wishlist page yet, so the icon stays hidden until "Wishlist link" is set. {%- endcomment -%}
+      {%- if section.settings.show_wishlist and section.settings.wishlist_url != blank and section.settings.wishlist_url != '#' -%}
         <a class="bcs-icon" href="{{ section.settings.wishlist_url | default: '#' }}" aria-label="Wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.3C20.5 15 12 20.5 12 20.5z"/></svg>
         </a>
@@ -723,7 +724,7 @@
     { "type": "checkbox", "id": "show_account", "label": "Account", "default": true },
     { "type": "checkbox", "id": "show_account_mobile", "label": "Show account icon on mobile", "default": false },
     { "type": "checkbox", "id": "show_wishlist", "label": "Wishlist", "default": true },
-    { "type": "url", "id": "wishlist_url", "label": "Wishlist link" },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist link", "info": "The heart icon only shows once this is set (there is no wishlist page yet)." },
     { "type": "checkbox", "id": "show_cart", "label": "Bag", "default": true },
     { "type": "checkbox", "id": "hide_zero_count", "label": "Hide the bag count when empty", "default": false },
 

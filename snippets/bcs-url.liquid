@@ -1,0 +1,47 @@
+{%- comment -%}
+  Tidies a link before it is printed (Round 3, R8):
+  - links to the store's own domain become relative (https://www.thebabycotshop.com/pages/x -> /pages/x), so
+    visitors stay on the domain they are on (and inside a theme preview);
+  - a leading "%20" or space is removed (one product link in a collection description started with %20);
+  - empty -> "#".
+  Usage: {%- capture href -%}{% render 'bcs-url', url: link.url %}{%- endcapture -%}
+  For HTML (descriptions) use the same replaces inline, see bcs-collection-description.
+{%- endcomment -%}
+{%- liquid
+  assign u = url | strip
+  if u contains '%20'
+    assign first3 = u | slice: 0, 3
+    if first3 == '%20'
+      assign u = u | remove_first: '%20' | strip
+    endif
+  endif
+  assign d = shop.domain | remove: 'www.'
+  assign d1 = 'https://www.' | append: d
+  assign d2 = 'https://' | append: d
+  assign d3 = 'http://www.' | append: d
+  assign d4 = 'http://' | append: d
+  assign l1 = d1 | size
+  assign l2 = d2 | size
+  assign l3 = d3 | size
+  assign l4 = d4 | size
+  assign h1 = u | slice: 0, l1
+  assign h2 = u | slice: 0, l2
+  assign h3 = u | slice: 0, l3
+  assign h4 = u | slice: 0, l4
+  if h1 == d1
+    assign u = u | slice: l1, 2000
+  elsif h2 == d2
+    assign u = u | slice: l2, 2000
+  elsif h3 == d3
+    assign u = u | slice: l3, 2000
+  elsif h4 == d4
+    assign u = u | slice: l4, 2000
+  endif
+  if u == blank
+    assign u = '/'
+    if url == blank
+      assign u = '#'
+    endif
+  endif
+  echo u
+-%}
