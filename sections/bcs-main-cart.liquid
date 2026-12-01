@@ -1,0 +1,356 @@
+{%- comment -%}
+  Cart page (/cart), styled like the bag drawer (sections/bcs-cart-drawer.liquid). Round 3, R18.
+  sections/bcs-main-cart.liquid
+  - Lines: image, name, options, price, quantity stepper, remove. Quantity changes go through the drawer's
+    window.updateCart(), then this section re-renders itself (Section Rendering API). Without JS the form
+    posts to /cart (quantities + "Update") and Remove is a plain link.
+  - Summary: subtotal, note, optional order note, terms acceptance (kept: it was on the old page; CHECKOUT is
+    no longer greyed out, pressing it without the tick shows a message instead), Checkout + Continue shopping.
+  - Empty: one message and one button (the old page showed "Continue shopping" twice and Checkout at £0).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign continue_url = s.continue_url | default: routes.all_products_collection_url
+-%}
+<div id="bcs-mcart-{{ section.id }}" class="bcs-mcart bcs-section-pad" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <bcs-main-cart class="bcs-container bcs-mcart__inner" data-section-id="{{ section.id }}" data-limit-text="{{ s.limit_text | escape }}">
+    <div class="bcs-mcart__head">
+      <h1 class="bcs-mcart__title">{{ s.title | escape }}</h1>
+      {%- if s.tone != blank and cart.item_count > 0 -%}<p class="bcs-mcart__tone">{{ s.tone | escape }}</p>{%- endif -%}
+    </div>
+
+    <p class="bcs-mcart__message" role="status" aria-live="polite" data-cart-message hidden></p>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="bcs-mcart-form-{{ section.id }}" class="bcs-mcart__grid" novalidate data-cart-form>
+        <div class="bcs-mcart__main">
+          <ul class="bcs-mcart__lines" role="list">
+            {%- for item in cart.items -%}
+              <li class="bcs-mcart-line" data-key="{{ item.key }}">
+                <a class="bcs-mcart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 330 | image_tag: widths: '110, 220, 330', sizes: '110px', loading: 'lazy', alt: item.image.alt | default: item.product.title }}
+                  {%- endif -%}
+                </a>
+                <div class="bcs-mcart-line__info">
+                  <a class="bcs-mcart-line__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="bcs-mcart-line__meta">{%- for option in item.options_with_values -%}{{ option.name | escape }}: {{ option.value | escape }}{% unless forloop.last %} · {% endunless %}{%- endfor -%}</p>
+                  {%- endunless -%}
+                  {%- for p in item.properties -%}
+                    {%- assign first_char = p.first | slice: 0 -%}
+                    {%- if p.last != blank and first_char != '_' -%}<p class="bcs-mcart-line__meta">{{ p.first | escape }}: {{ p.last | escape }}</p>{%- endif -%}
+                  {%- endfor -%}
+                  {%- if item.selling_plan_allocation -%}<p class="bcs-mcart-line__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
+                  <p class="bcs-mcart-line__price">
+                    {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+                    {{ item.final_line_price | money }}
+                  </p>
+                  {%- for discount in item.line_level_discount_allocations -%}<p class="bcs-mcart-line__meta">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>{%- endfor -%}
+                  <div class="bcs-mcart-line__actions">
+                    <div class="bcs-qty">
+                      <button type="button" class="bcs-qty__btn" data-qty="minus" aria-label="Decrease quantity of {{ item.product.title | escape }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                      <label class="bcs-visually-hidden" for="bcs-mcart-qty-{{ forloop.index }}">Quantity of {{ item.product.title | escape }}</label>
+                      <input class="bcs-qty__input" type="number" id="bcs-mcart-qty-{{ forloop.index }}" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-qty-input>
+                      <button type="button" class="bcs-qty__btn" data-qty="plus" aria-label="Increase quantity of {{ item.product.title | escape }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    </div>
+                    <a class="bcs-mcart-line__remove" href="{{ item.url_to_remove }}" data-remove>{{ s.remove_label | escape }}<span class="bcs-visually-hidden"> {{ item.product.title | escape }}</span></a>
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <noscript><button type="submit" name="update" class="bcs-btn bcs-btn--secondary bcs-mcart__update">Update bag</button></noscript>
+        </div>
+
+        <aside class="bcs-mcart__summary" aria-label="{{ s.summary_label | escape }}">
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="bcs-mcart__row"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+          {%- endfor -%}
+          <div class="bcs-mcart__subtotal">
+            <span class="bcs-mcart__subtotal-label">{{ s.subtotal_label | escape }}</span>
+            <span class="bcs-mcart__subtotal-value">{{ cart.total_price | money }}</span>
+          </div>
+          {%- if s.note != blank -%}<p class="bcs-mcart__note">{{ s.note | escape }}</p>{%- endif -%}
+
+          {%- if s.show_order_note -%}
+            <details class="bcs-mcart__order-note"{% if cart.note != blank %} open{% endif %}>
+              <summary>{{ s.order_note_label | escape }}</summary>
+              <label class="bcs-visually-hidden" for="bcs-mcart-note-{{ section.id }}">{{ s.order_note_label | escape }}</label>
+              <textarea id="bcs-mcart-note-{{ section.id }}" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {%- if s.require_terms -%}
+            <div class="bcs-mcart__terms">
+              <label class="bcs-mcart__check">
+                <input type="checkbox" id="bcs-mcart-terms-{{ section.id }}" data-terms aria-describedby="bcs-mcart-terms-msg-{{ section.id }}">
+                <span>{{ s.terms_text | escape }} <a href="{{ s.terms_url | default: '/pages/terms-conditions' }}" target="_blank" rel="noopener">{{ s.terms_link_label | escape }}</a></span>
+              </label>
+              <p class="bcs-mcart__terms-msg" id="bcs-mcart-terms-msg-{{ section.id }}" data-terms-msg hidden>{{ s.terms_error | escape }}</p>
+            </div>
+          {%- endif -%}
+
+          <div class="bcs-mcart__actions">
+            <button type="submit" name="checkout" class="bcs-btn bcs-btn--full" data-checkout>
+              {{- s.checkout_label | escape -}}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a class="bcs-btn bcs-btn--secondary bcs-btn--full" href="{{ continue_url }}">{{ s.continue_label | escape }}</a>
+          </div>
+          {%- if s.gift_text != blank -%}<p class="bcs-mcart__gift">{{ s.gift_text | escape }}</p>{%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="bcs-mcart__empty">
+        <svg class="bcs-mcart__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <h2 class="bcs-mcart__empty-title">{{ s.empty_title | escape }}</h2>
+        {%- if s.empty_text != blank -%}<p class="bcs-mcart__empty-text">{{ s.empty_text | escape }}</p>{%- endif -%}
+        <a class="bcs-btn" href="{{ continue_url }}">{{ s.empty_button | escape }}</a>
+      </div>
+    {%- endif -%}
+  </bcs-main-cart>
+</div>
+
+{% stylesheet %}
+  /* Same type and spacing as the bag drawer (bcs-cart-drawer). Element + class selectors so Dawn's
+     global p / h1 / h2 rules can't change them. */
+  .bcs-mcart.bcs-mcart { color: var(--bcs-text, #3B3838); }
+  .bcs-mcart .bcs-mcart__inner { display: block; max-width: 1180px; }
+  .bcs-mcart .bcs-mcart__head { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--bcs-line, #817C79); }
+  .bcs-mcart h1.bcs-mcart__title {
+    margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
+    font-size: clamp(36px, 3.4vw, 48px); font-weight: 300; line-height: 1.07; letter-spacing: normal; text-transform: none; color: inherit;
+  }
+  .bcs-mcart p.bcs-mcart__tone { margin: 10px 0 0; font-size: 12px; font-weight: 300; line-height: 1.7; }
+  .bcs-mcart p.bcs-mcart__message { margin: 0 0 20px; padding: 14px 18px; font-size: 13px; line-height: 1.5; background: #F7EDEA; color: #7A5B50; }
+  .bcs-mcart p.bcs-mcart__message[hidden] { display: none; }
+
+  .bcs-mcart .bcs-mcart__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 60px; align-items: start; margin: 0; }
+  .bcs-mcart .bcs-mcart__lines { list-style: none; margin: 0; padding: 0; }
+  .bcs-mcart .bcs-mcart__grid[aria-busy="true"] .bcs-mcart-line { opacity: .55; pointer-events: none; }
+
+  /* Lines (drawer: .bcs-cart-line) */
+  .bcs-mcart .bcs-mcart-line { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--bcs-line, #817C79); transition: opacity .25s ease; }
+  .bcs-mcart .bcs-mcart-line:first-child { padding-top: 0; }
+  .bcs-mcart .bcs-mcart-line__media { display: block; width: 110px; height: 140px; border-radius: 5px; background: #F3EFEA; overflow: hidden; }
+  .bcs-mcart .bcs-mcart-line__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bcs-mcart .bcs-mcart-line__info { min-width: 0; }
+  .bcs-mcart .bcs-mcart-line__name { display: block; color: inherit; text-decoration: none; font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; line-height: 1.6; }
+  .bcs-mcart p.bcs-mcart-line__meta { margin: 6px 0 0; font-size: 10px; font-weight: 300; line-height: 1.6; }
+  .bcs-mcart p.bcs-mcart-line__price { margin: 8px 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 21px; font-weight: 300; line-height: 1.5; }
+  .bcs-mcart .bcs-mcart-line__price s { font-size: 16px; opacity: .55; margin-right: 6px; }
+  .bcs-mcart .bcs-mcart-line__actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .bcs-mcart .bcs-mcart-line__remove { color: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
+  @media (hover: hover) { .bcs-mcart .bcs-mcart-line__remove:hover { opacity: 1; } }
+
+  /* Quantity stepper (same as the drawer) */
+  .bcs-mcart .bcs-qty { display: inline-flex; align-items: center; justify-content: space-between; width: 120px; height: 42px; box-sizing: border-box; border: 1px solid var(--bcs-line, #817C79); border-radius: 999px; overflow: hidden; }
+  .bcs-mcart .bcs-qty__btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; box-sizing: border-box; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: inherit; cursor: pointer; transition: border-color .3s ease; }
+  @media (hover: hover) { .bcs-mcart .bcs-qty__btn:hover { border-color: currentColor; } }
+  .bcs-mcart .bcs-qty__input { width: 30px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: center; font: inherit; font-size: 11px; font-weight: 300; -moz-appearance: textfield; appearance: textfield; }
+  .bcs-mcart .bcs-qty__input::-webkit-outer-spin-button, .bcs-mcart .bcs-qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .bcs-mcart .bcs-qty__input:focus, .bcs-mcart .bcs-qty__btn:focus-visible { outline: none; }
+  .bcs-mcart .bcs-qty:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  /* Summary */
+  .bcs-mcart .bcs-mcart__summary { position: sticky; top: calc(var(--bcs-header-h, 104px) + 24px); padding: 30px; background: #fff; border-radius: 10px; }
+  .bcs-mcart .bcs-mcart__row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; font-size: 12px; font-weight: 300; }
+  .bcs-mcart .bcs-mcart__subtotal { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bcs-mcart .bcs-mcart__subtotal-label { font-size: 12px; font-weight: 300; }
+  .bcs-mcart .bcs-mcart__subtotal-value { font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 28px; font-weight: 300; letter-spacing: .05em; line-height: 1.5; }
+  .bcs-mcart p.bcs-mcart__note { margin: 15px 0 22px; font-size: 12px; font-weight: 300; line-height: 1.7; }
+  .bcs-mcart .bcs-mcart__order-note { margin: 0 0 20px; border-top: 1px solid var(--bcs-line-soft, #D9D3CC); border-bottom: 1px solid var(--bcs-line-soft, #D9D3CC); }
+  .bcs-mcart .bcs-mcart__order-note summary { padding: 14px 0; font-size: 12px; font-weight: 300; cursor: pointer; list-style: none; }
+  .bcs-mcart .bcs-mcart__order-note summary::-webkit-details-marker { display: none; }
+  .bcs-mcart .bcs-mcart__order-note summary::after { content: "+"; float: right; }
+  .bcs-mcart .bcs-mcart__order-note[open] summary::after { content: "−"; }
+  .bcs-mcart .bcs-mcart__order-note textarea {
+    display: block; width: 100%; box-sizing: border-box; margin: 0 0 14px; padding: 12px 14px; resize: vertical;
+    font: inherit; font-size: 13px; font-weight: 300; color: inherit; background: #fff;
+    border: 1px solid var(--bcs-line, #817C79); border-radius: 10px;
+  }
+  .bcs-mcart .bcs-mcart__order-note textarea:focus { outline: 2px solid var(--bcs-text, #3B3838); outline-offset: 2px; }
+  .bcs-mcart .bcs-mcart__terms { margin: 0 0 20px; }
+  .bcs-mcart .bcs-mcart__check { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; font-weight: 300; line-height: 1.6; cursor: pointer; }
+  .bcs-mcart .bcs-mcart__check input { width: 16px; height: 16px; margin: 2px 0 0; flex: none; accent-color: var(--bcs-text, #3B3838); cursor: pointer; }
+  .bcs-mcart .bcs-mcart__check a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .bcs-mcart p.bcs-mcart__terms-msg { margin: 8px 0 0 26px; font-size: 12px; line-height: 1.5; color: #7A5B50; }
+  .bcs-mcart p.bcs-mcart__terms-msg[hidden] { display: none; }
+  .bcs-mcart .bcs-mcart__actions { display: grid; gap: 12px; }
+  .bcs-mcart .bcs-mcart__actions .bcs-btn svg { width: 16px; height: 16px; flex: none; }
+  .bcs-mcart p.bcs-mcart__gift { margin: 18px 0 0; font-size: 11px; font-weight: 300; line-height: 1.6; text-align: center; opacity: .85; }
+  .bcs-mcart .bcs-mcart__update { margin-top: 20px; }
+
+  /* Empty */
+  .bcs-mcart .bcs-mcart__empty { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 50px 0 30px; text-align: center; }
+  .bcs-mcart .bcs-mcart__empty-icon { width: 38px; height: 38px; display: block; }
+  .bcs-mcart h2.bcs-mcart__empty-title { margin: 0; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 36px; font-weight: 300; line-height: 1.07; color: inherit; text-transform: none; letter-spacing: normal; }
+  .bcs-mcart p.bcs-mcart__empty-text { margin: 0; max-width: 480px; font-size: 13px; font-weight: 300; line-height: 1.85; }
+
+  @media (max-width: 989px) {
+    .bcs-mcart .bcs-mcart__grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .bcs-mcart .bcs-mcart__summary { position: static; padding: 24px 20px; }
+  }
+  @media (max-width: 767px) {
+    .bcs-mcart .bcs-mcart-line { grid-template-columns: 90px minmax(0, 1fr); gap: 16px; }
+    .bcs-mcart .bcs-mcart-line__media { width: 90px; height: 115px; }
+    .bcs-mcart h2.bcs-mcart__empty-title { font-size: 33px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    if (customElements.get('bcs-main-cart')) return;
+    class BcsMainCart extends HTMLElement {
+      connectedCallback() {
+        this.sectionId = this.dataset.sectionId;
+        this.onClick = this.onClick.bind(this);
+        this.onChange = this.onChange.bind(this);
+        this.onSubmit = this.onSubmit.bind(this);
+        this.onCartUpdated = this.onCartUpdated.bind(this);
+        this.addEventListener('click', this.onClick);
+        this.addEventListener('change', this.onChange);
+        this.addEventListener('submit', this.onSubmit);
+        document.addEventListener('cart:updated', this.onCartUpdated);
+      }
+      disconnectedCallback() {
+        this.removeEventListener('click', this.onClick);
+        this.removeEventListener('change', this.onChange);
+        this.removeEventListener('submit', this.onSubmit);
+        document.removeEventListener('cart:updated', this.onCartUpdated);
+      }
+      api() { return typeof window.updateCart === 'function' && window.updateCart.change ? window.updateCart : null; }
+
+      onClick(e) {
+        const btn = e.target.closest('[data-qty]');
+        const remove = e.target.closest('[data-remove]');
+        const api = this.api();
+        if (!api || (!btn && !remove)) return;
+        const line = (btn || remove).closest('[data-key]');
+        if (!line) return;
+        e.preventDefault();
+        const input = line.querySelector('[data-qty-input]');
+        let qty = parseInt(input.value, 10) || 0;
+        if (remove) qty = 0;
+        else qty = btn.dataset.qty === 'plus' ? qty + 1 : Math.max(0, qty - 1);
+        this.change(line.dataset.key, qty, btn ? btn.dataset.qty : null);
+      }
+      onChange(e) {
+        if (!e.target.matches('[data-qty-input]') || !this.api()) return;
+        const line = e.target.closest('[data-key]');
+        const qty = Math.max(0, parseInt(e.target.value, 10) || 0);
+        this.change(line.dataset.key, qty, null);
+      }
+      change(key, qty, focusQty) {
+        const form = this.querySelector('[data-cart-form]');
+        if (form) form.setAttribute('aria-busy', 'true');
+        this.focusAfter = focusQty ? { key: key, qty: focusQty } : null;
+        this.api().change(key, qty)
+          .then((cart) => {
+            /* Shopify caps the quantity at the stock level without an error: say so. */
+            const item = cart && cart.items ? cart.items.find((i) => i.key === key) : null;
+            if (qty > 0 && item && item.quantity < qty) this.pendingMessage = (this.dataset.limitText || 'Only [n] of this piece is available.').replace('[n]', item.quantity);
+          })
+          .catch((err) => this.showMessage(err && err.message ? err.message : 'Something went wrong. Please try again.'))
+          .finally(() => { const f = this.querySelector('[data-cart-form]'); if (f) f.removeAttribute('aria-busy'); });
+      }
+      /* Re-render this section whenever the cart changes (here or in the drawer). Keeps the note and the tick. */
+      onCartUpdated() {
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.refresh(), 60);
+      }
+      refresh() {
+        const note = this.querySelector('[data-cart-note]');
+        const terms = this.querySelector('[data-terms]');
+        const keep = { note: note ? note.value : null, terms: terms ? terms.checked : false, noteOpen: note ? note.closest('details').open : false };
+        fetch(window.location.pathname + '?section_id=' + encodeURIComponent(this.sectionId), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+          .then((r) => r.text())
+          .then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const fresh = doc.querySelector('bcs-main-cart');
+            if (!fresh) return;
+            this.innerHTML = fresh.innerHTML;
+            const n = this.querySelector('[data-cart-note]');
+            if (n && keep.note !== null) { n.value = keep.note; n.closest('details').open = keep.noteOpen || !!keep.note; }
+            const t = this.querySelector('[data-terms]');
+            if (t) t.checked = keep.terms;
+            if (this.pendingMessage) { this.showMessage(this.pendingMessage); this.pendingMessage = null; }
+            if (this.focusAfter) {
+              const line = this.querySelector('[data-key="' + (window.CSS && CSS.escape ? CSS.escape(this.focusAfter.key) : this.focusAfter.key) + '"]');
+              const b = line && line.querySelector('[data-qty="' + this.focusAfter.qty + '"]');
+              (b || this.querySelector('h1')).focus();
+              this.focusAfter = null;
+            }
+          })
+          .catch(() => window.location.reload());
+      }
+      onSubmit(e) {
+        const form = e.target;
+        if (!form.matches('[data-cart-form]')) return;
+        const isCheckout = e.submitter ? e.submitter.name === 'checkout' : true;
+        const terms = form.querySelector('[data-terms]');
+        const msg = form.querySelector('[data-terms-msg]');
+        if (isCheckout && terms && !terms.checked) {
+          e.preventDefault();
+          if (msg) msg.hidden = false;
+          terms.setAttribute('aria-invalid', 'true');
+          terms.focus();
+          return;
+        }
+        if (msg) msg.hidden = true;
+        /* Save the order note with the cart before going to checkout. */
+        const note = form.querySelector('[data-cart-note]');
+        if (isCheckout && note && this.api()) {
+          e.preventDefault();
+          this.api()({ update: { note: note.value } }).finally(() => { window.location.href = (window.routes && window.routes.checkout_url) || '/checkout'; });
+        }
+      }
+      showMessage(text) {
+        const m = this.querySelector('[data-cart-message]');
+        if (!m) return;
+        m.textContent = text || '';
+        m.hidden = !text;
+      }
+    }
+    customElements.define('bcs-main-cart', BcsMainCart);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Cart page",
+  "tag": "section",
+  "class": "bcs-mcart-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your bag" },
+    { "type": "text", "id": "tone", "label": "Line under the heading", "default": "Beautiful beginnings, thoughtfully chosen." },
+    { "type": "text", "id": "remove_label", "label": "Remove label", "default": "Remove" },
+    { "type": "text", "id": "limit_text", "label": "Message when stock limits the quantity", "default": "Only [n] of this piece is available.", "info": "[n] = the number available." },
+    { "type": "header", "content": "Summary" },
+    { "type": "text", "id": "summary_label", "label": "Summary name (screen readers)", "default": "Order summary" },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "text", "id": "note", "label": "Note under the subtotal", "default": "Starting prices shown. Personalisation and delivery confirmed at checkout." },
+    { "type": "checkbox", "id": "show_order_note", "label": "Show \"Add a note\"", "default": true },
+    { "type": "text", "id": "order_note_label", "label": "Order note label", "default": "Add a note to your order" },
+    { "type": "checkbox", "id": "require_terms", "label": "Ask customers to agree to the terms before checkout", "default": true, "info": "Kept from the old cart page. Checkout stays clickable; without the tick a message asks the customer to agree." },
+    { "type": "text", "id": "terms_text", "label": "Terms text", "default": "I agree to the" },
+    { "type": "text", "id": "terms_link_label", "label": "Terms link text", "default": "terms & conditions" },
+    { "type": "url", "id": "terms_url", "label": "Terms link", "info": "Empty = /pages/terms-conditions." },
+    { "type": "text", "id": "terms_error", "label": "Message when not ticked", "default": "Please tick the box to agree to the terms & conditions." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" },
+    { "type": "text", "id": "continue_label", "label": "Continue button", "default": "Continue shopping" },
+    { "type": "url", "id": "continue_url", "label": "Continue link", "info": "Empty = /collections/all." },
+    { "type": "text", "id": "gift_text", "label": "Small print", "default": "Gift cards and discount codes can be added at checkout." },
+    { "type": "header", "content": "Empty bag" },
+    { "type": "text", "id": "empty_title", "label": "Heading", "default": "Your bag is empty" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "A beautiful beginning is just a click away." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "Continue shopping" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 90 }
+  ],
+  "presets": [{ "name": "BCS Cart page" }],
+  "enabled_on": { "templates": ["cart"] }
+}
+{% endschema %}
