@@ -12,6 +12,7 @@
 {%- liquid
   assign s = section.settings
   assign promo = section.blocks | where: 'type', 'promo' | first
+  assign tab_blocks = section.blocks | where: 'type', 'tab'
   assign all_url = routes.all_products_collection_url
   assign cols_m = s.cols_mobile | plus: 0
 -%}
@@ -95,45 +96,9 @@
 -%}
 <bcs-collection id="bcs-coll-{{ section.id }}" class="bcs-coll" data-section-id="{{ section.id }}" data-cols-d="{{ s.cols_desktop }}" data-cols-m="{{ cols_m }}">
 
-  {%- comment -%} Category tabs {%- endcomment -%}
+  {%- comment -%} Category tabs (snippets/bcs-collection-tabs.liquid) {%- endcomment -%}
   {%- if s.show_tabs -%}
-    <nav class="bcs-coll__tabs" aria-label="Shop categories">
-      <div class="bcs-coll__wrap bcs-coll__tabs-row">
-        {%- if s.tabs_menu != blank and s.tabs_menu.links.size > 0 -%}
-          {%- for link in s.tabs_menu.links -%}
-            {%- liquid
-              assign is_on = false
-              assign cnt = nil
-              if link.url == all_url or link.type == 'catalog_link'
-                if collection.handle == 'all'
-                  assign is_on = true
-                endif
-                assign cnt = collections.all.all_products_count
-              elsif link.type == 'collection_link'
-                if link.object.id == collection.id
-                  assign is_on = true
-                endif
-                assign cnt = link.object.all_products_count
-              elsif link.current
-                assign is_on = true
-              endif
-            -%}
-            <a class="bcs-btn{% unless is_on %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ link.url }}"{% if is_on %} aria-current="page"{% endif %}>
-              {{- link.title | escape -}}
-              {%- if s.show_tab_counts and cnt != nil -%}<small>{{ cnt }}</small>{%- endif -%}
-            </a>
-          {%- endfor -%}
-        {%- else -%}
-          {%- comment -%} No menu chosen yet: "All" + this collection. {%- endcomment -%}
-          <a class="bcs-btn{% unless collection.handle == 'all' %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ all_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
-            All{%- if s.show_tab_counts -%}<small>{{ collections.all.all_products_count }}</small>{%- endif -%}
-          </a>
-          {%- unless collection.handle == 'all' -%}
-            <a class="bcs-btn bcs-coll__tab" href="{{ collection.url }}" aria-current="page">{{ collection.title | escape }}{%- if s.show_tab_counts -%}<small>{{ collection.all_products_count }}</small>{%- endif -%}</a>
-          {%- endunless -%}
-        {%- endif -%}
-      </div>
-    </nav>
+    {%- render 'bcs-collection-tabs', s: s, tab_blocks: tab_blocks, all_url: all_url, collection: collection -%}
   {%- endif -%}
 
   {%- comment -%} Toolbar {%- endcomment -%}
@@ -536,6 +501,18 @@
           });
         }
         this.applyDensity(this.readDensity());
+        this.showCurrentTab();
+      }
+
+      /* The pill row scrolls sideways: bring the current pill into view if it is off-screen. */
+      showCurrentTab() {
+        var row = this.querySelector('.bcs-coll__tabs-row');
+        var cur = row && row.querySelector('[aria-current="page"]');
+        if (!cur) return;
+        var pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+        if (cur.offsetLeft + cur.offsetWidth > row.scrollLeft + row.clientWidth || cur.offsetLeft < row.scrollLeft) {
+          row.scrollLeft = Math.max(0, cur.offsetLeft - pad);
+        }
       }
 
       disconnectedCallback() {
@@ -748,12 +725,18 @@
       "type": "link_list",
       "id": "tabs_menu",
       "label": "Tabs menu",
-      "info": "Create a menu (Online Store > Navigation), e.g. \"Shop categories\": All, Cots & Cot Beds, Cribs... Links to collections show their product count. Empty = \"All\" + the current collection."
+      "info": "Optional. A Shopify menu (Online Store > Navigation) wins over the \"Category tab\" blocks below. Links to collections show their product count."
     },
     {
       "type": "checkbox",
       "id": "show_tab_counts",
       "label": "Show product counts",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "tab_current",
+      "label": "Add the current collection as a pill when it isn't one of the tabs",
       "default": true
     },
     {
@@ -1036,6 +1019,32 @@
     }
   ],
   "blocks": [
+    {
+      "type": "tab",
+      "name": "Category tab",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "One pill in the category row. Pick a collection (its count is shown) or enter a link."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Empty = the collection's title."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link (when no collection is picked)"
+        }
+      ]
+    },
     {
       "type": "promo",
       "name": "Promo tile",

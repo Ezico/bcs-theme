@@ -1,0 +1,111 @@
+{%- comment -%}
+  Collection description under the products (Round 3, R16: "SEO text moves lower on the page").
+  sections/bcs-collection-description.liquid
+  - Renders collection.description (rich text from Products > Collections) in a narrow column.
+  - Long text is cut to a set height with a "Read more" toggle; the full text is always in the HTML (SEO).
+  - Renders nothing when the collection has no description.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading = s.heading | replace: '[title]', collection.title
+-%}
+{%- if collection.description != blank -%}
+  {%- style -%}
+    #bcs-cdesc-{{ section.id }} {
+      --pt: {{ s.padding_top }}px;
+      --pb: {{ s.padding_bottom }}px;
+      --clamp: {{ s.collapsed_height }}px;
+      {%- if s.color_bg.alpha > 0 %} background: {{ s.color_bg }};{% endif %}
+    }
+  {%- endstyle -%}
+  <section id="bcs-cdesc-{{ section.id }}" class="bcs-cdesc bcs-section-pad">
+    <div class="bcs-container bcs-cdesc__inner">
+      {%- if s.eyebrow != blank -%}<p class="bcs-eyebrow bcs-cdesc__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if heading != blank -%}<h2 class="bcs-h3 bcs-cdesc__title">{{ heading | escape }}</h2>{%- endif -%}
+      <bcs-collection-description class="bcs-cdesc__wrap{% if s.collapsed_height > 0 %} is-collapsible{% endif %}">
+        <div class="bcs-cdesc__body" id="bcs-cdesc-body-{{ section.id }}">{{ collection.description }}</div>
+        {%- if s.collapsed_height > 0 -%}
+          <button type="button" class="bcs-link bcs-cdesc__toggle" aria-expanded="false" aria-controls="bcs-cdesc-body-{{ section.id }}" data-more="{{ s.more_label | escape }}" data-less="{{ s.less_label | escape }}" hidden>{{ s.more_label | escape }}</button>
+        {%- endif -%}
+      </bcs-collection-description>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .bcs-cdesc.bcs-cdesc { border-top: 1px solid var(--bcs-line-soft, #D9D3CC); }
+  .bcs-cdesc .bcs-cdesc__inner { max-width: 880px; }
+  .bcs-cdesc .bcs-cdesc__eyebrow { margin-bottom: 12px; }
+  .bcs-cdesc .bcs-cdesc__title { margin: 0 0 22px; }
+  .bcs-cdesc .bcs-cdesc__body { font-size: 13px; font-weight: 300; line-height: 1.85; color: var(--bcs-text, #3B3838); }
+  .bcs-cdesc .bcs-cdesc__body > :first-child { margin-top: 0; }
+  .bcs-cdesc .bcs-cdesc__body p { margin: 0 0 1em; font-size: inherit; line-height: inherit; }
+  .bcs-cdesc .bcs-cdesc__body h2, .bcs-cdesc .bcs-cdesc__body h3, .bcs-cdesc .bcs-cdesc__body h4 {
+    margin: 1.6em 0 .6em; font-family: var(--bcs-font-heading); font-weight: 300; line-height: 1.25; color: inherit;
+  }
+  .bcs-cdesc .bcs-cdesc__body h2 { font-size: 26px; }
+  .bcs-cdesc .bcs-cdesc__body h3 { font-size: 22px; }
+  .bcs-cdesc .bcs-cdesc__body h4 { font-size: 18px; }
+  .bcs-cdesc .bcs-cdesc__body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .bcs-cdesc .bcs-cdesc__body ul, .bcs-cdesc .bcs-cdesc__body ol { margin: 0 0 1em; padding-left: 1.2em; }
+  .bcs-cdesc .bcs-cdesc__body img { max-width: 100%; height: auto; }
+  /* Collapsed: cut to --clamp with a soft fade; the button shows only when the text is longer than that (JS). */
+  .bcs-cdesc .is-collapsible.is-clamped .bcs-cdesc__body {
+    max-height: var(--clamp, 220px); overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+  .bcs-cdesc .bcs-cdesc__toggle { margin-top: 18px; padding: 0; border: 0; background: none; }
+  @media (max-width: 767px) {
+    .bcs-cdesc .bcs-cdesc__body { font-size: 12px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    if (customElements.get('bcs-collection-description')) return;
+    class BcsCollectionDescription extends HTMLElement {
+      connectedCallback() {
+        if (!this.classList.contains('is-collapsible')) return;
+        this.body = this.querySelector('.bcs-cdesc__body');
+        this.btn = this.querySelector('.bcs-cdesc__toggle');
+        if (!this.body || !this.btn) return;
+        var limit = parseFloat(getComputedStyle(this.closest('.bcs-cdesc')).getPropertyValue('--clamp')) || 220;
+        /* Only collapse when the text is clearly longer than the limit. */
+        if (this.body.scrollHeight <= limit + 60) return;
+        this.classList.add('is-clamped');
+        this.btn.hidden = false;
+        this.onToggle = this.onToggle.bind(this);
+        this.btn.addEventListener('click', this.onToggle);
+      }
+      disconnectedCallback() { if (this.btn && this.onToggle) this.btn.removeEventListener('click', this.onToggle); }
+      onToggle() {
+        var open = this.btn.getAttribute('aria-expanded') !== 'true';
+        this.classList.toggle('is-clamped', !open);
+        this.btn.setAttribute('aria-expanded', String(open));
+        this.btn.textContent = open ? this.btn.dataset.less : this.btn.dataset.more;
+      }
+    }
+    customElements.define('bcs-collection-description', BcsCollectionDescription);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BCS Collection text",
+  "tag": "div",
+  "class": "bcs-cdesc-section",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the collection's description (Products > Collections) under the products. Nothing is shown when a collection has none." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Thoughtfully made. Forever treasured." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "About [title]", "info": "[title] = the collection's title. Clear to hide." },
+    { "type": "range", "id": "collapsed_height", "label": "Show this much before \"Read more\"", "min": 0, "max": 600, "step": 20, "unit": "px", "default": 220, "info": "0 = always show it all." },
+    { "type": "text", "id": "more_label", "label": "Read more label", "default": "Read more" },
+    { "type": "text", "id": "less_label", "label": "Read less label", "default": "Read less" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 70 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 80 },
+    { "type": "color", "id": "color_bg", "label": "Background", "info": "Empty = page background." }
+  ],
+  "presets": [{ "name": "BCS Collection text" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{%- comment -%}
+  Category pills for sections/bcs-collection-main.liquid (plain links to real collection URLs, current one
+  highlighted with aria-current, product counts). Source, in order: a Shopify menu chosen in the section,
+  else the section's "Category tab" blocks, else "All" + the current collection.
+  Params: s (section.settings), tab_blocks (the section's "tab" blocks), all_url
+{%- endcomment -%}
+<nav class="bcs-coll__tabs" aria-label="Shop categories">
+  <div class="bcs-coll__wrap bcs-coll__tabs-row">
+    {%- if s.tabs_menu != blank and s.tabs_menu.links.size > 0 -%}
+      {%- for link in s.tabs_menu.links -%}
+        {%- liquid
+          assign is_on = false
+          assign cnt = nil
+          if link.url == all_url or link.type == 'catalog_link'
+            if collection.handle == 'all'
+              assign is_on = true
+            endif
+            assign cnt = collections.all.all_products_count
+          elsif link.type == 'collection_link'
+            if link.object.id == collection.id
+              assign is_on = true
+            endif
+            assign cnt = link.object.all_products_count
+          elsif link.current
+            assign is_on = true
+          endif
+        -%}
+        <a class="bcs-btn{% unless is_on %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ link.url }}"{% if is_on %} aria-current="page"{% endif %}>
+          {{- link.title | escape -}}
+          {%- if s.show_tab_counts and cnt != nil -%}<small>{{ cnt }}</small>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    {%- elsif tab_blocks.size > 0 -%}
+      {%- comment -%} Tabs from "Category tab" blocks (collection or link). {%- endcomment -%}
+      {%- assign current_found = false -%}
+      {%- for block in tab_blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign is_on = false
+          assign cnt = nil
+          assign t_url = b.url
+          assign t_label = b.label
+          if b.collection != blank
+            assign t_url = b.collection.url
+            assign cnt = b.collection.all_products_count
+            if t_label == blank
+              assign t_label = b.collection.title
+            endif
+            if b.collection.id == collection.id
+              assign is_on = true
+            endif
+          elsif b.url != blank and b.url == request.path
+            assign is_on = true
+          endif
+          if is_on
+            assign current_found = true
+          endif
+        -%}
+        {%- if t_url != blank -%}
+          <a class="bcs-btn{% unless is_on %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ t_url }}"{% if is_on %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>
+            {{- t_label | escape -}}
+            {%- if s.show_tab_counts and cnt != nil -%}<small>{{ cnt }}</small>{%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if s.tab_current and current_found == false and collection != blank -%}
+        <a class="bcs-btn bcs-coll__tab" href="{{ collection.url }}" aria-current="page">{{ collection.title | escape }}{%- if s.show_tab_counts -%}<small>{{ collection.all_products_count }}</small>{%- endif -%}</a>
+      {%- endif -%}
+    {%- else -%}
+      {%- comment -%} No menu and no tab blocks: "All" + this collection. {%- endcomment -%}
+      <a class="bcs-btn{% unless collection.handle == 'all' %} bcs-btn--secondary{% endunless %} bcs-coll__tab" href="{{ all_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
+        All{%- if s.show_tab_counts -%}<small>{{ collections.all.all_products_count }}</small>{%- endif -%}
+      </a>
+      {%- unless collection.handle == 'all' -%}
+        <a class="bcs-btn bcs-coll__tab" href="{{ collection.url }}" aria-current="page">{{ collection.title | escape }}{%- if s.show_tab_counts -%}<small>{{ collection.all_products_count }}</small>{%- endif -%}</a>
+      {%- endunless -%}
+    {%- endif -%}
+  </div>
+</nav>

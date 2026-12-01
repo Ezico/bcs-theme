@@ -20,8 +20,15 @@
     assign title = s.all_title | default: 'All Nursery'
   endif
 
+  comment
+    Banner line (R16): the collection's short "Banner text" metafield (custom.banner_text) if it has one,
+    else the default line below. The long SEO description now sits under the grid (bcs-collection-description),
+    unless "Use the collection's description" is switched on here.
+  endcomment
   assign desc = ''
-  if collection.description != blank and s.show_collection_description
+  if collection.metafields.custom.banner_text != blank
+    assign desc = collection.metafields.custom.banner_text.value | default: collection.metafields.custom.banner_text
+  elsif collection.description != blank and s.show_collection_description
     assign desc = collection.description | strip_html | strip
     if s.description_words > 0
       assign desc = desc | truncatewords: s.description_words
@@ -119,13 +126,13 @@
   "tag": "div",
   "class": "bcs-chead-section",
   "settings": [
-    { "type": "paragraph", "content": "Heading = the collection's title. Description = the collection's description (Products > Collections), or the text below when it has none." },
+    { "type": "paragraph", "content": "Heading = the collection's title. Line under it = the collection's \"Banner text\" metafield (custom.banner_text, single-line text) if set, else the default line below. The long description is shown under the products (\"BCS Collection text\" section)." },
     { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Thoughtfully made. Forever treasured." },
     { "type": "text", "id": "all_title", "label": "Heading on \"All products\" (/collections/all)", "default": "All Nursery" },
     { "type": "text", "id": "all_description", "label": "Description on \"All products\"", "default": "A little world of timeless furniture, soft layers and beautiful beginnings." },
-    { "type": "checkbox", "id": "show_collection_description", "label": "Use the collection's description", "default": true },
+    { "type": "checkbox", "id": "show_collection_description", "label": "Use the collection's description in the banner", "default": false, "info": "Off = the description is shown under the products instead (SEO text lower on the page)." },
     { "type": "range", "id": "description_words", "label": "Shorten description to (words)", "min": 0, "max": 60, "step": 2, "default": 24, "info": "0 = show it all." },
-    { "type": "text", "id": "fallback_description", "label": "Description when a collection has none", "default": "A little world of timeless furniture, soft layers and beautiful beginnings." },
+    { "type": "text", "id": "fallback_description", "label": "Default line (collections without banner text)", "default": "A little world of timeless furniture, soft layers and beautiful beginnings." },
     { "type": "header", "content": "Breadcrumb" },
     { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
     { "type": "text", "id": "home_label", "label": "Home label", "default": "Home" },
