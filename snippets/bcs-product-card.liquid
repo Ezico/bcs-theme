@@ -3,7 +3,8 @@
   Params:
     product            the product (blank = placeholder card)
     sizes              image sizes attribute
-    show_second_image  bool, fade to the 2nd image on hover
+    show_second_image  ignored: the 2nd-image swap and the zoom were removed on purpose (client, Round 3 R4).
+                       Cards always show the product's 1st media image (R20); hover is a soft shadow only.
     show_price         bool (default false; the prototype shows no price on home cards)
     show_wishlist      bool (default true)  heart button, saved in localStorage until the real wishlist exists
     show_quick_add     bool (default true)  "Add to bag" pill on hover, "+" button on touch screens
@@ -25,9 +26,6 @@
     <a class="bcs-card__link" href="{{ product.url | default: '#' }}" tabindex="-1" aria-hidden="true">
       {%- if product.featured_image != blank -%}
         {% render 'bcs-image', image: product.featured_image, sizes: sizes, widths: img_widths, loading: loading, class: 'bcs-card__img' %}
-        {%- if show_second_image and product.images[1] != blank -%}
-          {% render 'bcs-image', image: product.images[1], sizes: sizes, widths: img_widths, class: 'bcs-card__img bcs-card__img--alt' %}
-        {%- endif -%}
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'bcs-card__img bcs-card__placeholder' }}
       {%- endif -%}
@@ -80,17 +78,13 @@
   .bcs-card { position: relative; min-width: 0; }
   .bcs-card .bcs-card__media {
     position: relative; aspect-ratio: 4 / 5; overflow: hidden;
-    border-radius: 10px; background: #F7F5F2;
+    border-radius: 10px; background: #F7F5F2; transition: box-shadow .3s;
   }
+  /* R4: no 2nd-image fade, no zoom (client, on purpose unlike the prototype). Hover = a soft shadow. */
+  @media (hover: hover) { .bcs-card:hover .bcs-card__media { box-shadow: 0 8px 24px rgba(59, 56, 56, .08); } }
   .bcs-card .bcs-card__link { position: absolute; inset: 0; display: block; }
-  .bcs-card .bcs-card__img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    transition: opacity .7s, transform .7s;
-  }
+  .bcs-card .bcs-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .bcs-card .bcs-card__placeholder { background: #E7E2DB; }
-  .bcs-card .bcs-card__img--alt { opacity: 0; }
-  .bcs-card:hover .bcs-card__img { transform: scale(1.03); }
-  .bcs-card:hover .bcs-card__img--alt, .bcs-card:focus-within .bcs-card__img--alt { opacity: 1; }
 
   .bcs-card .bcs-card__tag {
     position: absolute; top: 14px; left: 10px; z-index: 1; padding: 2px 9px;
@@ -113,7 +107,6 @@
     .bcs-card .bcs-card__add-touch { display: inline-flex; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .bcs-card:hover .bcs-card__img { transform: none; }
     .bcs-card .bcs-card__add { transform: translate(-50%, 0); }
   }
 
