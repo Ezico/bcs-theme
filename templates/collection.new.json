@@ -10,27 +10,81 @@
 {
   "sections": {
     "banner": {
-      "type": "main-collection-banner-new",
+      "type": "bcs-collection-header",
       "settings": {}
     },
-    "product-grid": {
-      "type": "main-collection-product-grid-new",
-      "settings": {
-        "products_per_page": 16,
-        "columns_desktop": 3,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "enable_quick_add": false,
-        "enable_filtering": true,
-        "filter_type": "vertical",
-        "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
+    "main": {
+      "type": "bcs-collection-main",
+      "settings": {},
+      "blocks": {
+        "tab_all": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "collection": "all"
+          }
+        },
+        "tab_cots": {
+          "type": "tab",
+          "settings": {
+            "label": "Cots & Cot Beds",
+            "collection": "luxury-baby-cots"
+          }
+        },
+        "tab_cribs": {
+          "type": "tab",
+          "settings": {
+            "label": "Cribs",
+            "collection": "baby-cribs-and-bassinets"
+          }
+        },
+        "tab_moses": {
+          "type": "tab",
+          "settings": {
+            "label": "Moses Baskets",
+            "collection": "luxury-moses-baskets"
+          }
+        },
+        "tab_furniture": {
+          "type": "tab",
+          "settings": {
+            "label": "Nursery Furniture",
+            "collection": "all-furniture"
+          }
+        },
+        "tab_bedding": {
+          "type": "tab",
+          "settings": {
+            "label": "Bedding & Canopies",
+            "collection": "baby-bedding-by-collection"
+          }
+        },
+        "tab_blankets": {
+          "type": "tab",
+          "settings": {
+            "label": "Blankets",
+            "collection": "luxury-baby-blankets"
+          }
+        },
+        "promo": {
+          "type": "promo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "tab_all",
+        "tab_cots",
+        "tab_cribs",
+        "tab_moses",
+        "tab_furniture",
+        "tab_bedding",
+        "tab_blankets",
+        "promo"
+      ]
+    },
+    "description": {
+      "type": "bcs-collection-description",
+      "settings": {}
     },
     "collection-panel": {
       "type": "collection-panel",
@@ -51,7 +105,8 @@
   },
   "order": [
     "banner",
-    "product-grid",
+    "main",
+    "description",
     "collection-panel",
     "note-from-toks",
     "design-prompt",
