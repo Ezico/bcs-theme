@@ -233,7 +233,9 @@
     padding-inline: var(--bcs-gutter, clamp(20px, 4.2vw, 64px));
     font-size: 9px; font-weight: 300; letter-spacing: .1em; line-height: 1.5;
   }
-  .bcs-hero__tagline { margin: 0; }
+  /* The caption is a <p>: Dawn sets p { font-size: 14px } under 950px, which made it wrap to 4-5 lines on
+     mobile (R13). It takes the bar's own type instead. */
+  bcs-hero.bcs-hero .bcs-hero__tagline { margin: 0; font: inherit; letter-spacing: inherit; }
   .bcs-hero__controls { display: flex; align-items: center; gap: 8px; }
   .bcs-hero__dots { display: flex; align-items: center; gap: 8px; }
   .bcs-hero__dot, .bcs-hero__pause {
@@ -265,7 +267,10 @@
     .bcs-hero__lbl-d { display: none; }
     .bcs-hero__lbl-m { display: inline; }
     bcs-hero.bcs-hero > .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
-    .bcs-hero__tagline { max-width: 155px; }
+    bcs-hero.bcs-hero .bcs-hero__tagline { max-width: 170px; }
+    /* "Discover below" on mobile (setting "Show the scroll link on mobile"): its own line above the caption,
+       on the left, so it never sits on the dots or under the chat bubble (bottom right). */
+    bcs-hero.bcs-hero .bcs-hero__scroll:not(.bcs-hero__scroll--desktop) { position: absolute; left: 24px; bottom: calc(100% + 4px); }
     .bcs-hero__controls, .bcs-hero__dots { gap: 4px; }
     .bcs-hero__scroll--desktop { display: none; }
     /* "Stack buttons on mobile" (Interior Design prototype): full-width pills, 44px tall (above), max 360px. */
