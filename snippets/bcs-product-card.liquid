@@ -14,6 +14,11 @@
     style              'shop' = collection-page card (15px corners, 22px serif price); blank = homepage card
     loading            'eager' for the first row on a page (default lazy)
     widths             image widths for srcset (default '300,500,700,900')
+    enquire_label      text for made-to-order products (default "Enquire")
+  Product types (same rules as the old cards in snippets/card-product.liquid):
+    - product template "enquire" (product.enquire.json): no price, "Enquire" pill to the product page, no sold-out tag
+    - options (several variants, or options from the BCPO app metafield): "Choose options" + "From £x"
+    - simple: "Add to bag" (+ on touch screens)
   "Add to bag" is a normal form posting to /cart/add, so the cart drawer's updateCart() picks it up.
 {%- endcomment -%}
 {%- liquid
@@ -21,6 +26,15 @@
   assign options_text = options_label | default: 'Choose options'
   assign title = product.title | default: 'Product name'
   assign img_widths = widths | default: '300,500,700,900'
+  assign enquire_text = enquire_label | default: 'Enquire'
+  assign is_enquire = false
+  if product.template_suffix == 'enquire'
+    assign is_enquire = true
+  endif
+  assign has_options = false
+  if product.has_only_default_variant == false or product.metafields.bcpo.bcpo_data != blank
+    assign has_options = true
+  endif
 -%}
 <div class="bcs-card{% if style == 'shop' %} bcs-card--shop{% endif %}">
   <div class="bcs-card__media">
@@ -33,7 +47,7 @@
     </a>
 
     {%- if product != blank -%}
-      {%- unless product.available -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
+      {%- unless product.available or is_enquire -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
 
       {%- if show_wishlist != false -%}
         <button type="button" class="bcs-icon-btn bcs-icon-btn--light bcs-card__wish" data-bcs-wish="{{ product.handle }}" data-bcs-wish-title="{{ title | escape }}" aria-pressed="false" aria-label="Save {{ title | escape }} to wishlist">
@@ -41,8 +55,11 @@
         </button>
       {%- endif -%}
 
-      {%- if show_quick_add != false and product.available -%}
-        {%- if product.has_only_default_variant -%}
+      {%- if show_quick_add != false and is_enquire -%}
+        <a class="bcs-btn bcs-btn--dark bcs-card__add" href="{{ product.url }}" aria-label="{{ enquire_text | escape }}: {{ title | escape }}"><span>{{ enquire_text | escape }}</span></a>
+        <a class="bcs-btn bcs-btn--dark bcs-card__add-touch bcs-card__add-touch--options" href="{{ product.url }}" aria-label="{{ enquire_text | escape }}: {{ title | escape }}">{{ enquire_text | escape }}</a>
+      {%- elsif show_quick_add != false and product.available -%}
+        {%- if has_options == false -%}
           <form class="bcs-card__add-form" method="post" action="{{ routes.cart_add_url }}">
             <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
             <input type="hidden" name="quantity" value="1">
@@ -61,12 +78,12 @@
 
   <div class="bcs-card__info">
     <a class="bcs-card__name" href="{{ product.url | default: '#' }}"><span>{{ title | escape }}</span></a>
-    {%- if show_price -%}
+    {%- if show_price and is_enquire == false -%}
       <p class="bcs-card__price">
         {%- if product == blank -%}£0.00
         {%- else -%}
           {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}
-          {%- if product.price_varies or product.has_only_default_variant == false %}From {% endif %}{{ product.price | money -}}
+          {%- if product.price_varies or has_options %}From {% endif %}{{ product.price | money -}}
         {%- endif -%}
       </p>
     {%- endif -%}
