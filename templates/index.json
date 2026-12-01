@@ -187,7 +187,7 @@
         "show_bar": true,
         "color_bar": "#c0b6a8",
         "hover_image": true,
-        "show_price": false,
+        "show_price": true,
         "show_wishlist": true,
         "show_quick_add": true,
         "add_label": "Add to bag",

@@ -5,11 +5,12 @@
     sizes              image sizes attribute
     show_second_image  ignored: the 2nd-image swap and the zoom were removed on purpose (client, Round 3 R4).
                        Cards always show the product's 1st media image (R20); hover is a soft shadow only.
-    show_price         bool (default false; the prototype shows no price on home cards)
+    show_price         bool (default false). "From £x" when the price varies or the product has options (R3).
     show_wishlist      bool (default true)  heart button, saved in localStorage until the real wishlist exists
     show_quick_add     bool (default true)  "Add to bag" pill on hover, "+" button on touch screens
     add_label          text for the pill (default "Add to bag")
-    options_label      text when the product has options (default "Choose options"); links to the product page
+    options_label      text when the product has options (default "Choose options"); links to the product page.
+                       Touch screens: simple products get the "+" circle, products with options a "Choose options" pill.
     style              'shop' = collection-page card (15px corners, 22px serif price); blank = homepage card
     loading            'eager' for the first row on a page (default lazy)
     widths             image widths for srcset (default '300,500,700,900')
@@ -51,10 +52,8 @@
             </button>
           </form>
         {%- else -%}
-          <a class="bcs-btn bcs-btn--dark bcs-card__add" href="{{ product.url }}"><span>{{ options_text | escape }}</span></a>
-          <a class="bcs-icon-btn bcs-icon-btn--dark bcs-card__add-touch" href="{{ product.url }}" aria-label="{{ options_text | escape }}: {{ title | escape }}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
-          </a>
+          <a class="bcs-btn bcs-btn--dark bcs-card__add" href="{{ product.url }}" aria-label="{{ options_text | escape }}: {{ title | escape }}"><span>{{ options_text | escape }}</span></a>
+          <a class="bcs-btn bcs-btn--dark bcs-card__add-touch bcs-card__add-touch--options" href="{{ product.url }}" aria-label="{{ options_text | escape }}: {{ title | escape }}">{{ options_text | escape }}</a>
         {%- endif -%}
       {%- endif -%}
     {%- endif -%}
@@ -67,7 +66,7 @@
         {%- if product == blank -%}£0.00
         {%- else -%}
           {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}
-          {%- if product.price_varies %}From {% endif %}{{ product.price | money -}}
+          {%- if product.price_varies or product.has_only_default_variant == false %}From {% endif %}{{ product.price | money -}}
         {%- endif -%}
       </p>
     {%- endif -%}
@@ -102,6 +101,8 @@
   }
   .bcs-card:hover .bcs-card__add, .bcs-card:focus-within .bcs-card__add { opacity: 1; transform: translate(-50%, 0); }
   .bcs-card .bcs-card__add-touch { display: none; position: absolute; bottom: 10px; right: 10px; z-index: 1; }
+  /* Products with options on touch screens: a small text pill, so it reads differently from "+" (add to bag). */
+  .bcs-card .bcs-card__add-touch--options { height: 40px; padding: 0 14px; font-size: 11px; max-width: calc(100% - 20px); }
   @media (hover: none), (pointer: coarse) {
     .bcs-card .bcs-card__add { display: none; }
     .bcs-card .bcs-card__add-touch { display: inline-flex; }
@@ -119,20 +120,20 @@
   }
   .bcs-card .bcs-card__name > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .bcs-card .bcs-card__name:focus-visible { outline: 2px solid var(--bcs-slate, #666); outline-offset: 3px; }
-  .bcs-card .bcs-card__price { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--bcs-text, #3B3838); }
+  /* Price as the prototype's shop card ("From £5,880.00"): Cormorant 22px / 300 / .05em (21px mobile). */
+  .bcs-card .bcs-card__price {
+    margin: 5px 0 0; color: var(--bcs-text, #3B3838);
+    font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif); font-size: 22px; font-weight: 300; line-height: 1.5; letter-spacing: .05em;
+  }
   .bcs-card .bcs-card__price s { opacity: .55; margin-right: 6px; }
   @media (max-width: 767px) {
     .bcs-card .bcs-card__info { padding-top: 13px; }
     .bcs-card .bcs-card__name { font-size: 9px; letter-spacing: .15em; min-height: 40px; }
+    .bcs-card .bcs-card__price { font-size: 21px; }
   }
 
-  /* Collection-page card (prototype /shop .product-card): 15px corners, Cormorant price 22px (21px mobile). */
+  /* Collection-page card (prototype /shop .product-card): 15px corners. */
   .bcs-card.bcs-card--shop .bcs-card__media { border-radius: 15px; }
-  .bcs-card.bcs-card--shop .bcs-card__price {
-    margin-top: 5px; font-family: var(--bcs-font-heading, "Cormorant Garamond", Georgia, serif);
-    font-size: 22px; font-weight: 300; line-height: 1.5; letter-spacing: .05em;
-  }
-  @media (max-width: 767px) { .bcs-card.bcs-card--shop .bcs-card__price { font-size: 21px; } }
 {% endstylesheet %}
 
 {% javascript %}
