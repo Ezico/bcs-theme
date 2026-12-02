@@ -97,7 +97,7 @@
             aria-expanded="false"
             aria-controls="bcs-mega-{{ block.id }}">
             <span class="bcs-nav__label">{{ block.settings.label | escape }}</span>
-            <span class="bcs-nav__plus" aria-hidden="true"></span>
+            <span class="bcs-nav__plus" aria-hidden="true">+</span>
           </button>
         </div>
       {%- endcapture -%}
@@ -393,20 +393,16 @@
     .bcs-nav__link--mega { min-height: 40px; }
     .bcs-nav__link.is-upper { text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
     @media (hover: hover) { .bcs-nav a.bcs-nav__link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; } }
-    .bcs-nav__link.is-underlined .bcs-nav__label { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    /* Prototype "Shop +": label and "+" are plain text in the same type, each underlined 1px, 6px below. */
+    .bcs-nav__link--mega .bcs-nav__label, .bcs-nav__link--mega .bcs-nav__plus { line-height: 17px; }
+    .bcs-nav__link.is-underlined .bcs-nav__label, .bcs-nav__link.is-underlined .bcs-nav__plus {
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+    }
     .bcs-nav__link:hover { opacity: .7; }
-    .bcs-nav__plus {
-      position: relative; width: 11px; height: 11px;
-      border-bottom: 1px solid currentColor; /* underline under the plus, as in the design */
-      padding-bottom: 6px; box-sizing: content-box;
-    }
-    .bcs-nav__plus::before, .bcs-nav__plus::after {
-      content: ""; position: absolute; left: 50%; top: 5px; background: currentColor; transform: translate(-50%, -50%);
-      transition: transform .3s ease;
-    }
-    .bcs-nav__plus::before { width: 9px; height: 1px; }
-    .bcs-nav__plus::after { width: 1px; height: 9px; }
-    .bcs-nav__link[aria-expanded="true"] .bcs-nav__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+    /* The "+" is a text character, as in the prototype (same font, size and weight as the label, no rotation). */
+    /* Width 1.04em = the prototype's "+" box (10.4px at 10px): our fallback font (Nunito) draws a narrower "+"
+       than the prototype's (Nunito Sans), so the glyph is centred in the same box and the underline matches. */
+    .bcs-nav__plus { font: inherit; letter-spacing: inherit; display: inline-block; width: 1.04em; text-align: center; }
   }
 
   /* ---------- Mega menu ---------- */
