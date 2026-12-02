@@ -64,7 +64,7 @@
 {%- if slide_count > 0 -%}
   <bcs-hero
     id="bcs-hero-{{ section.id }}"
-    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}{% if section.settings.stack_buttons_mobile %} is-stacked{% endif %}{% unless section.settings.text_mobile %} hide-text-mobile{% endunless %}"
+    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}{% if section.settings.stack_buttons_mobile %} is-stacked{% endif %}{% unless section.settings.text_mobile %} hide-text-mobile{% endunless %}{% if section.settings.scrim_style == 'top' %} is-top-scrim{% endif %}"
     role="region"
     aria-roledescription="carousel"
     aria-label="{{ section.settings.aria_label | escape }}"
@@ -229,7 +229,8 @@
     text-align: center;
   }
   bcs-hero.bcs-hero .bcs-hero__eyebrow { margin: 0 0 12px; color: inherit; }
-  bcs-hero.bcs-hero .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; }
+  /* Prototype hero h1: 3.4vw with a 36px floor (48.96px at 1440, 36px at 768-1058). */
+  bcs-hero.bcs-hero .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; font-size: clamp(36px, 3.4vw, 56px); }
   /* R5: prototype hero text 13px / 300, line-height 24.05px (1.85). */
   bcs-hero.bcs-hero .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 13px; line-height: 1.85; font-weight: 300; }
   .bcs-hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -270,8 +271,11 @@
   .bcs-hero__dot:focus-visible, .bcs-hero__pause:focus-visible, .bcs-hero__scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
   @media screen and (max-width: 749px) {
-    bcs-hero.bcs-hero .bcs-hero__eyebrow { margin-bottom: 10px; }
-    bcs-hero.bcs-hero .bcs-hero__heading { max-width: 11em; }
+    /* Prototype on phones: eyebrow 8px / .18em, h1 8vw between 30 and 36px (31.2px at 390). */
+    bcs-hero.bcs-hero .bcs-hero__eyebrow { margin-bottom: 10px; font-size: 8px; letter-spacing: .18em; }
+    /* Interior Design prototype (the "top" overlay hero) keeps a 10px eyebrow on phones (.18em = 1.8px). */
+    bcs-hero.bcs-hero.is-top-scrim .bcs-hero__eyebrow { font-size: 10px; }
+    bcs-hero.bcs-hero .bcs-hero__heading { max-width: 11em; font-size: clamp(30px, 8vw, 36px); }
     /* The prototype hides the hero text on mobile (setting "Show the text on mobile"). */
     bcs-hero.bcs-hero.hide-text-mobile .bcs-hero__text { display: none; }
     bcs-hero.bcs-hero .bcs-hero__media::before {

@@ -53,7 +53,8 @@
     .bcs-banner { grid-template-columns: 1fr; min-height: 0; }
     .bcs-banner__media { order: 0 !important; min-height: 0; aspect-ratio: var(--ratio-m, 375 / 422); }
     .bcs-banner__panel { padding: 48px 28px; }
-    .bcs-banner__eyebrow { margin-bottom: 20px; font-size: 9px; }
+    /* Two classes: the global .bcs-eyebrow (10px) loads after section CSS and would win. Prototype: 9px / .22em. */
+    .bcs-banner .bcs-banner__eyebrow { margin-bottom: 20px; font-size: 9px; }
     .bcs-banner__heading { font-size: 39px; line-height: 1.12; }
   }
 {% endstylesheet %}
