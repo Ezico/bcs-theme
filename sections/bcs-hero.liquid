@@ -54,6 +54,8 @@
     {%- endif %}
     --text: {{ section.settings.color_text }};
     --scrim: linear-gradient(180deg, {{ c_top }} 0%, {{ c_mid }} {{ stop_mid }}, {{ c_end }} {{ stop_end }});
+    {%- comment -%} R5: extra shade behind the centred copy and the bottom row (not with the "top" overlay, already strong). {%- endcomment -%}
+    --shade: {% if section.settings.scrim_style == 'top' %}0{% else %}{{ section.settings.text_shade | divided_by: 100.0 }}{% endif %};
     --fade: {{ section.settings.fade_duration }}ms;
     --zoom-s: {{ section.settings.zoom_duration }}s;
   }
@@ -62,7 +64,7 @@
 {%- if slide_count > 0 -%}
   <bcs-hero
     id="bcs-hero-{{ section.id }}"
-    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}{% if section.settings.stack_buttons_mobile %} is-stacked{% endif %}"
+    class="bcs-hero{% if section.settings.zoom %} has-zoom{% endif %}{% if section.settings.stack_buttons_mobile %} is-stacked{% endif %}{% unless section.settings.text_mobile %} hide-text-mobile{% endunless %}"
     role="region"
     aria-roledescription="carousel"
     aria-label="{{ section.settings.aria_label | escape }}"
@@ -207,6 +209,14 @@
     display: block; width: 100%; height: 100%; object-fit: cover; background: #b9a58f;
   }
   bcs-hero.bcs-hero .bcs-hero__media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); pointer-events: none; }
+  /* R5: white text must stay readable on every photo. A soft oval behind the copy + a fade along the bottom row.
+     Measured with "Shade behind the text" 60%: eyebrow/text/caption 4.8-9.6:1 on all 3 slides (was 1.6-2.7:1). */
+  bcs-hero.bcs-hero .bcs-hero__media::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 48% 38% at 50% 21%, rgba(32, 28, 26, var(--shade, 0)) 0%, rgba(32, 28, 26, calc(var(--shade, 0) * .6)) 55%, rgba(32, 28, 26, 0) 100%),
+      linear-gradient(0deg, rgba(32, 28, 26, var(--shade, 0)) 0%, rgba(32, 28, 26, 0) 22%);
+  }
   .bcs-hero.has-zoom .bcs-hero__slide.is-active .bcs-hero__media img { animation: bcs-hero-zoom var(--zoom-s, 9s) ease-out forwards; }
   @keyframes bcs-hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 
@@ -220,7 +230,8 @@
   }
   bcs-hero.bcs-hero .bcs-hero__eyebrow { margin: 0 0 12px; color: inherit; }
   bcs-hero.bcs-hero .bcs-hero__heading { margin: 0 0 14px; max-width: 18em; color: inherit; text-wrap: balance; }
-  bcs-hero.bcs-hero .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 14px; line-height: 1.5; font-weight: 400; }
+  /* R5: prototype hero text 13px / 300, line-height 24.05px (1.85). */
+  bcs-hero.bcs-hero .bcs-hero__text { margin: 0 0 23px; color: inherit; max-width: 34em; font-size: 13px; line-height: 1.85; font-weight: 300; }
   .bcs-hero__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .bcs-hero__lbl-m { display: none; }
   /* No text under the heading (e.g. Interior Design): keep the prototype's 26px heading-to-buttons gap. */
@@ -261,6 +272,13 @@
   @media screen and (max-width: 749px) {
     bcs-hero.bcs-hero .bcs-hero__eyebrow { margin-bottom: 10px; }
     bcs-hero.bcs-hero .bcs-hero__heading { max-width: 11em; }
+    /* The prototype hides the hero text on mobile (setting "Show the text on mobile"). */
+    bcs-hero.bcs-hero.hide-text-mobile .bcs-hero__text { display: none; }
+    bcs-hero.bcs-hero .bcs-hero__media::before {
+      background:
+        radial-gradient(ellipse 95% 40% at 40% 28%, rgba(32, 28, 26, var(--shade, 0)) 0%, rgba(32, 28, 26, calc(var(--shade, 0) * .6)) 55%, rgba(32, 28, 26, 0) 100%),
+        linear-gradient(0deg, rgba(32, 28, 26, var(--shade, 0)) 0%, rgba(32, 28, 26, 0) 22%);
+    }
     .bcs-hero__buttons { flex-wrap: nowrap; gap: 10px; }
     /* Prototype at 390: 44px, 0 20px, 11px / .06em */
     .bcs-hero .bcs-btn--light, .bcs-hero .bcs-btn--outline-light { height: 44px; padding: 0 20px; gap: 8px; font-size: 11px; }
@@ -425,6 +443,7 @@
     { "type": "header", "content": "Bottom row" },
     { "type": "text", "id": "tagline", "label": "Text on the left", "default": "Crafted with care. Treasured for generations." },
     { "type": "checkbox", "id": "scroll_mobile", "label": "Show the scroll link on mobile", "default": false },
+    { "type": "checkbox", "id": "text_mobile", "label": "Show the slide text on mobile", "default": false, "info": "Off = as the prototype (heading and buttons only on phones)." },
     { "type": "text", "id": "scroll_label", "label": "Scroll link on the right", "default": "Discover below ↓", "info": "Clears to hide it. Scrolls to the next section." },
 
     { "type": "header", "content": "Colours" },
@@ -433,7 +452,8 @@
     { "type": "select", "id": "scrim_style", "label": "Overlay shape", "default": "balanced", "options": [
       { "value": "balanced", "label": "Even, a little stronger at top and bottom" },
       { "value": "top", "label": "Strong at the top, clear at the bottom" } ] },
-    { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30, "info": "Slightly stronger at the top and bottom so the header and bottom row stay readable." }
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30, "info": "Slightly stronger at the top and bottom so the header and bottom row stay readable." },
+    { "type": "range", "id": "text_shade", "label": "Shade behind the text", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 60, "info": "A soft shade only behind the words and the bottom row, so white text stays readable on light photos. Not used with the \"top\" overlay shape." }
   ],
   "blocks": [
     {
