@@ -84,7 +84,8 @@
     },
     "description": {
       "type": "bcs-collection-description",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     }
   },
   "order": [

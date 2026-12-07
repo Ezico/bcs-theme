@@ -84,23 +84,28 @@
     },
     "description": {
       "type": "bcs-collection-description",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "collection-panel": {
       "type": "collection-panel",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "note-from-toks": {
       "type": "note-from-toks",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "design-prompt": {
       "type": "design-prompt",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "faq-section": {
       "type": "faq-section",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     }
   },
   "order": [
