@@ -12,7 +12,7 @@
         {{ section.settings.description }}
       </div>
       {% if section.settings.button_text != blank and section.settings.button_link != blank %}
-        <a href="{{ section.settings.button_link }}" class="signature-cta__button">
+        <a href="{{ section.settings.button_link }}" class="signature-cta__button bcs-btn bcs-btn--wrap">
           {{ section.settings.button_text }}
         </a>
       {% endif %}
@@ -49,22 +49,8 @@
     .signature-cta__description p {
       margin: 0;
     }
-    .signature-cta__button {
-      display: inline-block;
-      background: {{ section.settings.button_bg }};
-      color: {{ section.settings.button_text_color }};
-      padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
-      font-size: {{ section.settings.button_size }}px;
-      font-weight: {{ section.settings.button_weight }};
-      text-decoration: none;
-      border-radius: {{ section.settings.button_border_radius }}px;
-      transition: opacity 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .signature-cta__button:hover {
-      opacity: 0.85;
-    }
+    /* Round 4 sweep: the button is the primary pill (.bcs-btn); its old colour / size settings are no longer applied. */
+    @media (max-width: 749px) { .signature-cta .signature-cta__button.bcs-btn--wrap { padding-inline: 16px; } }
 
     @media (max-width: 768px) {
       .signature-cta__heading {
@@ -72,10 +58,6 @@
       }
       .signature-cta__description {
         font-size: {{ section.settings.description_size_mobile }}px;
-      }
-      .signature-cta__button {
-        padding: {{ section.settings.button_padding_vertical_mobile }}px {{ section.settings.button_padding_horizontal_mobile }}px;
-        font-size: {{ section.settings.button_size_mobile }}px;
       }
     }
   </style>
@@ -208,13 +190,13 @@
     {
       "type": "color",
       "id": "button_bg",
-      "label": "Button background color",
+      "label": "Button background color (not used: brand pill)",
       "default": "#1a1a1a"
     },
     {
       "type": "color",
       "id": "button_text_color",
-      "label": "Button text color",
+      "label": "Button text color (not used: brand pill)",
       "default": "#ffffff"
     },
     {
@@ -253,7 +235,7 @@
     {
       "type": "range",
       "id": "button_size",
-      "label": "Button font size (px)",
+      "label": "Button font size (px) (not used: brand pill)",
       "min": 12,
       "max": 20,
       "step": 1,
@@ -263,7 +245,7 @@
     {
       "type": "range",
       "id": "button_weight",
-      "label": "Button font weight",
+      "label": "Button font weight (not used: brand pill)",
       "min": 400,
       "max": 700,
       "step": 100,
@@ -272,7 +254,7 @@
     {
       "type": "range",
       "id": "button_padding_vertical",
-      "label": "Button vertical padding (px)",
+      "label": "Button vertical padding (px) (not used: brand pill)",
       "min": 8,
       "max": 24,
       "step": 2,
@@ -282,7 +264,7 @@
     {
       "type": "range",
       "id": "button_padding_horizontal",
-      "label": "Button horizontal padding (px)",
+      "label": "Button horizontal padding (px) (not used: brand pill)",
       "min": 16,
       "max": 48,
       "step": 4,
@@ -292,7 +274,7 @@
     {
       "type": "range",
       "id": "button_border_radius",
-      "label": "Button border radius (px)",
+      "label": "Button border radius (px) (not used: brand pill)",
       "min": 0,
       "max": 40,
       "step": 2,
@@ -326,7 +308,7 @@
     {
       "type": "range",
       "id": "button_size_mobile",
-      "label": "Button font size (px) - mobile",
+      "label": "Button font size (px) - mobile (not used: brand pill)",
       "min": 12,
       "max": 18,
       "step": 1,
@@ -336,7 +318,7 @@
     {
       "type": "range",
       "id": "button_padding_vertical_mobile",
-      "label": "Button vertical padding (px) - mobile",
+      "label": "Button vertical padding (px) - mobile (not used: brand pill)",
       "min": 8,
       "max": 20,
       "step": 2,
@@ -346,7 +328,7 @@
     {
       "type": "range",
       "id": "button_padding_horizontal_mobile",
-      "label": "Button horizontal padding (px) - mobile",
+      "label": "Button horizontal padding (px) - mobile (not used: brand pill)",
       "min": 16,
       "max": 40,
       "step": 4,

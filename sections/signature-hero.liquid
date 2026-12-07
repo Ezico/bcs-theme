@@ -84,11 +84,8 @@
         {%- endif -%}
 
         {%- if section.settings.button_text != blank and section.settings.button_link != blank -%}
-          <a
-            href="{{ section.settings.button_link }}"
-            class="signature-hero__button"
-            style="display: inline-block; background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }}; padding: 14px 32px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: opacity 0.2s;"
-          >
+          {%- comment -%} Round 4 sweep: white hero pill, like the homepage hero (was taupe, 4px corners, 16px/600 mixed case). {%- endcomment -%}
+          <a href="{{ section.settings.button_link }}" class="signature-hero__button bcs-btn bcs-btn--light bcs-btn--wrap">
             {{ section.settings.button_text }}
           </a>
         {%- endif -%}
@@ -110,14 +107,9 @@
       .signature-hero__content {
         padding: 0 16px !important;
       }
-      .signature-hero__button {
-        padding: 12px 24px !important;
-        font-size: 14px !important;
-      }
+      .signature-hero .signature-hero__button.bcs-btn { padding-inline: 20px; }
     }
-    .signature-hero__button:hover {
-      opacity: 0.85;
-    }
+    .signature-hero .signature-hero__button.bcs-btn--wrap { min-height: 45px; }
   </style>
 {%- endif -%}
 
@@ -217,13 +209,13 @@
     {
       "type": "color",
       "id": "button_bg",
-      "label": "Button background",
+      "label": "Button background (not used: brand pill)",
       "default": "#1a1a1a"
     },
     {
       "type": "color",
       "id": "button_text_color",
-      "label": "Button text color",
+      "label": "Button text color (not used: brand pill)",
       "default": "#ffffff"
     },
     {
