@@ -277,7 +277,7 @@
         "link_label": "Discover new arrivals",
         "link_url": "",
         "hover_image": true,
-        "show_price": false,
+        "show_price": true,
         "show_wishlist": true,
         "show_quick_add": true,
         "add_label": "Add to bag",
