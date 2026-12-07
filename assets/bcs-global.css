@@ -514,6 +514,41 @@ button.quick_add_btn { margin: 10px 0 0; background: transparent; color: var(--b
 }
 button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
+/* Old page buttons button.slider_action (snippets/button + button-modal, eventPage, join-event, slideshow,
+   furniture-banner; Round 4 sweep): primary pill. Was taupe, 10px corners, 16/14px 700, grey on hover (base.css).
+   h1.slider_action (shop-baby-registry heading) is not a button and is left alone. */
+button.slider_action {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-height: var(--bcs-btn-h); padding: 0 var(--bcs-btn-px);
+  background: var(--bcs-text); color: var(--bcs-white); border: 1px solid transparent; border-radius: var(--bcs-btn-radius); box-shadow: none;
+  font-family: var(--bcs-font-body); font-size: var(--bcs-btn-fs); font-weight: var(--bcs-btn-fw);
+  line-height: 17px; letter-spacing: var(--bcs-btn-ls); text-transform: uppercase;
+  transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t);
+}
+button.slider_action:hover { background: var(--bcs-text); } /* cancels base.css grey hover on touch screens */
+button.slider_action .icon-inc, button.slider_action .icon-inc span { color: inherit; font: inherit; letter-spacing: inherit; } /* about.css: 14px/700 #666 */
+button.slider_action .icon-hover-effect, button.slider_action:hover .icon-hover-effect { display: none; } /* pills have no arrow */
+@media (hover: hover) {
+  button.slider_action:hover { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); opacity: 1; }
+}
+button.slider_action:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
+
+/* Dawn .button colours (Round 4 sweep). base.css forces `.button { background: #c0b6a8 !important }`, which beat
+   the --color-button variables above, so every Dawn button (event forms, the-revealry) stayed taupe.
+   Primary = dark pill, --secondary = outline pill, same hovers as .bcs-btn. */
+.button, .shopify-challenge__button {
+  background: var(--bcs-text) !important; color: var(--bcs-white); box-shadow: none !important;
+  border: 1px solid transparent;
+  transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t);
+}
+.button span, .shopify-challenge__button span { color: inherit; } /* base.css: button span { color: white } */
+.button.button--secondary { background: transparent !important; color: var(--bcs-text); border-color: var(--bcs-text); }
+@media (hover: hover) {
+  .button:not([disabled]):not(.button--secondary):hover, .shopify-challenge__button:hover { background: var(--bcs-beige) !important; color: var(--bcs-text); border-color: var(--bcs-text); }
+  .button.button--secondary:not([disabled]):hover { background: var(--bcs-text) !important; color: var(--bcs-white); }
+}
+.button:focus-visible, .shopify-challenge__button:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; box-shadow: none !important; }
+
 /* Old product card hover button (snippets/card-product: Similar products, old grids, search; Round 4 M5).
    Same pill as the collection cards' "Choose options": 200x51, appears on card hover, no size jump.
    Neutralises the white rounded wrapper (component-card.css) and its hover scale(1.1) (base.css). */
