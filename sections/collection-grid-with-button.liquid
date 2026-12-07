@@ -16,7 +16,7 @@
       -%}
       {% for block in section.blocks %}
         <div class="col-parent" {{ block.shopify_attributes }}>
-          <a class="bcs-cgrid__tile" href="{{ block.settings.link | default: '#' }}">
+          <a class="bcs-cgrid__tile" href="{%- render 'bcs-url', url: block.settings.link -%}">
             <div
               class="col-child"
               style="background-image:url({{ block.settings.image | image_url: width: 1600 }})"

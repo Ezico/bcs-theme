@@ -95,7 +95,7 @@
               <h2 class="banner-title">{{ block.settings.evtTitle }}</h2>
               <br>
               {{ block.settings.eventDescription }}
-              <a href="{{ block.settings.bookLink }}">
+              <a href="{%- render 'bcs-url', url: block.settings.bookLink -%}">
                 <button class="slider_action" tabindex="0">
                   <div class="icon-inc">
                     Book Tickets

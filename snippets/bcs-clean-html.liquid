@@ -1,0 +1,23 @@
+{%- comment -%}
+  Round 4 (R8): prints rich text / HTML with links to the store's own domain made relative
+  (href="https://www.thebabycotshop.com/products/x" -> href="/products/x"), so visitors stay on the domain
+  they are on (and inside a theme preview). Same rules as snippets/bcs-url for single links:
+  www / no www, https / http, double or single quotes; a leading "%20" or space in the href is removed.
+  Other subdomains (edit.thebabycotshop.com) and other sites are left alone.
+  Usage: {% render 'bcs-clean-html', html: product.description %}
+{%- endcomment -%}
+{%- liquid
+  assign d = shop.domain | remove: 'www.'
+  assign out = html | replace: 'href="%20', 'href="' | replace: 'href=" ', 'href="'
+  assign hosts = 'https://www.,https://,http://www.,http://' | split: ','
+  for h in hosts
+    assign base = h | append: d
+    assign root_dq = 'href="' | append: base | append: '"'
+    assign root_sq = "href='" | append: base | append: "'"
+    assign out = out | replace: root_dq, 'href="/"' | replace: root_sq, "href='/'"
+    assign from_dq = 'href="' | append: base | append: '/'
+    assign from_sq = "href='" | append: base | append: '/'
+    assign out = out | replace: from_dq, 'href="/' | replace: from_sq, "href='/"
+  endfor
+  echo out
+-%}

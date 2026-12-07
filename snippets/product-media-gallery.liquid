@@ -148,7 +148,7 @@
     {{ product.description | strip_html | truncatewords: 19 }}
   </span>
   <span  id="more-textM" style="display: none;">
-    {{ product.description }}
+    {% render 'bcs-clean-html', html: product.description %}
   </span>
   <span>
     <a href="#readmore" id="readmore-linkM">Read More</a>

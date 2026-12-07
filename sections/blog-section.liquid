@@ -153,7 +153,7 @@
 
     <div class="blog-grid">
       {% for block in section.blocks %}
-        <a href="{{ block.settings.link }}" class="blog-card" {{ block.shopify_attributes }}>
+        <a href="{%- render 'bcs-url', url: block.settings.link -%}" class="blog-card" {{ block.shopify_attributes }}>
           <div class="blog-content readmore">
             <h3>{{ block.settings.title }}</h3>
             <p class="blog-link">

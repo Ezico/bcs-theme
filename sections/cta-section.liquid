@@ -385,7 +385,7 @@
             {% else %}
               <!-- Original link button -->
               <a
-                href="{{ block.settings.button_link }}"
+                href="{%- render 'bcs-url', url: block.settings.button_link -%}"
                 class="bcs-btn bcs-btn--full bcs-btn--wrap{% if block.settings.button_style == 'outline' %} bcs-btn--secondary{% endif %} cta-section__btn"
               >
                 {{ block.settings.button_text }}

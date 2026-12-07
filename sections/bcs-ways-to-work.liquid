@@ -47,7 +47,7 @@
             <p class="bcs-wwu__text">{{ block.settings.text | newline_to_br }}</p>
           {%- endif -%}
           {%- if block.settings.link_label != blank -%}
-            <a class="bcs-btn bcs-btn--compact" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label }}</a>
+            <a class="bcs-btn bcs-btn--compact" href="{%- render 'bcs-url', url: block.settings.link -%}">{{ block.settings.link_label }}</a>
           {%- endif -%}
         </div>
       {%- endfor -%}

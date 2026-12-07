@@ -300,6 +300,8 @@
 }
 </style>
 
+{%- comment -%} Round 4 (R8): links to the live domain in the settings become relative on output. {%- endcomment -%}
+{%- capture bcs_br_html -%}
 <div class="br-wrap">
 
   {%- comment -%} ============ HERO ============ {%- endcomment -%}
@@ -478,6 +480,8 @@
   {% endif %}
 
 </div>
+{%- endcapture -%}
+{% render 'bcs-clean-html', html: bcs_br_html %}
 
 {% schema %}
 {

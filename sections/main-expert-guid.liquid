@@ -101,7 +101,7 @@
           class="rte scroll-trigger animate--slide-in"
           itemprop="articleBody"
         >
-          {{ page.content }}
+          {% render 'bcs-clean-html', html: page.content %}
         </div>
       </div>
     </div>

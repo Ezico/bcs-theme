@@ -20,10 +20,10 @@
     {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
       <div class="bcs-cta__btns">
         {%- if section.settings.button_label != blank -%}
-          <a class="bcs-btn" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>
+          <a class="bcs-btn" href="{%- render 'bcs-url', url: section.settings.button_link -%}">{{ section.settings.button_label }}</a>
         {%- endif -%}
         {%- if section.settings.button_2_label != blank -%}
-          <a class="bcs-btn bcs-btn--secondary" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
+          <a class="bcs-btn bcs-btn--secondary" href="{%- render 'bcs-url', url: section.settings.button_2_link -%}">{{ section.settings.button_2_label }}</a>
         {%- endif -%}
       </div>
     {%- endif -%}

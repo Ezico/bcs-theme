@@ -174,7 +174,7 @@
       {% for block in section.blocks %}
         {% if block.settings.position == 'top' %}
           <div class="image-containerg" {{ block.shopify_attributes }}>
-            <a href={{ block.settings.url }}>
+            <a href="{%- render 'bcs-url', url: block.settings.url -%}">
             <img
               alt="{{ block.settings.alt_text }}"
               class="gallery-image"
@@ -192,7 +192,7 @@
       {% for block in section.blocks %}
         {% if block.settings.position == 'bottom' %}
           <div class="image-containerg bottom-image" {{ block.shopify_attributes }}>
-            <a href={{ block.settings.url }}>
+            <a href="{%- render 'bcs-url', url: block.settings.url -%}">
             <img
               alt="{{ block.settings.alt_text }}"
               class="gallery-image"

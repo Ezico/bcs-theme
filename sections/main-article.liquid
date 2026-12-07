@@ -118,7 +118,7 @@ a.readmore {
           <h1 class="article-title">{{ article.title | escape }}</h1>
 
           <div class="rte scroll-trigger animate--slide-in" itemprop="articleBody">
-            {{ article.content }}
+            {% render 'bcs-clean-html', html: article.content %}
           </div>
         </div>
       </div>

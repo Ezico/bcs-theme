@@ -1,3 +1,5 @@
+{%- comment -%} Round 4 (R8): links to the live domain become relative. {%- endcomment -%}
+{%- capture link -%}{% render 'bcs-url', url: link %}{%- endcapture -%}
 <style>
   .parent .content {
     animation: var(--animation-slide-in);

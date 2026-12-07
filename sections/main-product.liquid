@@ -176,7 +176,7 @@
                     {{ product.description | strip_html | truncatewords: 19 }}
                   </span>
                   <span id="more-text" style="display: none;">
-                    {{ product.description }}
+                    {% render 'bcs-clean-html', html: product.description %}
                   </span>
                   <span>
                     <a href="#readmore" id="readmore-link">Read More</a>
@@ -802,7 +802,7 @@
           {%- endfor -%}
           <button class="bsc_accordion">Product Details {% render 'arrow-down' %}</button>
           <div class="panel">
-            {{ product.description }}
+            {% render 'bcs-clean-html', html: product.description %}
             <br>
           </div>
           {% if specification %}

@@ -5,7 +5,7 @@
   <h2
     class="page-title">{{ page.title }}</h2>
   <div
-    class="dec">{{ section.settings.content }}</div>
+    class="dec">{% render 'bcs-clean-html', html: section.settings.content %}</div>
   <div
     class="faqaccordion">
     {% for block in section.blocks %}
@@ -22,7 +22,7 @@
           class="at-tab"
           {%- if forloop.first -%}style="display: block;
                                                                                                               {%- endif -%} ">
-          {{ block.settings.details }}
+          {% render 'bcs-clean-html', html: block.settings.details %}
         </div>
       </div>
     {% endfor %}

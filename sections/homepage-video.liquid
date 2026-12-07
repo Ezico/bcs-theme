@@ -2,7 +2,7 @@
   <div class="row home-video-container">
     <div class="video-details">
       <h2>{{ section.settings.header }}</h2>
-      <p>{{ section.settings.body }}
+      <p>{% render 'bcs-clean-html', html: section.settings.body %}
       </p>
 
       {{ button }}
