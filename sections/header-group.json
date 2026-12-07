@@ -137,7 +137,7 @@
         "invert_logo": true,
         "logo_width_desktop": 150,
         "logo_width_mobile": 104,
-        "nav_font_size": 10,
+        "nav_font_size": 12,
         "nav_gap": 24,
         "show_search": true,
         "search_placeholder": "Search the collection",
@@ -151,7 +151,7 @@
         "drawer_footer": "A beautiful beginning starts here.\nChelsea, London",
         "color_clear_text": "#ffffff",
         "color_clear_shade": "#1c1816",
-        "clear_shade": 50,
+        "clear_shade": 60,
         "color_solid_bg": "#ffffff",
         "color_solid_text": "#3b3838",
         "color_solid_border": "#817c79",
@@ -163,7 +163,9 @@
         "color_card_bg": "#f3efea",
         "color_drawer_bg": "#ffffff",
         "color_drawer_text": "#3b3838",
-        "color_drawer_line": "#817c79"
+        "color_drawer_line": "#817c79",
+        "nav_font_weight": "400",
+        "clear_shade_height": 150
       }
     },
     "cart-drawer": {

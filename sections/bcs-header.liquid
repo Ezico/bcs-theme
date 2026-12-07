@@ -200,6 +200,8 @@
     --c-drawer-text: {{ section.settings.color_drawer_text }};
     --c-drawer-line: {{ section.settings.color_drawer_line }};
     --nav-fs: {{ section.settings.nav_font_size }}px;
+    --nav-fw: {{ section.settings.nav_font_weight | default: '400' }};
+    --clear-shade-h: {{ section.settings.clear_shade_height | default: 150 }}px;
     --nav-gap: {{ section.settings.nav_gap }}px;
     --logo-w: {{ section.settings.logo_width_mobile }}px;
   }
@@ -312,12 +314,21 @@
     transition: background-color .35s ease, color .35s ease, border-color .35s ease;
   }
   .bcs-header.is-overlay { position: absolute; top: 0; left: 0; right: 0; }
-  /* Over the hero: soft dark shade fading down + text shadow so white text stays readable (prototype). */
+  /* Over the hero: soft dark shade fading down + text shadow so white text stays readable.
+     Round 4 M3: the shade is a layer of its own so it can run below the header ("Shade height",
+     mockup 150px at 60%; the prototype is 104px at 50%). Painted under the bar, clicks pass through. */
   .bcs-header.is-transparent {
-    background: linear-gradient(var(--c-clear-shade, rgba(28,24,22,.5)), var(--c-clear-shade-end, rgba(28,24,22,0)));
+    background: transparent;
     color: var(--c-clear-text, #fff);
     border-bottom-color: var(--c-clear-border, rgba(255,255,255,.22));
   }
+  .bcs-header::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: -1;
+    height: var(--clear-shade-h, 104px);
+    background: linear-gradient(var(--c-clear-shade, rgba(28,24,22,.5)), var(--c-clear-shade-end, rgba(28,24,22,0)));
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .bcs-header.is-transparent::before { opacity: 1; }
   .bcs-header.is-transparent .bcs-header__bar { text-shadow: rgba(0, 0, 0, .35) 0 1px 14px; }
   .bcs-header a { color: inherit; text-decoration: none; }
 
@@ -388,7 +399,7 @@
       display: inline-flex; align-items: center; gap: 10px;
       padding: 0; border: 0; background: transparent; cursor: pointer;
       color: inherit; font: inherit; font-size: var(--nav-fs, 10px);
-      font-weight: 300; letter-spacing: .04em; line-height: 1.5;
+      font-weight: var(--nav-fw, 300); letter-spacing: .4px; line-height: 1.5;
     }
     .bcs-nav__link--mega { min-height: 40px; }
     .bcs-nav__link.is-upper { text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
@@ -711,7 +722,8 @@
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 200, "step": 2, "unit": "px", "default": 104 },
 
     { "type": "header", "content": "Navigation (desktop)" },
-    { "type": "range", "id": "nav_font_size", "label": "Font size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 10, "info": "Prototype: 10px." },
+    { "type": "range", "id": "nav_font_size", "label": "Font size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 10, "info": "Prototype: 10px. Client mockup (Round 4): 12px." },
+    { "type": "select", "id": "nav_font_weight", "label": "Font weight", "options": [ { "value": "300", "label": "Light (300, prototype)" }, { "value": "400", "label": "Regular (400, client mockup)" } ], "default": "400" },
     { "type": "range", "id": "nav_gap", "label": "Space between links", "min": 12, "max": 56, "step": 2, "unit": "px", "default": 24 },
 
     { "type": "header", "content": "Icons" },
@@ -731,7 +743,8 @@
     { "type": "header", "content": "Colours: header" },
     { "type": "color", "id": "color_clear_text", "label": "Text and icons over the hero", "default": "#FFFFFF" },
     { "type": "color", "id": "color_clear_shade", "label": "Shade behind the header over the hero", "default": "#1C1816" },
-    { "type": "range", "id": "clear_shade", "label": "Shade strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50, "info": "Fades from this strength at the top to clear at the bottom of the header." },
+    { "type": "range", "id": "clear_shade", "label": "Shade strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50, "info": "Fades from this strength at the top to clear. 0% turns the shade off. Prototype: 50%. Client mockup (Round 4): 60%." },
+    { "type": "range", "id": "clear_shade_height", "label": "Shade height", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 150, "info": "How far down the shade reaches (it may run below the header). Prototype: 104px (the header). Client mockup: 150px." },
     { "type": "color", "id": "color_solid_bg", "label": "Solid background", "default": "#FFFFFF" },
     { "type": "color", "id": "color_solid_text", "label": "Solid text and icons", "default": "#3B3838" },
     { "type": "color", "id": "color_solid_border", "label": "Solid bottom line", "default": "#817C79" },
