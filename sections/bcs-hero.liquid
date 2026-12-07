@@ -290,6 +290,8 @@
     .bcs-hero__lbl-m { display: inline; }
     bcs-hero.bcs-hero > .bcs-hero__bar { bottom: 23px; font-size: 8px; padding-inline: 24px; align-items: center; }
     bcs-hero.bcs-hero .bcs-hero__tagline { max-width: 170px; }
+    /* Round 4 R5: caption 10px from 375px (2 lines up to 11px, clear of the dots); 8px below that (360: 10px wraps to 3 lines). */
+    @media (min-width: 375px) { bcs-hero.bcs-hero .bcs-hero__tagline { font-size: 10px; } }
     /* "Discover below" on mobile (setting "Show the scroll link on mobile"): its own line above the caption,
        on the left, so it never sits on the dots or under the chat bubble (bottom right). */
     bcs-hero.bcs-hero .bcs-hero__scroll:not(.bcs-hero__scroll--desktop) { position: absolute; left: 24px; bottom: calc(100% + 4px); }
