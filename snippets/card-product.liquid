@@ -151,39 +151,30 @@
             {%- endif -%}
           </div>
         </div>
-        <div class="pro-{{card_product.variants.first.id}} product_add_tocart small-hide">
-          {% if card_product.metafields.bcpo.bcpo_data or card_product.has_only_default_variant != true %}
-            <a href="{{card_product.url}}">
-              <button
-                class="quick_add_btn"
-                {% if card_product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
-                  disabled
-                {% endif %}
-              >
-                View Product
-                {% comment %} <div class="ploader hide">.</div> {% endcomment %}
-              </button>
-            </a>
-          {% else %}
-            {% if card_product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
-              <a href="{{card_product.url}}">
-                <button class="quick_add_btn" disabled>View Product</button>
-              </a>
-            {% else %}
-              <button
-                class="quick_add_btn"
-                onclick="bts_add_to_cart('pro-{{card_product.variants.first.id}}', 1 , '{{ card_product.featured_media | image_url: width: 533 }}', '{{card_product.title}}', '{{card_product.url}}', '{{ card_product.description | strip_html | truncatewords: 20, '...' }}')"
-              >
-                {% if card_product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
-                  View Product
-                {% else %}
-                  Add to Cart
-                {% endif %}
-                {% assign id = card_product.variants.first.id %}
-                {% render 'loader', id: id %}
-              </button>
-            {% endif %}
-          {% endif %}
+        {%- comment -%}
+          Round 4 M5: the hover button is the same dark pill as the collection cards ("Choose options",
+          200x51, .bcs-btn). Was button.quick_add_btn inside a link inside a white wrapper that scaled to
+          1.1 on hover (51 -> 56px). Options / sold out -> "View product" link. Simple product -> a form
+          posting to /cart/add, which the cart drawer intercepts (was bts_add_to_cart() in app.js).
+        {%- endcomment -%}
+        <div class="pro-{{card_product.variants.first.id}} product_add_tocart bcs-card-cta small-hide">
+          {%- liquid
+            assign bcs_view_only = false
+            if card_product.metafields.bcpo.bcpo_data or card_product.has_only_default_variant != true
+              assign bcs_view_only = true
+            elsif card_product.selected_or_first_available_variant.available == false or quantity_rule_soldout
+              assign bcs_view_only = true
+            endif
+          -%}
+          {%- if bcs_view_only -%}
+            <a class="bcs-btn" href="{{ card_product.url }}" aria-label="View product: {{ card_product.title | escape }}">View product</a>
+          {%- else -%}
+            <form method="post" action="{{ routes.cart_add_url }}">
+              <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="bcs-btn" aria-label="Add {{ card_product.title | escape }} to cart">Add to cart</button>
+            </form>
+          {%- endif -%}
         </div>
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}

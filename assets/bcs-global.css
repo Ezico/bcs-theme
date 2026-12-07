@@ -514,6 +514,16 @@ button.quick_add_btn { margin: 10px 0 0; background: transparent; color: var(--b
 }
 button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
+/* Old product card hover button (snippets/card-product: Similar products, old grids, search; Round 4 M5).
+   Same pill as the collection cards' "Choose options": 200x51, appears on card hover, no size jump.
+   Neutralises the white rounded wrapper (component-card.css) and its hover scale(1.1) (base.css). */
+.card-wrapper .product_add_tocart.bcs-card-cta,
+.card-wrapper:hover .product_add_tocart.bcs-card-cta {
+  width: max-content; max-width: 100%; padding: 0; background: transparent; border-radius: 0; transform: none;
+}
+.product_add_tocart.bcs-card-cta form { margin: 0; }
+.product_add_tocart.bcs-card-cta .bcs-btn { width: 200px; max-width: 100%; }
+
 /* Product page, old templates (main-product + enquire-product, Round 4 M1).
    ADD TO CART = .bcs-btn primary, Book a consultation = .bcs-btn--secondary (markup in
    snippets/buy-buttons + enquire-buttons); here only the PDP extras. */
