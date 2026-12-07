@@ -171,6 +171,11 @@
     display: flex; justify-content: space-between; gap: 20px; padding-top: 22px;
     border-top: 1px solid var(--f-line, #817C79); font-size: 9px; letter-spacing: .03em; line-height: 1.5;
   }
+  /* Round 4 R16: keep the right-hand item ("Visa · … · PayPal") clear of the chat bubble (Chatwoot,
+     64px circle fixed 20px from the bottom-right corner). Mobile stacks this row on the left, so no change there. */
+  @media (min-width: 768px) {
+    .bcs-footer .bcs-footer__bottom { padding-right: 64px; }
+  }
 
   @media (max-width: 1023px) {
     .bcs-footer .bcs-footer__top { grid-template-columns: 65px 1fr; }
