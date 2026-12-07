@@ -23,10 +23,13 @@
         <div class="rte" style="margin-bottom: 24px;">{{ body | metafield_tag }}</div>
       {%- endif -%}
       {%- if cta_text != blank and cta_link != blank -%}
+        {%- comment -%}
+          Round 4 M4: primary pill (was Dawn .button, painted taupe #C0B6A8 by base.css: white on taupe 2.0:1).
+          Same 800px width as before; may wrap to two lines on narrow phones (51px minimum).
+        {%- endcomment -%}
         <a
           href="{{ cta_link }}"
-          class="button button--primary"
-          style="margin: 0 auto; text-align: center;"
+          class="bcs-btn bcs-btn--full bcs-btn--wrap"
         >
           {{ cta_text }}
         </a>
@@ -34,3 +37,10 @@
     </div>
   </div>
 {%- endif -%}
+
+{% stylesheet %}
+  /* Phones: less side padding so "Book your nursery vision session" stays on one line (measured: 2 lines at 390). */
+  @media (max-width: 749px) {
+    .design-prompt .bcs-btn.bcs-btn--wrap { padding-inline: 16px; }
+  }
+{% endstylesheet %}
