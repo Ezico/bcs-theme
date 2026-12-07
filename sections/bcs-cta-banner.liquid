@@ -2,7 +2,6 @@
 
 {%- style -%}
   #bcs-cta-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
-  #bcs-cta-{{ section.id }} .bcs-btn { background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text }}; }
 {%- endstyle -%}
 
 <style>
@@ -10,8 +9,6 @@
   .bcs-cta__inner { max-width: 640px; margin: 0 auto; }
   .bcs-s.bcs-cta .bcs-body { margin-top: 4px; }
   .bcs-cta__btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
-  .bcs-s.bcs-cta .bcs-btn { padding: 17px 32px; font-size: 12px; }
-  .bcs-s.bcs-cta .bcs-cta__btns .bcs-link { margin-top: 0; }
   @media screen and (min-width: 990px) { .bcs-cta { padding: 72px 20px; } }
 </style>
 
@@ -26,7 +23,7 @@
           <a class="bcs-btn" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>
         {%- endif -%}
         {%- if section.settings.button_2_label != blank -%}
-          <a class="bcs-link" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
+          <a class="bcs-btn bcs-btn--secondary" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -44,8 +41,8 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_label", "label": "Main button label", "default": "Book a consultation" },
     { "type": "url", "id": "button_link", "label": "Main button link" },
-    { "type": "color", "id": "button_bg", "label": "Main button colour", "default": "#7a4a44" },
-    { "type": "color", "id": "button_text", "label": "Main button text", "default": "#ffffff" },
+    { "type": "color", "id": "button_bg", "label": "Main button colour (not used)", "default": "#7a4a44", "info": "Buttons are the brand pills (Round 4). Kept so saved pages stay valid." },
+    { "type": "color", "id": "button_text", "label": "Main button text (not used)", "default": "#ffffff" },
     { "type": "text", "id": "button_2_label", "label": "Second button label" },
     { "type": "url", "id": "button_2_link", "label": "Second button link" }
   ],

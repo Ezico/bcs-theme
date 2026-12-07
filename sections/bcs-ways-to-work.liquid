@@ -14,7 +14,7 @@
   .bcs-wwu__label { margin: 0 0 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
   .bcs-wwu__name { margin: 0 0 8px; font-family: Cormorant, serif; font-size: 22px; font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: inherit; }
   .bcs-wwu__text { margin: 0; font-size: 14px; line-height: 1.6; }
-  .bcs-s.bcs-wwu .bcs-link { margin-top: auto; }
+  .bcs-s.bcs-wwu .bcs-wwu__item > .bcs-btn { margin-top: auto; }
   .bcs-wwu__text { margin-bottom: 16px !important; }
   @media screen and (min-width: 600px) and (max-width: 989px) {
     .bcs-wwu__grid { grid-template-columns: 1fr 1fr; column-gap: 32px; }
@@ -47,7 +47,7 @@
             <p class="bcs-wwu__text">{{ block.settings.text | newline_to_br }}</p>
           {%- endif -%}
           {%- if block.settings.link_label != blank -%}
-            <a class="bcs-link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label }}</a>
+            <a class="bcs-btn bcs-btn--compact" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label }}</a>
           {%- endif -%}
         </div>
       {%- endfor -%}

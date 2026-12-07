@@ -18,7 +18,7 @@
   .bcs-dir__step-text { margin: 0; font-size: 14px; line-height: 1.6; }
   .bcs-dir__addr { margin: 4px 0 0; font-size: 14px; line-height: 1.6; font-weight: 600; }
   .bcs-dir__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .bcs-s .bcs-dir__btns .bcs-link { margin-top: 12px; }
+  .bcs-dir__btns { margin-top: 20px; }
   @media screen and (min-width: 990px) {
     .bcs-dir { padding: 64px 0 72px; }
     .bcs-dir__wrap { grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
@@ -55,10 +55,10 @@
       {%- endif -%}
       <div class="bcs-dir__btns">
         {%- if section.settings.button_label != blank -%}
-          <a class="bcs-link" href="{{ section.settings.button_link | default: '#' }}" target="_blank" rel="noopener">{{ section.settings.button_label }}</a>
+          <a class="bcs-btn" href="{{ section.settings.button_link | default: '#' }}" target="_blank" rel="noopener">{{ section.settings.button_label }}</a>
         {%- endif -%}
         {%- if section.settings.button_2_label != blank -%}
-          <a class="bcs-link" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
+          <a class="bcs-btn bcs-btn--secondary" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
         {%- endif -%}
       </div>
     </div>
