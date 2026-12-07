@@ -171,44 +171,6 @@
 }
 /* Round 4 sweep: card buttons are the compact brand pill (.bcs-btn--compact); was taupe, square, 11px/300. */
 #shopify-section-{{ sid }} .sr-card-btn { margin-top: auto; }
-#shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 { grid-template-columns: repeat({{ price_cards.size | at_least: 1 | at_most: 3 }}, 1fr); }
-
-#shopify-section-{{ sid }} .sr-card { background: var(--sr-cream); display: flex; flex-direction: column; }
-#shopify-section-{{ sid }} .sr-card-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: linear-gradient(150deg,#EFE7D8,#DED1B7);
-  position: relative;
-  flex-shrink: 0;
-}
-#shopify-section-{{ sid }} .sr-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-#shopify-section-{{ sid }} .sr-card:hover .sr-card-image img { transform: scale(1.04); }
-#shopify-section-{{ sid }} .sr-card-body {
-  text-align: center;
-  padding: 26px 22px 30px;
-  background: var(--sr-cream);
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-
-#shopify-section-{{ sid }} .sr-card-body h3 {
-    text-transform: none;
-    font-family: var(--sr-font-serif);
-    font-weight: 500;
-    font-size: 22px;
-    margin: 0 0 8px;
-    color: #666;
-}
-#shopify-section-{{ sid }} .sr-card-body p {
-  font-size: 13.5px;
-  color: var(--sr-ink-soft);
-  margin: 0 0 18px;
-}
 #shopify-section-{{ sid }} .sr-card-grid.sr-cols-3 .sr-card-image { aspect-ratio: 4 / 3; }
 
 @media (max-width: 900px) {
