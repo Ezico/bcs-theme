@@ -53,11 +53,19 @@
   -%}
 
   {%- if block.type == 'link' -%}
+    {%- comment -%} Round 4 (R8): "Our Story" follows Theme settings > BCS brand > Our Story page when it is set. {%- endcomment -%}
+    {%- liquid
+      assign nav_url = block.settings.url | default: '#'
+      assign nav_label = block.settings.label | strip | downcase
+      if nav_label == 'our story' and settings.bcs_story_url != blank
+        assign nav_url = settings.bcs_story_url
+      endif
+    -%}
 
     {%- if show_desktop -%}
       {%- capture piece -%}
         <div class="bcs-nav__item" {{ block.shopify_attributes }}>
-          <a href="{{ block.settings.url | default: '#' }}" class="bcs-nav__link{% if block.settings.uppercase %} is-upper{% endif %}">{{ block.settings.label | escape }}</a>
+          <a href="{{ nav_url }}" class="bcs-nav__link{% if block.settings.uppercase %} is-upper{% endif %}">{{ block.settings.label | escape }}</a>
         </div>
       {%- endcapture -%}
       {%- assign nav_html = nav_html | append: piece -%}
@@ -65,7 +73,7 @@
 
     {%- if show_mobile -%}
       {%- capture piece -%}
-        <a href="{{ block.settings.url | default: '#' }}" class="bcs-drawer__link" {% unless show_desktop %}{{ block.shopify_attributes }}{% endunless %}>{{ block.settings.label | escape }}</a>
+        <a href="{{ nav_url }}" class="bcs-drawer__link" {% unless show_desktop %}{{ block.shopify_attributes }}{% endunless %}>{{ block.settings.label | escape }}</a>
       {%- endcapture -%}
       {%- assign drawer_html = drawer_html | append: piece -%}
     {%- endif -%}

@@ -70,6 +70,8 @@
               {%- if menu != blank and menu.links.size > 0 -%}
                 {%- for link in menu.links -%}
                   {%- capture href -%}{% render 'bcs-url', url: link.url %}{%- endcapture -%}
+                  {%- assign link_label = link.title | strip | downcase -%}
+                  {%- if link_label == 'our story' and settings.bcs_story_url != blank -%}{%- assign href = settings.bcs_story_url -%}{%- endif -%}
                   <a class="bcs-footer__link" href="{{ href }}">{{ link.title | escape }}</a>
                 {%- endfor -%}
               {%- else -%}

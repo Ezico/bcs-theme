@@ -36,6 +36,8 @@
   {
   "name": "BCS brand",
   "settings": [
+    { "type": "header", "content": "Links" },
+    { "type": "url", "id": "bcs_story_url", "label": "Our Story page", "info": "When set, the header and footer \"Our Story\" links both go here (one place to change it). Empty: each keeps its own link (header block / footer menu)." },
     { "type": "header", "content": "Wishlist" },
     { "type": "checkbox", "id": "bcs_card_hearts", "label": "Show wishlist hearts on product cards", "default": false, "info": "Off until the wishlist page exists (hearts saved items but there was nowhere to see them). When on, each section's own \"Show wishlist heart\" setting still applies." },
     { "type": "header", "content": "Brand colours (buttons and links)" },
