@@ -172,7 +172,7 @@
             <form method="post" action="{{ routes.cart_add_url }}">
               <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
               <input type="hidden" name="quantity" value="1">
-              <button type="submit" class="bcs-btn" aria-label="Add {{ card_product.title | escape }} to cart">Add to cart</button>
+              <button type="submit" class="bcs-btn" aria-label="Add {{ card_product.title | escape }} to bag">Add to bag</button>
             </form>
           {%- endif -%}
         </div>

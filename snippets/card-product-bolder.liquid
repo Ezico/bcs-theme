@@ -153,7 +153,7 @@
                 class="quick_add_btn"
                 onclick="bts_add_to_cart('pro-{{ card_product.variants.first.id }}', 1 , '{{ card_product.featured_media | image_url: width: 533 }}', '{{ card_product.title }}', '{{ card_product.url }}', '{{ card_product.description | strip_html | truncatewords: 20, '...' }}')"
               >
-                Add to Cart
+                Add to Bag
                 {% assign id = card_product.variants.first.id %}
                 {% render 'loader', id: id %}
               </button>
