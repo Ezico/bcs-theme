@@ -533,6 +533,13 @@ button.slider_action .icon-hover-effect, button.slider_action:hover .icon-hover-
 }
 button.slider_action:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
+/* Old "What we offer" image + text sections (personal-info, services-info, interior-info, concierge-info; Round 4 sweep):
+   on phones the two columns stayed side by side (base.css .row is flex), squeezing the text column to ~240px. Stack them. */
+@media screen and (max-width: 749px) {
+  .shopify-section.services .row { flex-direction: column; align-items: stretch; }
+  .shopify-section.services .content-container { padding-left: 0; margin-top: 24px; }
+}
+
 /* "Shop all" head link (product-carousel, product-carousel-new, bestsellers-carousel-nottie, most-shop-collections;
    mobile only): prototype head link like .bcs-link--strong. Was a beige 30px chip, 13px/500 black (base.css). */
 .main-header-container span a {
