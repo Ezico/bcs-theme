@@ -3,24 +3,31 @@
     <h2>{{ section.settings.title }}</h2>
     <hr style="margin: 20px 0;">
     <div class="row">
+      {%- comment -%}
+        Round 4 M2: each tile is ONE link (was a link inside a link with a <button> inside).
+        The label is a .bcs-btn pill drawn on a <span>: one line, 51px, bottom centre of the photo.
+        Style (dark / white) is a section setting.
+      {%- endcomment -%}
+      {%- liquid
+        assign bcs_pill = 'bcs-btn bcs-cgrid__btn'
+        if section.settings.button_style == 'light'
+          assign bcs_pill = 'bcs-btn bcs-btn--light bcs-cgrid__btn'
+        endif
+      -%}
       {% for block in section.blocks %}
-        <div class="col-parent">
-          <a href="{{block.settings.link}}" style="text-decoration:none">
+        <div class="col-parent" {{ block.shopify_attributes }}>
+          <a class="bcs-cgrid__tile" href="{{ block.settings.link | default: '#' }}">
             <div
               class="col-child"
-              style="background-image:url({{ block.settings.image | image_url }})"
-            >
-              <br>
-            </div>
+              style="background-image:url({{ block.settings.image | image_url: width: 1600 }})"
+            ></div>
             <div class="child-content">
-              <div class="collection__title_page">
-                {{ block.settings.title }}
-              </div>
-              <a href="{{block.settings.link}}" tabindex="0">
-                <button class="colletction_btn" tabindex="0">
-                  {{ block.settings.text }}
-                </button>
-              </a>
+              {%- if block.settings.title != blank -%}
+                <div class="collection__title_page">{{ block.settings.title }}</div>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <span class="{{ bcs_pill }}">{{ block.settings.text }}</span>
+              {%- endif -%}
             </div>
           </a>
         </div>
@@ -28,6 +35,27 @@
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  /* Round 4 M2. Layout (3 columns, 400px photos, label 50px from the bottom) stays in base.css. */
+  .collection-grid .bcs-cgrid__tile { display: block; color: inherit; text-decoration: none; }
+  .collection-grid .bcs-cgrid__tile .col-child { display: block; } /* Dawn hides div:empty */
+  .collection-grid .bcs-cgrid__tile .child-content { padding: 0 16px; }
+  .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { max-width: 100%; }
+  .collection-grid .bcs-cgrid__tile .bcs-btn--light.bcs-cgrid__btn { height: var(--bcs-btn-h); padding: 0 var(--bcs-btn-px); }
+
+  /* The whole photo is the link: hovering it gives the pill its hover (as the old tiles did). */
+  @media (hover: hover) {
+    .collection-grid .bcs-cgrid__tile:hover .bcs-btn.bcs-cgrid__btn { background: var(--bcs-beige); color: var(--bcs-text); border-color: var(--bcs-text); }
+  }
+  .collection-grid .bcs-cgrid__tile:focus { outline: none; }
+  .collection-grid .bcs-cgrid__tile:focus-visible .bcs-cgrid__btn { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
+
+  /* 951-1199px: three tiles are too narrow for the longest label on one line; let it wrap (51px minimum). */
+  @media (min-width: 951px) and (max-width: 1199px) {
+    .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { height: auto; min-height: var(--bcs-btn-h); padding: 10px 24px; line-height: 1.35; white-space: normal; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -42,6 +70,16 @@
       "type": "text",
       "id": "title",
       "label": "section title"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "dark", "label": "Dark pill" },
+        { "value": "light", "label": "White pill" }
+      ],
+      "default": "dark"
     }
   ],
   "blocks": [
