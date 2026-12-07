@@ -52,24 +52,17 @@
       >
 
       <div class="product-form__buttons">
+        {%- comment -%}
+          Round 4 M1: was a taupe <button> inside an <a> with a bag icon. Now one link styled as the
+          outline pill (Enquire = primary, Book a consultation = outline). No name="add", so global.js's
+          add-button toggling leaves it alone.
+        {%- endcomment -%}
         <a
-          href="
-            mailto:design@thebabycotshop.com?
-            &subject=Enquiry%20regarding%20{{ product.title }}
-          "
+          id="ProductSubmitButton-{{ section_id }}"
+          class="bcs-btn bcs-btn--secondary bcs-btn--full bcs-pdp-btn"
+          href="mailto:design@thebabycotshop.com?subject={{ 'Enquiry regarding ' | append: product.title | url_encode | replace: '+', '%20' }}"
         >
-          <button
-            id="ProductSubmitButton-{{ section_id }}"
-            type="button"
-            name="add"
-            class="
-                            button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}
-            "
-          >
-            <span>
-              <span> {% render 'shopping-bag' %} </span><span class="bcs_atc_btn"> Book a Consultation </span>
-            </span>
-          </button>
+          Book a consultation
         </a>
       </div>
     </product-form>
@@ -79,7 +72,7 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--full-width button--primary"
+          class="bcs-btn bcs-btn--full bcs-pdp-btn"
           disabled
         >
           {{ 'products.product.sold_out' | t }}

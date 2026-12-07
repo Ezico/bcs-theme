@@ -514,6 +514,43 @@ button.quick_add_btn { margin: 10px 0 0; background: transparent; color: var(--b
 }
 button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
+/* Product page, old templates (main-product + enquire-product, Round 4 M1).
+   ADD TO CART = .bcs-btn primary, Book a consultation = .bcs-btn--secondary (markup in
+   snippets/buy-buttons + enquire-buttons); here only the PDP extras. */
+.bcs-pdp-btn { width: 100%; position: relative; }
+.bcs-pdp-btn.loading > span { visibility: hidden; }
+.bcs-pdp-btn > .loading-overlay__spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.bcs-pdp-btn .spinner { width: 20px; height: 20px; }
+.bcs-pdp-btn .spinner .path { stroke: currentColor; }
+
+/* "Ask for help": one style on both PDPs (was default blue 16px/300, and #4A4A4A 14px/400). */
+.bcs-pdp-help, .bcs-pdp-help a, a.bcs-pdp-help {
+  color: var(--bcs-text); font-family: var(--bcs-font-body); font-size: 14px; font-weight: 400;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.ask-help.bcs-pdp-help { margin: 14px 0; text-align: center; }
+
+/* ADD TO BABY REGISTRY (Swym app block): outline pill, same 51px and full width as Add to cart.
+   The app writes its own colours/radius from the block settings, hence !important.
+   Selectors assume Swym's button holds #swym-registry-add-btn-label (base.css targets it): check in preview. */
+.product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)) {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  box-sizing: border-box !important; width: 100% !important; height: var(--bcs-btn-h) !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 var(--bcs-btn-px) !important;
+  background: transparent !important; color: var(--bcs-text) !important;
+  border: 1px solid var(--bcs-text) !important; border-radius: var(--bcs-btn-radius) !important; box-shadow: none !important;
+  font-family: var(--bcs-font-body) !important; font-size: var(--bcs-btn-fs) !important; font-weight: var(--bcs-btn-fw) !important;
+  letter-spacing: var(--bcs-btn-ls) !important; line-height: 17px !important; text-transform: uppercase !important;
+  cursor: pointer; transition: background-color var(--bcs-btn-t), color var(--bcs-btn-t), border-color var(--bcs-btn-t) !important;
+}
+.product__info-container #swym-registry-add-btn-label { color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
+@media (hover: hover) {
+  .product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)):hover {
+    background: var(--bcs-text) !important; color: var(--bcs-white) !important; border-color: var(--bcs-text) !important;
+  }
+}
+.product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label)):focus-visible { outline: 2px solid var(--bcs-text) !important; outline-offset: 3px; }
+
 .field__input, .select__select, .customer .field input, .customer select {
   font-family: var(--bcs-font-body);
   font-weight: 300;

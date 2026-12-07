@@ -64,7 +64,7 @@
               id="ProductSubmitButton-{{ section_id }}"
               type="submit"
               name="add"
-              class="button button--full-width button--primary"
+              class="bcs-btn bcs-btn--full bcs-pdp-btn"
               disabled
             >
               {% comment %} <span>{{ 'products.product.sold_out' | t }}</span> {% endcomment %}
@@ -86,12 +86,10 @@
               id="ProductSubmitButton-{{ section_id }}"
               type="submit"
               name="add"
-              class="button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+              class="bcs-btn bcs-btn--full bcs-pdp-btn"
             >
-              <span>
-                <span>{% render 'shopping-bag' %}</span>
-                <span class="bcs_atc_btn">{{ 'products.product.add_to_cart' | t }}</span>
-              </span>
+              {%- comment -%} Round 4 M1: text only (bag icon removed). global.js rewrites this first span on variant change. {%- endcomment -%}
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
               <div class="loading-overlay__spinner hidden">
                 <svg
                   aria-hidden="true"
@@ -114,7 +112,7 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--full-width button--primary"
+          class="bcs-btn bcs-btn--full bcs-pdp-btn"
           disabled
         >
           {{ 'products.product.sold_out' | t }}
