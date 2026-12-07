@@ -40,7 +40,9 @@
   /* Round 4 M2. Layout (3 columns, 400px photos, label 50px from the bottom) stays in base.css. */
   .collection-grid .bcs-cgrid__tile { display: block; color: inherit; text-decoration: none; }
   .collection-grid .bcs-cgrid__tile .col-child { display: block; } /* Dawn hides div:empty */
-  .collection-grid .bcs-cgrid__tile .child-content { padding: 0 16px; }
+  /* base.css gives .child-content width:100% from the 10px-padded tile's content edge, which put every
+     label 10px right of centre (measured). Anchor both sides instead so it centres on the photo. */
+  .collection-grid .bcs-cgrid__tile .child-content { left: 0; right: 0; width: auto; padding: 0 16px; }
   .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { max-width: 100%; }
   .collection-grid .bcs-cgrid__tile .bcs-btn--light.bcs-cgrid__btn { height: var(--bcs-btn-h); padding: 0 var(--bcs-btn-px); }
 
@@ -51,9 +53,19 @@
   .collection-grid .bcs-cgrid__tile:focus { outline: none; }
   .collection-grid .bcs-cgrid__tile:focus-visible .bcs-cgrid__btn { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
-  /* 951-1199px: three tiles are too narrow for the longest label on one line; let it wrap (51px minimum). */
+  /* <=950px (one tile per row): tighter side padding so the longest label fits inside the photo
+     (at 390 "Shop the Kensington Collection" was 328px wide in a 307px space and spilled right).
+     Wraps to two lines (51px minimum) only if a label still doesn't fit. */
+  @media (max-width: 950px) {
+    .collection-grid .bcs-cgrid__tile .child-content { padding: 0 12px; }
+    .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { height: auto; min-height: var(--bcs-btn-h); padding: 10px 20px; line-height: 1.35; white-space: normal; }
+  }
+
+  /* 951-1199px: three narrow tiles. Smaller side padding keeps the longest label on one line
+     (measured at 1024); wraps (51px minimum) only if a longer label is added later. */
   @media (min-width: 951px) and (max-width: 1199px) {
-    .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { height: auto; min-height: var(--bcs-btn-h); padding: 10px 24px; line-height: 1.35; white-space: normal; }
+    .collection-grid .bcs-cgrid__tile .child-content { padding: 0 10px; }
+    .collection-grid .bcs-cgrid__tile .bcs-btn.bcs-cgrid__btn { height: auto; min-height: var(--bcs-btn-h); padding: 10px 16px; line-height: 1.35; white-space: normal; }
   }
 {% endstylesheet %}
 

@@ -532,8 +532,8 @@ button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2p
 
 /* ADD TO BABY REGISTRY (Swym app block): outline pill, same 51px and full width as Add to cart.
    The app writes its own colours/radius from the block settings, hence !important.
-   Selectors assume Swym's button holds #swym-registry-add-btn-label (base.css targets it): check in preview. */
-.product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)) {
+   Swym markup (measured 7 Dec): div.swym-registry-add-btn-container > button#swym-registry-add-modal-btn > span#swym-registry-add-btn-label. */
+.product__info-container :is(#swym-registry-add-modal-btn, #swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)) {
   display: flex !important; align-items: center !important; justify-content: center !important;
   box-sizing: border-box !important; width: 100% !important; height: var(--bcs-btn-h) !important; min-height: 0 !important;
   margin: 0 !important; padding: 0 var(--bcs-btn-px) !important;
@@ -545,11 +545,11 @@ button.btn-notte:focus-visible, button.quick_add_btn:focus-visible { outline: 2p
 }
 .product__info-container #swym-registry-add-btn-label { color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
 @media (hover: hover) {
-  .product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)):hover {
+  .product__info-container :is(#swym-registry-add-modal-btn, #swym-registry-add-btn, button:has(#swym-registry-add-btn-label), a:has(#swym-registry-add-btn-label)):hover {
     background: var(--bcs-text) !important; color: var(--bcs-white) !important; border-color: var(--bcs-text) !important;
   }
 }
-.product__info-container :is(#swym-registry-add-btn, button:has(#swym-registry-add-btn-label)):focus-visible { outline: 2px solid var(--bcs-text) !important; outline-offset: 3px; }
+.product__info-container :is(#swym-registry-add-modal-btn, #swym-registry-add-btn, button:has(#swym-registry-add-btn-label)):focus-visible { outline: 2px solid var(--bcs-text) !important; outline-offset: 3px; }
 
 .field__input, .select__select, .customer .field input, .customer select {
   font-family: var(--bcs-font-body);
