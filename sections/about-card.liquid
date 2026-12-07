@@ -13,14 +13,8 @@
         <div class="card-desc">
           {{ block.settings.desc }}
         </div>
-        <a href="{{block.settings.link}}">
-          <button class="outline-btn">
-            <div class="icon-inc">
-              <span> {{ block.settings.button_text }}</span>
-              <i class="abt-arrow">{% render 'arrow-right' %}</i>
-            </div>
-          </button>
-        </a>
+        {%- comment -%} Round 4 sweep: outline pill (was a <button> inside a link, square, 13px/400 black, arrow). {%- endcomment -%}
+        <a class="bcs-btn bcs-btn--secondary about-card__btn" href="{{ block.settings.link }}">{{ block.settings.button_text }}</a>
       </div>
     {% endfor %}
   </div>

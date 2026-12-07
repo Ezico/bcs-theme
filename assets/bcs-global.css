@@ -533,6 +533,15 @@ button.slider_action .icon-hover-effect, button.slider_action:hover .icon-hover-
 }
 button.slider_action:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
 
+/* "Shop all" head link (product-carousel, product-carousel-new, bestsellers-carousel-nottie, most-shop-collections;
+   mobile only): prototype head link like .bcs-link--strong. Was a beige 30px chip, 13px/500 black (base.css). */
+.main-header-container span a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; border-radius: 0; background: transparent;
+  font-family: var(--bcs-font-body); font-size: 13px; font-weight: 600; letter-spacing: .06em; line-height: 17px; text-transform: uppercase;
+  color: var(--bcs-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap;
+}
+.main-header-container span a:focus-visible { outline: 2px solid var(--bcs-text); outline-offset: 3px; }
+
 /* Dawn .button colours (Round 4 sweep). base.css forces `.button { background: #c0b6a8 !important }`, which beat
    the --color-button variables above, so every Dawn button (event forms, the-revealry) stayed taupe.
    Primary = dark pill, --secondary = outline pill, same hovers as .bcs-btn. */

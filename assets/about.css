@@ -47,6 +47,8 @@
 .grid-content h2 {
   margin-bottom: 12px !important;
 }
+/* Round 4 sweep: the card button is now a.bcs-btn--secondary (sections/about-card); keeps the old spacing. */
+.about-card__btn { margin-top: 20px; }
 button.outline-btn {
   background: transparent;
   padding: 12px 24px;

@@ -173,6 +173,8 @@
         text-transform: capitalize;
     }
 
+    /* Round 4 sweep: the card buttons are .bcs-btn pills (were taupe, 12px corners, 16px/500); old rules kept for reference, unused. */
+    .cta-section__btn svg { display: none; }
     .cta-buttont {
         display: inline-flex;
         align-items: center;
@@ -318,7 +320,7 @@
               <!-- Button for popup - same styling as your original -->
               <button
                 type="button"
-                class="cta-buttont {% if block.settings.button_style == 'outline' %}button-outline{% else %}button-filled{% endif %}"
+                class="bcs-btn bcs-btn--full bcs-btn--wrap{% if block.settings.button_style == 'outline' %} bcs-btn--secondary{% endif %} cta-section__btn"
                 data-open-form-modal
               >
                 {{ block.settings.button_text }}
@@ -384,7 +386,7 @@
               <!-- Original link button -->
               <a
                 href="{{ block.settings.button_link }}"
-                class="cta-buttont {% if block.settings.button_style == 'outline' %}button-outline{% else %}button-filled{% endif %}"
+                class="bcs-btn bcs-btn--full bcs-btn--wrap{% if block.settings.button_style == 'outline' %} bcs-btn--secondary{% endif %} cta-section__btn"
               >
                 {{ block.settings.button_text }}
                 {% case block.settings.icon %}

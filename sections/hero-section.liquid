@@ -208,25 +208,8 @@
     <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
     <p class="hero-description">{{ section.settings.description }}</p>
     <div class="hero-button">
-      <a href="{{ section.settings.button_link }}" class="cta-button">
-        {{ section.settings.button_text }}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="button-icon"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14"></path>
-          <path d="m12 5 7 7-7 7"></path>
-        </svg>
-      </a>
+      {%- comment -%} Round 4 sweep: white hero pill (was taupe, 6px corners, 16px/500, arrow). {%- endcomment -%}
+      <a href="{{ section.settings.button_link }}" class="bcs-btn bcs-btn--light">{{ section.settings.button_text }}</a>
     </div>
   </div>
 </section>
