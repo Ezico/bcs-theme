@@ -97,9 +97,10 @@
   .bcs-chead.bcs-chead > .bcs-chead__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .bcs-chead.bcs-chead::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    /* R5: + a shade along the top behind breadcrumb and eyebrow (light photos measured 2.9:1, now 4.9:1+). */
+    /* R5: + a shade along the top behind breadcrumb and eyebrow (light photos measured 2.9:1). Round 4: default 45% -> 55%,
+       Cots eyebrow 4.28 -> 4.86:1 at its worst point. */
     background:
-      linear-gradient(180deg, rgba(28, 24, 22, var(--top-shade, .45)) 0%, rgba(28, 24, 22, calc(var(--top-shade, .45) * .5)) 40%, rgba(28, 24, 22, 0) 70%),
+      linear-gradient(180deg, rgba(28, 24, 22, var(--top-shade, .55)) 0%, rgba(28, 24, 22, calc(var(--top-shade, .55) * .5)) 40%, rgba(28, 24, 22, 0) 70%),
       linear-gradient(to right, rgba(28, 24, 22, var(--scrim, .66)), rgba(28, 24, 22, calc(var(--scrim, .66) - .02)) 70%, rgba(28, 24, 22, calc(var(--scrim, .66) * .45)));
   }
   .bcs-chead.bcs-chead > .bcs-chead__inner { position: absolute; inset: 0; z-index: 1; }
@@ -146,7 +147,7 @@
     { "type": "checkbox", "id": "use_collection_image", "label": "Use the collection's image when it has one", "default": true },
     { "type": "image_picker", "id": "image", "label": "Default image", "info": "Used when a collection has no image. Wide photo, 2400px+ wide. Empty = the prototype banner." },
     { "type": "range", "id": "scrim", "label": "Image darkening", "min": 0, "max": 90, "step": 2, "unit": "%", "default": 66 },
-    { "type": "range", "id": "top_shade", "label": "Shade behind the text (top)", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45, "info": "Keeps the small white breadcrumb and eyebrow readable on light photos." },
+    { "type": "range", "id": "top_shade", "label": "Shade behind the text (top)", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 55, "info": "Keeps the small white breadcrumb and eyebrow readable on light photos (55%: eyebrow 4.9:1+ on the lightest banner, Cots)." },
     { "type": "color", "id": "color_text", "label": "Text colour", "default": "#FFFFFF" },
     { "type": "header", "content": "Height" },
     { "type": "range", "id": "height_desktop", "label": "Height (desktop)", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 340 },
