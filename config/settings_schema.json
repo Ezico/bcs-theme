@@ -36,6 +36,8 @@
   {
   "name": "BCS brand",
   "settings": [
+    { "type": "header", "content": "Wishlist" },
+    { "type": "checkbox", "id": "bcs_card_hearts", "label": "Show wishlist hearts on product cards", "default": false, "info": "Off until the wishlist page exists (hearts saved items but there was nowhere to see them). When on, each section's own \"Show wishlist heart\" setting still applies." },
     { "type": "header", "content": "Brand colours (buttons and links)" },
     { "type": "color", "id": "bcs_slate", "label": "Slate: primary button, text, borders", "default": "#666666" },
     { "type": "color", "id": "bcs_beige", "label": "Beige: hover and disabled fill", "default": "#F3EFEA" },

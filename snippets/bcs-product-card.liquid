@@ -49,7 +49,8 @@
     {%- if product != blank -%}
       {%- unless product.available or is_enquire -%}<span class="bcs-card__tag">Sold out</span>{%- endunless -%}
 
-      {%- if show_wishlist != false -%}
+      {%- comment -%} Round 4 (R8): hearts hidden site-wide until the wishlist exists: Theme settings > BCS brand > Wishlist. {%- endcomment -%}
+      {%- if show_wishlist != false and settings.bcs_card_hearts -%}
         <button type="button" class="bcs-icon-btn bcs-icon-btn--light bcs-card__wish" data-bcs-wish="{{ product.handle }}" data-bcs-wish-title="{{ title | escape }}" aria-pressed="false" aria-label="Save {{ title | escape }} to wishlist">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13Z"/></svg>
         </button>
